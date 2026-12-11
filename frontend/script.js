@@ -1313,10 +1313,61 @@ function escapeHtml(str) {
 }
 
 // ============================================================================
-// 9. Page Initialization
+// 9. Live Bureau Pulse & Breaking Wire Ticker
+// ============================================================================
+async function loadPortalStats() {
+    try {
+        const res = await fetch(`${API_BASE}/api/portal-stats`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const artEl = document.getElementById("statArticlesCount");
+        const burEl = document.getElementById("statBureausCount");
+        const syncEl = document.getElementById("statLastSync");
+        if (artEl && data.articlesCount) artEl.textContent = `${data.articlesCount}+`;
+        if (burEl && data.bureausCount) burEl.textContent = data.bureausCount;
+        if (syncEl && data.lastSync) {
+            const dt = new Date(data.lastSync);
+            if (!isNaN(dt.getTime())) {
+                const mins = Math.max(1, Math.round((Date.now() - dt.getTime()) / 60000));
+                syncEl.textContent = mins < 60 ? `${mins}m ago` : `${Math.round(mins / 60)}h ago`;
+            }
+        }
+    } catch (e) {
+        // Silent fallback to default UI labels
+    }
+}
+
+async function loadBreakingWireTicker() {
+    const track = document.getElementById("breakingWireTrack");
+    if (!track) return;
+    try {
+        const res = await fetch(`${API_BASE}/news/articles?limit=10&offset=0`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const items = data.articles || [];
+        if (!items.length) return;
+
+        const htmlItems = items.map(a => {
+            const bureau = escapeHtml((a.source || "BUREAU").toUpperCase());
+            const title = escapeHtml(a.title || "");
+            const link = escapeHtml(a.link || "#");
+            return `<a class="wire-ticker-item" href="${link}" target="_blank" rel="noopener noreferrer"><span class="wire-ticker-bureau">${bureau}</span><span>${title}</span></a>`;
+        }).join("");
+
+        // Duplicate once for seamless infinite marquee loop
+        track.innerHTML = htmlItems + htmlItems;
+    } catch (e) {
+        // Keep initial static ticker items
+    }
+}
+
+// ============================================================================
+// 10. Page Initialization
 // ============================================================================
 document.addEventListener("DOMContentLoaded", () => {
     loadRecentVerifications();
+    loadPortalStats();
+    loadBreakingWireTicker();
     loadTrendingDebunks();
     loadSources();
     loadArticles(true);

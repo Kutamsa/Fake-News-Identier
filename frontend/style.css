@@ -4,84 +4,84 @@
    ========================================================================== */
 
 :root {
-    /* --- Modern Neutral & Surface System --- */
-    --bg-canvas: #F8FAFC;
-    /* Clean Slate 50 Canvas */
+    /* --- Editorial Newsprint & Archival Ink System --- */
+    --bg-canvas: #F6F4EE;
+    /* Warm Archival Newsprint */
     --bg-card: #FFFFFF;
-    /* Pure White Card */
-    --bg-subtle: #F1F5F9;
-    /* Slate 100 */
-    --bg-elevated: #F8FAFC;
-    /* Slate 50 */
-    --bg-dark: #0F172A;
-    /* Slate 900 */
-    --bg-dark-card: #1E293B;
-    /* Slate 800 */
+    /* Crisp Paper Card */
+    --bg-subtle: #EDEAE1;
+    /* Warm Stone 100 */
+    --bg-elevated: #FAF8F4;
+    /* Soft Ivory */
+    --bg-dark: #111318;
+    /* Deep Press Ink */
+    --bg-dark-card: #1A1D24;
+    /* Dark Slate Ink */
 
     /* Typography Ink Colors */
-    --text-primary: #0F172A;
-    /* Slate 900 for Headlines */
-    --text-body: #334155;
-    /* Slate 700 for Body */
-    --text-muted: #64748B;
-    /* Slate 500 for Supporting Text */
-    --text-faint: #94A3B8;
-    /* Slate 400 for Dates/Meta */
+    --text-primary: #111318;
+    /* Deep Editorial Ink */
+    --text-body: #2D3139;
+    /* Charcoal Body */
+    --text-muted: #626874;
+    /* Muted Slate */
+    --text-faint: #8C929D;
+    /* Dates & Meta */
     --text-white: #FFFFFF;
 
     /* Border System */
-    --border-subtle: #E2E8F0;
-    /* Slate 200 */
-    --border-strong: #CBD5E1;
-    /* Slate 300 */
-    --border-dark: #334155;
-    /* Slate 700 */
+    --border-subtle: #E2DED5;
+    /* Archival Hairline */
+    --border-strong: #C9C3B6;
+    /* Strong Rule */
+    --border-dark: #2D3139;
 
     /* Brand Accent Colors */
-    --brand-primary: #0F172A;
-    /* Slate 900 */
-    --brand-blue: #2563EB;
-    /* Royal Blue */
-    --brand-blue-hover: #1D4ED8;
+    --brand-primary: #111318;
+    /* Press Ink */
+    --brand-blue: #1D4ED8;
+    /* Bureau Cobalt */
+    --brand-blue-hover: #1E40AF;
     --brand-blue-light: #EFF6FF;
-    --brand-indigo: #4F46E5;
+    --brand-indigo: #3730A3;
 
     /* Verified Status Tokens */
-    --status-false: #DC2626;
-    /* Red 600 */
+    --status-false: #B91C1C;
+    /* Press Crimson */
     --status-false-bg: #FEF2F2;
     --status-false-border: #FECACA;
 
-    --status-true: #16A34A;
-    /* Green 600 */
+    --status-true: #15803D;
+    /* Verification Forest */
     --status-true-bg: #F0FDF4;
     --status-true-border: #BBF7D0;
 
-    --status-mislead: #D97706;
-    /* Amber 600 */
+    --status-mislead: #B45309;
+    /* Caution Amber */
     --status-mislead-bg: #FFFBEB;
     --status-mislead-border: #FDE68A;
 
-    --status-unverified: #64748B;
-    --status-unverified-bg: #F8FAFC;
-    --status-unverified-border: #E2E8F0;
+    --status-unverified: #626874;
+    --status-unverified-bg: #F5F3EE;
+    --status-unverified-border: #E2DED5;
 
     /* Typography */
-    --font-heading: 'Plus Jakarta Sans', 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-editorial: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --font-heading: 'Newsreader', Georgia, 'Times New Roman', serif;
     --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
 
     /* Radii & Shadows */
-    --radius-xs: 4px;
-    --radius-sm: 8px;
-    --radius-md: 12px;
-    --radius-lg: 16px;
+    --radius-xs: 3px;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
     --radius-full: 9999px;
 
-    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
-    --shadow-card: 0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
-    --shadow-lift: 0 10px 25px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
-    --shadow-glow: 0 0 20px rgba(37, 99, 235, 0.25);
+    --shadow-sm: 0 1px 2px 0 rgba(17, 19, 24, 0.04);
+    --shadow-card: 0 1px 3px 0 rgba(17, 19, 24, 0.06), 0 1px 2px -1px rgba(17, 19, 24, 0.04);
+    --shadow-lift: 0 12px 28px -4px rgba(17, 19, 24, 0.09), 0 4px 8px -4px rgba(17, 19, 24, 0.04);
+    --shadow-glow: 0 0 0 3px rgba(29, 78, 216, 0.14);
 
     --transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -197,12 +197,13 @@ body {
    2. Site Header & Clean Navigation
    ========================================================================== */
 .site-header {
-    background: #FFFFFF;
-    border-bottom: 1px solid var(--border-subtle);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--text-primary);
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: var(--shadow-sm);
 }
 
 .header-inner {
@@ -3694,5 +3695,317 @@ body {
     }
     .cross-ref-cta-desc {
         font-size: 0.95rem;
+    }
+}
+
+
+/* ==========================================================================
+   Editorial Newsroom Masthead, Breaking Ticker & Everyday India Decoder
+   ========================================================================== */
+.breaking-wire-bar {
+    background: var(--bg-dark);
+    color: #F8FAFC;
+    border-bottom: 1px solid #272B35;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    height: 36px;
+}
+
+.breaking-wire-label {
+    background: var(--status-false);
+    color: #FFFFFF;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0 14px;
+    height: 100%;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+    z-index: 2;
+}
+
+.breaking-pulse-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    animation: wirePulse 1.6s infinite;
+}
+
+@keyframes wirePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.8); }
+}
+
+.breaking-wire-track-wrap {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.breaking-wire-track {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    white-space: nowrap;
+    padding-left: 24px;
+    animation: tickerScroll 48s linear infinite;
+}
+
+.breaking-wire-track:hover {
+    animation-play-state: paused;
+}
+
+@keyframes tickerScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.wire-ticker-item {
+    color: #E2E8F0;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.15s;
+}
+
+.wire-ticker-item:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+
+.wire-ticker-bureau {
+    color: #FCD34D;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+}
+
+/* Editorial Hero Masthead */
+.hero-editorial-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--status-false);
+    border-bottom: 1px solid var(--border-strong);
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+}
+
+.hero-title {
+    font-family: var(--font-editorial) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.025em !important;
+    line-height: 1.08 !important;
+    color: var(--text-primary) !important;
+}
+
+.hero-title em {
+    font-style: italic;
+    color: var(--status-false);
+    font-weight: 600;
+}
+
+/* Bureau Pulse Telemetry Bar */
+.bureau-pulse-strip {
+    max-width: 960px;
+    margin: 0 auto 22px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-top: 3px solid var(--text-primary);
+    border-radius: var(--radius-sm);
+    padding: 10px 18px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    box-shadow: var(--shadow-sm);
+}
+
+.pulse-stat-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-right: 1px solid var(--border-subtle);
+    padding-right: 12px;
+}
+
+.pulse-stat-cell:last-child {
+    border-right: none;
+    padding-right: 0;
+}
+
+.pulse-stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+}
+
+.pulse-stat-val {
+    font-family: var(--font-ui);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pulse-live-badge {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    color: var(--status-true);
+    background: var(--status-true-bg);
+    border: 1px solid var(--status-true-border);
+    padding: 1px 6px;
+    border-radius: 3px;
+}
+
+/* Everyday India Scam & Forward Decoder */
+.everyday-scam-bar {
+    margin-top: 14px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+}
+
+.scam-bar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.scam-bar-title {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.scam-bar-sub {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.scam-presets-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.scam-preset-btn {
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    color: var(--text-body);
+    font-family: var(--font-ui);
+    font-size: 0.79rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: var(--radius-xs);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: var(--transition);
+}
+
+.scam-preset-btn:hover {
+    border-color: var(--text-primary);
+    background: var(--text-primary);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+.scam-preset-tag {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 1px 5px;
+    border-radius: 2px;
+    background: var(--status-false-bg);
+    color: var(--status-false);
+}
+
+.scam-preset-tag.tag-true {
+    background: var(--status-true-bg);
+    color: var(--status-true);
+}
+
+.scam-preset-btn:hover .scam-preset-tag {
+    background: rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+}
+
+/* Editorial Section Headings */
+.section-heading {
+    font-family: var(--font-editorial) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+}
+
+.omnibar-card {
+    border: 1px solid var(--border-strong) !important;
+    border-top: 3px solid var(--text-primary) !important;
+    box-shadow: var(--shadow-lift) !important;
+}
+
+.btn-verify-primary {
+    background: var(--text-primary) !important;
+    border-radius: var(--radius-sm) !important;
+}
+
+.btn-verify-primary:hover {
+    background: #272B35 !important;
+}
+
+/* Spotlight Banner — Editorial Print-Room Dark Ink instead of generic blue gradient */
+.spotlight-banner {
+    background: var(--bg-dark) !important;
+    border: 1px solid #272B35 !important;
+    border-left: 4px solid var(--status-false) !important;
+}
+
+.spotlight-title {
+    font-family: var(--font-editorial) !important;
+}
+
+.tg-title {
+    font-family: var(--font-editorial) !important;
+}
+
+@media (max-width: 768px) {
+    .bureau-pulse-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .pulse-stat-cell:nth-child(2) {
+        border-right: none;
+        padding-right: 0;
     }
 }

@@ -8,11 +8,11 @@
     <meta name="description"
         content="Cross-examine viral news, voice audio, and screenshots against authoritative truth databases with objective truth scoring and spoken Telugu explanations.">
 
-    <!-- Modern Editorial Typography: Plus Jakarta Sans + Outfit + JetBrains Mono -->
+    <!-- Modern Editorial Typography: Newsreader + Plus Jakarta Sans + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&family=JetBrains+Mono:wght@500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&family=JetBrains+Mono:wght@500;600;700&display=swap"
         rel="stylesheet">
 
     <link rel="icon" type="image/png" href="logo.png">
@@ -57,15 +57,55 @@
         </div>
     </header>
 
+    <!-- Live Breaking Fact-Check Wire Ticker -->
+    <div class="breaking-wire-bar" aria-label="Live Fact-Check Bureau Ticker">
+        <span class="breaking-wire-label">
+            <span class="breaking-pulse-dot"></span>
+            <span>Live Debunk Wire</span>
+        </span>
+        <div class="breaking-wire-track-wrap">
+            <div class="breaking-wire-track" id="breakingWireTrack">
+                <span class="wire-ticker-item"><span class="wire-ticker-bureau">ALT NEWS</span> Syncing latest Indian fact-check dispatches...</span>
+                <span class="wire-ticker-item"><span class="wire-ticker-bureau">BOOM LIVE</span> Cross-referencing viral WhatsApp forwards &amp; AI clips...</span>
+                <span class="wire-ticker-item"><span class="wire-ticker-bureau">VISHVAS NEWS</span> Checking daily banking, telecom, and civic advisories...</span>
+            </div>
+        </div>
+    </div>
+
     <!-- Main Content -->
     <main class="portal-main-body">
 
         <!-- HERO & UNIFIED COMMAND CENTER -->
         <section id="verifier-section" class="section-anchor">
             <div class="hero-header-block">
-                <h1 class="hero-title">Verify News, Audio & Photos in Seconds</h1>
-                <p class="hero-desc">Cross-examine viral forwards, voice notes, and photo circulars with objective truth
-                    scoring, verified citations, and clear spoken Telugu explanations.</p>
+                <div class="hero-editorial-eyebrow">
+                    <span>Independent Indian Truth Desk</span>
+                    <span>&bull;</span>
+                    <span>Alt News &middot; BOOM Live &middot; Vishvas News &middot; Newschecker</span>
+                </div>
+                <h1 class="hero-title">Verify Viral News, Voice Notes &amp; <em>Forwards</em> in Seconds</h1>
+                <p class="hero-desc">Cross-examine WhatsApp forwards, UPI/SMS scams, voice notes, and photo circulars
+                    against live Indian fact-checking bureaus with objective truth scoring and spoken Telugu verdicts.</p>
+            </div>
+
+            <!-- Live Bureau Pulse Telemetry Strip -->
+            <div class="bureau-pulse-strip" id="bureauPulseStrip">
+                <div class="pulse-stat-cell">
+                    <span class="pulse-stat-label">Debunks Indexed</span>
+                    <span class="pulse-stat-val"><span id="statArticlesCount">106+</span> <span class="pulse-live-badge">LIVE DB</span></span>
+                </div>
+                <div class="pulse-stat-cell">
+                    <span class="pulse-stat-label">Active Bureaus</span>
+                    <span class="pulse-stat-val"><span id="statBureausCount">6</span> Verified Feeds</span>
+                </div>
+                <div class="pulse-stat-cell">
+                    <span class="pulse-stat-label">Auto-Sync Cadence</span>
+                    <span class="pulse-stat-val" id="statLastSync">Every 60 mins</span>
+                </div>
+                <div class="pulse-stat-cell">
+                    <span class="pulse-stat-label">Daily Challenge</span>
+                    <span class="pulse-stat-val"><a href="/game" style="color: var(--brand-blue); text-decoration: none;">Play Live Swipe Deck &rarr;</a></span>
+                </div>
             </div>
 
             <!-- Unified Omnibar Command Center -->
@@ -176,28 +216,41 @@
                     </div>
                 </div>
 
-                <!-- Instant Viral Rumor Hot-Chips -->
-                <div class="omnibar-chips-row">
-                    <span class="chips-label">TRY SAMPLE CLAIMS:</span>
-                    <div class="chips-grid">
-                        <button class="rumor-chip chip-false" onclick="fillSample('మోదీ అమెరికా అధ్యక్షుడు')">
-                            <span class="chip-dot dot-false"></span>
+                <!-- Everyday India Scam & Forward Decoder -->
+                <div class="everyday-scam-bar">
+                    <div class="scam-bar-header">
+                        <span class="scam-bar-title">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            </svg>
+                            <span>Everyday India Scam &amp; Forward Decoder</span>
+                        </span>
+                        <span class="scam-bar-sub">Click a real-world forward to test the verifier instantly</span>
+                    </div>
+                    <div class="scam-presets-grid">
+                        <button type="button" class="scam-preset-btn" onclick="fillSample('An OLX buyer sent me a QR code and asked me to enter my UPI PIN to receive ₹4,500 into my account')">
+                            <span class="scam-preset-tag">UPI</span>
+                            <span>Enter PIN to Receive Money</span>
+                        </button>
+                        <button type="button" class="scam-preset-btn" onclick="fillSample('SMS from unknown number says TRAI will block my SIM card in 2 hours unless I call +91-98XXXXXXXX immediately')">
+                            <span class="scam-preset-tag">SMS</span>
+                            <span>TRAI SIM Block Threat</span>
+                        </button>
+                        <button type="button" class="scam-preset-btn" onclick="fillSample('WhatsApp message asks me to download Parivahan_eChallan_2026.apk to view my traffic fine photo')">
+                            <span class="scam-preset-tag">APK</span>
+                            <span>Fake e-Challan .apk</span>
+                        </button>
+                        <button type="button" class="scam-preset-btn" onclick="fillSample('PM Free 5G Recharge Yojana 2026: click bit.ly/free-5g-india and share with 10 groups for 3 months free Jio/Airtel recharge')">
+                            <span class="scam-preset-tag">HOAX</span>
+                            <span>PM Free Recharge Link</span>
+                        </button>
+                        <button type="button" class="scam-preset-btn" onclick="fillSample('మోదీ అమెరికా అధ్యక్షుడు')">
+                            <span class="scam-preset-tag">తెలుగు</span>
                             <span>మోదీ అమెరికా అధ్యక్షుడు</span>
                         </button>
-                        <button class="rumor-chip chip-false"
-                            onclick="fillSample('COVID-19 vaccines contain 5G tracking microchips')">
-                            <span class="chip-dot dot-false"></span>
-                            <span>COVID-19 5G Chips</span>
-                        </button>
-                        <button class="rumor-chip chip-mislead"
-                            onclick="fillSample('Drinking hot boiled water kills all stomach viruses and cures COVID')">
-                            <span class="chip-dot dot-mislead"></span>
-                            <span>Boiled Water Cures Viruses</span>
-                        </button>
-                        <button class="rumor-chip chip-true"
-                            onclick="fillSample('ISRO successfully launched the Chandrayaan-3 mission to the Moon south pole')">
-                            <span class="chip-dot dot-true"></span>
-                            <span>Chandrayaan-3 Moon Landing</span>
+                        <button type="button" class="scam-preset-btn" onclick="fillSample('Locking Aadhaar biometrics via the official mAadhaar app stops unauthorized AePS cash withdrawals')">
+                            <span class="scam-preset-tag tag-true">FACT</span>
+                            <span>mAadhaar Biometric Lock</span>
                         </button>
                     </div>
                 </div>

@@ -6,10 +6,10 @@
     <title>Spot The Fake — Media Verification Field Manual | VerifyIt</title>
     <meta name="description" content="A practical 60-second field guide to identify AI deepfakes, synthetic voice clones, manipulated documents, and viral social media rumors.">
 
-    <!-- Modern Typography: Plus Jakarta Sans + Outfit + JetBrains Mono -->
+    <!-- Editorial Typography: Newsreader + Plus Jakarta Sans + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 
     <!-- Industry Standard Lucide Vector Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -873,6 +873,68 @@
             </div>
         </section>
 
+        <!-- INTERACTIVE FORENSIC RED-FLAG DRILL -->
+        <section id="forensic-drill-section" style="margin: 36px 0; background: #FFFFFF; border: 1px solid var(--border-subtle); border-top: 3px solid var(--text-primary); border-radius: 10px; padding: 26px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+                <div>
+                    <span style="font-family:var(--font-mono); font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--status-false);">HANDS-ON LAB</span>
+                    <h2 style="font-family:var(--font-editorial); font-size:1.6rem; margin:4px 0 4px; color:var(--text-primary);">Interactive Red-Flag Spotter</h2>
+                    <p style="font-size:0.88rem; color:var(--text-muted); margin:0;">Click the highlighted suspicious elements inside these everyday Indian forwards to inspect the forensic proof.</p>
+                </div>
+                <div style="font-family:var(--font-mono); font-size:0.78rem; font-weight:700; background:#FAF8F4; border:1px solid var(--border-subtle); padding:6px 12px; border-radius:6px;">
+                    Clues Found: <span id="drillFoundCount">0</span> / 6
+                </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap:16px;">
+                <!-- Case 1: Bank / TRAI SMS -->
+                <div style="background:#FAF8F4; border:1px solid var(--border-subtle); border-radius:8px; padding:16px;">
+                    <div style="font-family:var(--font-mono); font-size:0.68rem; font-weight:700; color:var(--status-mislead); margin-bottom:8px;">CASE #01 &middot; SMS PHISHING</div>
+                    <p style="font-size:0.88rem; line-height:1.55; color:var(--text-primary); background:#FFFFFF; border:1px solid var(--border-subtle); padding:12px; border-radius:6px; margin-bottom:12px;">
+                        "Dear Customer, your <button type="button" class="drill-clue-btn" onclick="revealDrillClue(this, 'Generic greeting + no account last-4 digits: real banks always address you or mask your account number.')">SBI YONO account will be blocked tonight</button> due to pending PAN KYC. Click <button type="button" class="drill-clue-btn" onclick="revealDrillClue(this, 'Fake short/non-bank domain (.xyz/.top): official SBI links only use sbi.co.in or onlinesbi.sbi.')">bit.ly/sbi-kyc-update-99</button> immediately."
+                    </p>
+                    <div class="drill-clue-output" style="display:none; font-size:0.8rem; color:var(--status-false); background:#FEF2F2; border:1px solid #FECACA; padding:8px 10px; border-radius:5px;"></div>
+                </div>
+
+                <!-- Case 2: Fake Govt Circular -->
+                <div style="background:#FAF8F4; border:1px solid var(--border-subtle); border-radius:8px; padding:16px;">
+                    <div style="font-family:var(--font-mono); font-size:0.68rem; font-weight:700; color:var(--status-false); margin-bottom:8px;">CASE #02 &middot; FAKE CIRCULAR</div>
+                    <p style="font-size:0.88rem; line-height:1.55; color:var(--text-primary); background:#FFFFFF; border:1px solid var(--border-subtle); padding:12px; border-radius:6px; margin-bottom:12px;">
+                        "GOVT OF INDIA ORDER: <button type="button" class="drill-clue-btn" onclick="revealDrillClue(this, 'Missing File No. / Gazette ID & mismatched fonts: authentic PIB/Ministry orders carry a verifiable F.No. and digital signature.')">All citizens must pay ₹499 registration fee</button> on <button type="button" class="drill-clue-btn" onclick="revealDrillClue(this, 'Unofficial domain: genuine Indian government schemes only use .gov.in or .nic.in domains.')">pm-laptop-yojana.xyz</button> before Friday."
+                    </p>
+                    <div class="drill-clue-output" style="display:none; font-size:0.8rem; color:var(--status-false); background:#FEF2F2; border:1px solid #FECACA; padding:8px 10px; border-radius:5px;"></div>
+                </div>
+
+                <!-- Case 3: Deepfake Video Ad -->
+                <div style="background:#FAF8F4; border:1px solid var(--border-subtle); border-radius:8px; padding:16px;">
+                    <div style="font-family:var(--font-mono); font-size:0.68rem; font-weight:700; color:var(--brand-blue); margin-bottom:8px;">CASE #03 &middot; AI DEEPFAKE AD</div>
+                    <p style="font-size:0.88rem; line-height:1.55; color:var(--text-primary); background:#FFFFFF; border:1px solid var(--border-subtle); padding:12px; border-radius:6px; margin-bottom:12px;">
+                        "Watch <button type="button" class="drill-clue-btn" onclick="revealDrillClue(this, 'Lip-sync & cadence mismatch: AI voice clones often flatten breathing pauses and mispronounce Indian names.')">celebrity investor promise ₹50,000 daily profit</button> with <button type="button" class="drill-clue-btn" onclick="revealDrillClue(this, 'Unregulated guaranteed-return promise: SEBI-registered advisors never guarantee fixed daily stock/crypto profits.')">100% RBI-approved zero-risk returns</button>."
+                    </p>
+                    <div class="drill-clue-output" style="display:none; font-size:0.8rem; color:var(--status-false); background:#FEF2F2; border:1px solid #FECACA; padding:8px 10px; border-radius:5px;"></div>
+                </div>
+            </div>
+        </section>
+        <style>
+            .drill-clue-btn {
+                background: #FEF3C7;
+                border: 1px dashed #D97706;
+                color: #92400E;
+                font-weight: 700;
+                padding: 1px 5px;
+                border-radius: 4px;
+                cursor: pointer;
+                font-family: inherit;
+                font-size: inherit;
+            }
+            .drill-clue-btn.found {
+                background: #FEF2F2;
+                border-style: solid;
+                border-color: #B91C1C;
+                color: #B91C1C;
+            }
+        </style>
+
         <!-- CTA TO VERIFIER DESK (MATCHING USER SCREENSHOT) -->
         <section class="cross-ref-cta-banner">
             <span class="cross-ref-cta-kicker">READY TO TEST A CLAIM?</span>
@@ -930,6 +992,20 @@
         function toggleMobileMenu() {
             const nav = document.getElementById('mainNav');
             if (nav) nav.classList.toggle('mobile-open');
+        }
+
+        function revealDrillClue(btn, msg) {
+            const card = btn.closest('div');
+            const out = card.querySelector('.drill-clue-output');
+            if (!btn.classList.contains('found')) {
+                btn.classList.add('found');
+                const cntEl = document.getElementById('drillFoundCount');
+                if (cntEl) cntEl.textContent = document.querySelectorAll('.drill-clue-btn.found').length;
+            }
+            if (out) {
+                out.style.display = 'block';
+                out.textContent = 'Red Flag: ' + msg;
+            }
         }
 
         function switchModule(moduleId, btnElement) {

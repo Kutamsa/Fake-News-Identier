@@ -40,6 +40,7 @@ except ImportError:
     gTTS = None
 
 from . import telegram_bot_handlers
+from . import game_engine
 from telegram import Update
 
 # Explicitly load .env from project root
@@ -79,6 +80,11 @@ DEFAULT_SOURCES = [
         "name": "Vishvas News",
         "url": "https://www.vishvasnews.com/english/feed/",
         "category": "Regional & Viral Debunks"
+    },
+    {
+        "name": "Newschecker India",
+        "url": "https://newschecker.in/feed/",
+        "category": "AI & Viral Fact Checks (India)"
     },
     {
         "name": "Snopes Debunks",
@@ -206,13 +212,29 @@ def init_db():
                         source_id INTEGER NOT NULL REFERENCES sources(id) ON DELETE CASCADE,
                         title VARCHAR(2048) NOT NULL,
                         link VARCHAR(2048) NOT NULL UNIQUE,
+                        summary TEXT,
                         pub_date TIMESTAMP WITH TIME ZONE,
                         image_url VARCHAR(2048),
                         fetched_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
                     );
+                    CREATE TABLE IF NOT EXISTS game_cards (
+                        id SERIAL PRIMARY KEY,
+                        article_link VARCHAR(2048) NOT NULL UNIQUE,
+                        claim TEXT NOT NULL,
+                        is_real BOOLEAN NOT NULL DEFAULT FALSE,
+                        category VARCHAR(120),
+                        format VARCHAR(40) DEFAULT 'social',
+                        origin VARCHAR(255),
+                        red_flag TEXT,
+                        explanation TEXT,
+                        source VARCHAR(255),
+                        pub_date VARCHAR(120),
+                        created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+                    );
                 """)
                 try:
                     cur.execute("ALTER TABLE articles ADD COLUMN IF NOT EXISTS image_url VARCHAR(2048);")
+                    cur.execute("ALTER TABLE articles ADD COLUMN IF NOT EXISTS summary TEXT;")
                 except Exception:
                     pass
             else:
@@ -231,14 +253,35 @@ def init_db():
                         source_id INTEGER NOT NULL,
                         title TEXT NOT NULL,
                         link TEXT NOT NULL UNIQUE,
+                        summary TEXT,
                         pub_date TIMESTAMP,
                         image_url TEXT,
                         fetched_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                         FOREIGN KEY (source_id) REFERENCES sources(id) ON DELETE CASCADE
                     );
                 """)
+                cur.execute("""
+                    CREATE TABLE IF NOT EXISTS game_cards (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        article_link TEXT NOT NULL UNIQUE,
+                        claim TEXT NOT NULL,
+                        is_real INTEGER NOT NULL DEFAULT 0,
+                        category TEXT,
+                        format TEXT DEFAULT 'social',
+                        origin TEXT,
+                        red_flag TEXT,
+                        explanation TEXT,
+                        source TEXT,
+                        pub_date TEXT,
+                        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                    );
+                """)
                 try:
                     cur.execute("ALTER TABLE articles ADD COLUMN image_url TEXT;")
+                except Exception:
+                    pass
+                try:
+                    cur.execute("ALTER TABLE articles ADD COLUMN summary TEXT;")
                 except Exception:
                     pass
 
@@ -891,6 +934,11 @@ def sync_news_articles(source_id: int) -> int:
                 pub_date = datetime(*entry.published_parsed[:6], tzinfo=timezone.utc)
 
             img_url = extract_entry_image(entry, s_name)
+            raw_summary = ""
+            if hasattr(entry, "summary") and entry.summary:
+                raw_summary = game_engine._clean_html(str(entry.summary))
+            elif hasattr(entry, "description") and entry.description:
+                raw_summary = game_engine._clean_html(str(entry.description))
 
             try:
                 with get_db() as conn:
@@ -898,15 +946,17 @@ def sync_news_articles(source_id: int) -> int:
                     is_pg = is_postgres(conn)
                     if is_pg:
                         cur.execute(
-                            """INSERT INTO articles (source_id, title, link, pub_date, image_url) 
-                               VALUES (%s, %s, %s, %s, %s) 
-                               ON CONFLICT (link) DO UPDATE SET image_url = COALESCE(articles.image_url, EXCLUDED.image_url);""",
-                            (s_id, entry.title, entry.link, pub_date, img_url),
+                            """INSERT INTO articles (source_id, title, link, summary, pub_date, image_url) 
+                               VALUES (%s, %s, %s, %s, %s, %s) 
+                               ON CONFLICT (link) DO UPDATE SET 
+                                   image_url = COALESCE(articles.image_url, EXCLUDED.image_url),
+                                   summary = COALESCE(articles.summary, EXCLUDED.summary);""",
+                            (s_id, entry.title, entry.link, raw_summary, pub_date, img_url),
                         )
                     else:
                         cur.execute(
-                            "INSERT OR IGNORE INTO articles (source_id, title, link, pub_date, image_url) VALUES (?, ?, ?, ?, ?);",
-                            (s_id, entry.title, entry.link, pub_date.isoformat() if pub_date else None, img_url),
+                            "INSERT OR IGNORE INTO articles (source_id, title, link, summary, pub_date, image_url) VALUES (?, ?, ?, ?, ?, ?);",
+                            (s_id, entry.title, entry.link, raw_summary, pub_date.isoformat() if pub_date else None, img_url),
                         )
                     added_count += 1
             except Exception:
@@ -956,10 +1006,10 @@ async def lifespan(app: FastAPI):
     # Trigger initial RSS sync in background task on startup
     asyncio.create_task(asyncio.to_thread(seed_articles_background))
 
-    # Background task for periodic RSS sync every 6 hours while server is alive
+    # Background task for periodic RSS sync every 1 hour while server is alive
     async def periodic_news_sync():
         while True:
-            await asyncio.sleep(6 * 3600)  # Re-check every 6 hours
+            await asyncio.sleep(3600)  # Re-check every 1 hour for fresh Indian debunks
             try:
                 await asyncio.to_thread(seed_articles_background)
             except asyncio.CancelledError:
@@ -1118,9 +1168,252 @@ TRENDING_DEBUNKS = [
 ]
 
 
+@app.get("/api/portal-stats")
+def get_portal_stats():
+    """Returns live counts of indexed debunks, active bureaus, and last sync time."""
+    try:
+        with get_db() as conn:
+            cur = conn.cursor()
+            cur.execute("SELECT COUNT(*) FROM articles;")
+            articles_count = cur.fetchone()[0]
+            cur.execute("SELECT COUNT(*) FROM sources;")
+            sources_count = cur.fetchone()[0]
+            cur.execute("SELECT COUNT(*) FROM game_cards;")
+            cards_count = cur.fetchone()[0]
+            cur.execute("SELECT MAX(fetched_at) FROM articles;")
+            last_sync = cur.fetchone()[0]
+            cur.close()
+        return JSONResponse(content={
+            "articlesCount": articles_count,
+            "bureausCount": sources_count,
+            "liveCardsCount": cards_count,
+            "everydayCardsCount": len(game_engine.EVERYDAY_INDIA_CARDS),
+            "lastSync": last_sync.isoformat() if isinstance(last_sync, datetime) else str(last_sync) if last_sync else None,
+        })
+    except Exception as e:
+        return JSONResponse(content={
+            "articlesCount": 100,
+            "bureausCount": 6,
+            "liveCardsCount": 0,
+            "everydayCardsCount": len(game_engine.EVERYDAY_INDIA_CARDS),
+            "lastSync": None,
+            "error": str(e),
+        })
+
+
+async def _ensure_live_game_cards(limit_new: int = 10) -> int:
+    """Finds recent Indian/fact-check articles not yet converted to game_cards and caches them."""
+    unconverted = []
+    try:
+        with get_db() as conn:
+            cur = conn.cursor()
+            is_pg = is_postgres(conn)
+            cur.execute("""
+                SELECT a.title, a.link, a.summary, a.pub_date, s.name AS source
+                FROM articles a
+                JOIN sources s ON a.source_id = s.id
+                LEFT JOIN game_cards g ON a.link = g.article_link
+                WHERE g.id IS NULL
+                ORDER BY
+                    CASE WHEN LOWER(s.name) LIKE '%alt%' OR LOWER(s.name) LIKE '%boom%' OR LOWER(s.name) LIKE '%vishvas%' OR LOWER(s.name) LIKE '%newschecker%' THEN 0 ELSE 1 END,
+                    a.fetched_at DESC
+                LIMIT """ + ("%s;" if is_pg else "?;"),
+                (limit_new,)
+            )
+            rows = cur.fetchall()
+            cur.close()
+            for r in rows:
+                unconverted.append({
+                    "title": r[0] if is_pg else r["title"],
+                    "link": r[1] if is_pg else r["link"],
+                    "summary": r[2] if is_pg else (r["summary"] or ""),
+                    "pubDate": (r[3].isoformat() if isinstance(r[3], datetime) else str(r[3])) if r[3] else None,
+                    "source": r[4] if is_pg else r["source"],
+                })
+    except Exception as e:
+        print(f"[GameCards Query Error] {e}")
+        return 0
+
+    if not unconverted:
+        return 0
+
+    cards = await game_engine.extract_live_cards_with_gemini(unconverted, GEMINI_API_KEY)
+    inserted = 0
+    try:
+        with get_db() as conn:
+            cur = conn.cursor()
+            is_pg = is_postgres(conn)
+            for c in cards:
+                try:
+                    if is_pg:
+                        cur.execute(
+                            """INSERT INTO game_cards (article_link, claim, is_real, category, format, origin, red_flag, explanation, source, pub_date)
+                               VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s) ON CONFLICT (article_link) DO NOTHING;""",
+                            (c["article_link"], c["claim"], bool(c["isReal"]), c["category"], c["format"], c["origin"], c["redFlag"], c["explanation"], c["source"], c.get("pubDate"))
+                        )
+                    else:
+                        cur.execute(
+                            """INSERT OR IGNORE INTO game_cards (article_link, claim, is_real, category, format, origin, red_flag, explanation, source, pub_date)
+                               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);""",
+                            (c["article_link"], c["claim"], 1 if c["isReal"] else 0, c["category"], c["format"], c["origin"], c["redFlag"], c["explanation"], c["source"], c.get("pubDate"))
+                        )
+                    inserted += 1
+                except Exception:
+                    pass
+            cur.close()
+    except Exception as e:
+        print(f"[GameCards Insert Error] {e}")
+    return inserted
+
+
+@app.post("/api/game/sync")
+async def sync_game_feed():
+    """Forces a fresh RSS fetch from Indian fact-check bureaus and extracts new playable cards."""
+    await asyncio.to_thread(seed_articles_background)
+    new_cards = await _ensure_live_game_cards(limit_new=12)
+    return JSONResponse(content={
+        "status": "synced",
+        "newCardsAdded": new_cards,
+        "syncedAt": datetime.now(timezone.utc).isoformat(),
+    })
+
+
+@app.get("/api/game/deck")
+async def get_game_deck(
+    background_tasks: BackgroundTasks,
+    mode: str = Query("daily"),
+    limit: int = Query(10, ge=5, le=30),
+):
+    """
+    Returns a playable Swipe Game deck combining live-fetched Indian bureau debunks
+    and curated Everyday India scenarios (UPI, TRAI SMS, Aadhaar, Health, Deepfakes).
+    """
+    # Check if we need to convert any newly fetched articles into game_cards
+    await _ensure_live_game_cards(limit_new=10)
+
+    # Background RSS refresh if articles are > 1 hour stale
+    try:
+        with get_db() as check_conn:
+            check_cur = check_conn.cursor()
+            check_cur.execute("SELECT MAX(fetched_at) FROM articles;")
+            row = check_cur.fetchone()
+            latest_fetch = row[0] if row else None
+            check_cur.close()
+
+        is_stale = False
+        if not latest_fetch:
+            is_stale = True
+        else:
+            if isinstance(latest_fetch, str):
+                try:
+                    latest_fetch = datetime.fromisoformat(latest_fetch.replace("Z", "+00:00"))
+                except Exception:
+                    latest_fetch = None
+            if isinstance(latest_fetch, datetime):
+                tz_aware = latest_fetch if latest_fetch.tzinfo else latest_fetch.replace(tzinfo=timezone.utc)
+                if (datetime.now(timezone.utc) - tz_aware).total_seconds() > 3600:
+                    is_stale = True
+        if is_stale:
+            background_tasks.add_task(seed_articles_background)
+    except Exception:
+        pass
+
+    live_cards = []
+    try:
+        with get_db() as conn:
+            cur = conn.cursor()
+            is_pg = is_postgres(conn)
+            cur.execute(
+                """SELECT id, article_link, claim, is_real, category, format, origin, red_flag, explanation, source, pub_date
+                   FROM game_cards
+                   ORDER BY id DESC
+                   LIMIT 35;"""
+            )
+            rows = cur.fetchall()
+            cur.close()
+            for r in rows:
+                live_cards.append({
+                    "id": f"live_{r[0] if is_pg else r['id']}",
+                    "claim": r[2] if is_pg else r["claim"],
+                    "isReal": bool(r[3] if is_pg else r["is_real"]),
+                    "category": (r[4] if is_pg else r["category"]) or "Live Bureau",
+                    "format": (r[5] if is_pg else r["format"]) or "social",
+                    "origin": (r[6] if is_pg else r["origin"]) or "Live Bureau",
+                    "redFlag": (r[7] if is_pg else r["red_flag"]) or "Verify with primary fact-check bureau.",
+                    "explanation": (r[8] if is_pg else r["explanation"]) or "",
+                    "source": (r[9] if is_pg else r["source"]) or "Fact-Check Bureau",
+                    "sourceUrl": r[1] if is_pg else r["article_link"],
+                    "pubDate": r[10] if is_pg else r["pub_date"],
+                    "isLive": True,
+                })
+    except Exception as e:
+        print(f"[GameDeck Load Error] {e}")
+
+    everyday_pool = [dict(c, isLive=False) for c in game_engine.EVERYDAY_INDIA_CARDS]
+    import random
+    random.shuffle(live_cards)
+    random.shuffle(everyday_pool)
+
+    if mode == "everyday":
+        deck = everyday_pool[:limit]
+    elif mode == "live":
+        deck = (live_cards + everyday_pool)[:limit]
+    else:
+        # Balanced Daily / Rapid / Survival mix: 50% live bureau debunks + 50% everyday India scenarios
+        half = limit // 2
+        selected_live = live_cards[:half]
+        selected_everyday = everyday_pool[: (limit - len(selected_live))]
+        deck = selected_live + selected_everyday
+        random.shuffle(deck)
+
+    return JSONResponse(content={
+        "deck": deck,
+        "liveCount": len(live_cards),
+        "everydayCount": len(everyday_pool),
+        "mode": mode,
+    })
+
+
 @app.get("/api/trending-debunks")
 def get_trending_debunks():
-    return JSONResponse(content={"debunks": TRENDING_DEBUNKS})
+    """Returns curated everyday Indian debunks enriched with freshest live bureau articles."""
+    live_debunks = []
+    try:
+        with get_db() as conn:
+            cur = conn.cursor()
+            is_pg = is_postgres(conn)
+            cur.execute("""
+                SELECT a.id, a.title, a.link, a.summary, a.pub_date, s.name AS source
+                FROM articles a
+                JOIN sources s ON a.source_id = s.id
+                WHERE LOWER(s.name) LIKE '%alt%' OR LOWER(s.name) LIKE '%boom%' OR LOWER(s.name) LIKE '%vishvas%' OR LOWER(s.name) LIKE '%newschecker%'
+                ORDER BY a.fetched_at DESC
+                LIMIT 4;
+            """)
+            rows = cur.fetchall()
+            cur.close()
+            for r in rows:
+                a_id = r[0] if is_pg else r["id"]
+                title = r[1] if is_pg else r["title"]
+                link = r[2] if is_pg else r["link"]
+                summary = (r[3] if is_pg else r["summary"]) or "Investigated and verified by an independent Indian fact-checking bureau."
+                source = r[5] if is_pg else r["source"]
+                live_debunks.append({
+                    "id": 1000 + a_id,
+                    "claim": title,
+                    "verdict": "FALSE",
+                    "verdict_badge": f"Live · {source}",
+                    "truth_score": 0,
+                    "confidence": 96,
+                    "category": "Live India Wire",
+                    "origin": source,
+                    "summary": summary,
+                    "link": link,
+                    "date": "Live Bureau"
+                })
+    except Exception:
+        pass
+    return JSONResponse(content={"debunks": live_debunks + TRENDING_DEBUNKS})
 
 
 @app.get("/api/telegram-info")
@@ -1240,7 +1533,7 @@ def get_articles(
                 is_stale = True
             elif isinstance(latest_fetch, datetime):
                 tz_aware = latest_fetch if latest_fetch.tzinfo else latest_fetch.replace(tzinfo=timezone.utc)
-                if (datetime.now(timezone.utc) - tz_aware).total_seconds() > 6 * 3600:
+                if (datetime.now(timezone.utc) - tz_aware).total_seconds() > 3600:
                     is_stale = True
 
             if is_stale:

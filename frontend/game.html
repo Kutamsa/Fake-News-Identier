@@ -4,39 +4,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Swipe The Fake | Verification Game | VerifyIt</title>
+    <title>Swipe The Fake | Live Indian Fact-Check Arena | VerifyIt</title>
     <meta name="description"
-        content="Test your misinformation radar! Swipe right for Real, left for Fake across 10 viral claims. Fast, tactile, and educational.">
+        content="Test your misinformation radar against live Indian fact-check debunks and everyday UPI, WhatsApp, and SMS scams.">
 
-    <!-- Premium Google Fonts: Plus Jakarta Sans, Outfit, JetBrains Mono -->
+    <!-- Editorial Typography: Newsreader + Plus Jakarta Sans + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="stylesheet" href="style.css">
 
     <style>
-        /* ==========================================================================
-           Swipe The Fake — Modern Editorial Arena Design System
-           Dual-Column Desktop Architecture · Tactile Physics · Consistent UX
-           ========================================================================== */
         :root {
-            --bg-game-canvas: #F8FAFC;
+            --bg-game-canvas: #F6F4EE;
             --card-surface: #FFFFFF;
-            --border-clean: #E2E8F0;
-            --border-hover: #CBD5E1;
-            --text-title: #0F172A;
-            --text-body-slate: #334155;
-            --text-sub: #64748B;
-            --brand-blue: #2563EB;
-            --brand-blue-hover: #1D4ED8;
-            --status-fake: #DC2626;
-            --status-real: #16A34A;
-            --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --border-clean: #E2DED5;
+            --border-hover: #C9C3B6;
+            --text-title: #111318;
+            --text-body-slate: #2D3139;
+            --text-sub: #626874;
+            --brand-blue: #1D4ED8;
+            --status-fake: #B91C1C;
+            --status-real: #15803D;
+            --font-heading: 'Newsreader', Georgia, serif;
+            --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
         }
 
         .game-page-body {
@@ -48,41 +44,32 @@
             font-family: var(--font-ui);
         }
 
-        /* Header Tool Buttons */
         .btn-header-tool {
             background: #FFFFFF;
             border: 1px solid var(--border-clean);
             color: var(--text-body-slate);
             font-family: var(--font-ui);
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 600;
-            padding: 8px 13px;
-            border-radius: var(--radius-sm, 8px);
+            padding: 7px 12px;
+            border-radius: 6px;
             display: inline-flex;
             align-items: center;
             gap: 6px;
             cursor: pointer;
             transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
             white-space: nowrap;
-            line-height: 1;
         }
 
         .btn-header-tool:hover {
-            background: #F8FAFC;
-            border-color: var(--border-hover);
-            color: var(--text-title);
-            transform: translateY(-1px);
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+            background: #111318;
+            border-color: #111318;
+            color: #FFFFFF;
         }
 
-        .btn-header-tool svg {
-            flex-shrink: 0;
-        }
-
-        /* Main Viewport & Dual-Column Layout */
         .game-viewport-container {
-            max-width: 1140px;
-            margin: 32px auto 60px;
+            max-width: 1160px;
+            margin: 28px auto 60px;
             padding: 0 24px;
             width: 100%;
             flex: 1;
@@ -91,14 +78,9 @@
 
         .game-dual-layout {
             display: grid;
-            grid-template-columns: 390px 1fr;
-            gap: 44px;
+            grid-template-columns: 380px 1fr;
+            gap: 40px;
             align-items: start;
-        }
-
-        /* LEFT COLUMN: Arena Briefing & Tactical Dashboard */
-        .game-sidebar-col {
-            position: relative;
         }
 
         .sidebar-sticky-panel {
@@ -106,22 +88,21 @@
             top: 86px;
             display: flex;
             flex-direction: column;
-            gap: 18px;
+            gap: 16px;
         }
 
         .game-hero-badge {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
-            background: #EFF6FF;
-            border: 1px solid #BFDBFE;
-            color: #1D4ED8;
-            font-family: var(--font-ui);
-            font-size: 0.74rem;
+            gap: 8px;
+            background: #111318;
+            color: #FFFFFF;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
             font-weight: 700;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.08em;
             padding: 5px 12px;
-            border-radius: 9999px;
+            border-radius: 4px;
             text-transform: uppercase;
             width: fit-content;
         }
@@ -130,39 +111,45 @@
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: #2563EB;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+            background: #22C55E;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+            animation: pulseDot 1.8s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
         }
 
         .game-hero-title {
             font-family: var(--font-heading);
-            font-size: clamp(2rem, 3.4vw, 2.5rem);
-            font-weight: 800;
-            letter-spacing: -0.6px;
+            font-size: clamp(2.1rem, 3.5vw, 2.75rem);
+            font-weight: 700;
+            letter-spacing: -0.025em;
             color: var(--text-title);
-            line-height: 1.15;
+            line-height: 1.08;
             margin: 0;
         }
 
+        .game-hero-title em {
+            font-style: italic;
+            color: var(--status-fake);
+        }
+
         .game-hero-sub {
-            font-family: var(--font-ui);
-            font-size: 0.98rem;
+            font-size: 0.94rem;
             color: var(--text-sub);
             line-height: 1.55;
             margin: 0;
         }
 
-        .game-hero-sub strong {
-            color: var(--text-title);
-        }
-
-        /* Performance Stats Card */
+        /* Stats Card */
         .arena-stats-card {
             background: #FFFFFF;
             border: 1px solid var(--border-clean);
-            border-radius: 16px;
-            padding: 18px 20px;
-            box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04);
+            border-top: 3px solid var(--text-title);
+            border-radius: 8px;
+            padding: 16px;
         }
 
         .arena-stats-header {
@@ -170,35 +157,25 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 12px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid var(--border-clean);
         }
 
         .arena-stats-title {
-            font-family: var(--font-heading);
-            font-size: 0.82rem;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
             font-weight: 700;
-            color: var(--text-title);
             text-transform: uppercase;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.06em;
+            color: var(--text-title);
         }
 
         .btn-stats-reset-link {
-            background: transparent;
+            background: none;
             border: none;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
             color: var(--text-sub);
-            font-family: var(--font-ui);
-            font-size: 0.74rem;
-            font-weight: 600;
             cursor: pointer;
-            padding: 2px 8px;
-            border-radius: 4px;
-            transition: all 0.2s ease;
-        }
-
-        .btn-stats-reset-link:hover {
-            background: #FEE2E2;
-            color: #DC2626;
+            text-decoration: underline;
         }
 
         .arena-stats-grid {
@@ -208,9 +185,9 @@
         }
 
         .arena-stat-tile {
-            background: #F8FAFC;
+            background: #FAF8F4;
             border: 1px solid var(--border-clean);
-            border-radius: 12px;
+            border-radius: 6px;
             padding: 10px 12px;
             display: flex;
             flex-direction: column;
@@ -218,290 +195,267 @@
         }
 
         .tile-label {
-            font-family: var(--font-ui);
-            font-size: 0.7rem;
-            font-weight: 600;
-            color: var(--text-sub);
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
             text-transform: uppercase;
-            letter-spacing: 0.3px;
+            color: var(--text-sub);
         }
 
         .tile-val {
-            font-family: var(--font-heading);
-            font-size: 1.3rem;
+            font-size: 1.15rem;
             font-weight: 800;
             color: var(--text-title);
-            line-height: 1.2;
         }
 
-        .tile-val.val-green {
-            color: #16A34A;
-        }
+        .val-green { color: var(--status-real); }
+        .val-blue { color: var(--brand-blue); }
 
-        .tile-val.val-blue {
-            color: #2563EB;
-        }
-
-        /* How to Play / Friendly Guide Card */
+        /* How to Play */
         .arena-guide-card {
             background: #FFFFFF;
             border: 1px solid var(--border-clean);
-            border-radius: 16px;
-            padding: 18px 20px;
-            box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04);
+            border-radius: 8px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
         }
 
         .guide-heading {
-            font-family: var(--font-heading);
-            font-size: 0.82rem;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
             font-weight: 700;
-            color: var(--text-title);
             text-transform: uppercase;
-            letter-spacing: 0.4px;
-            margin-bottom: 14px;
+            letter-spacing: 0.06em;
+            color: var(--text-title);
         }
 
         .guide-item {
             display: flex;
             align-items: center;
-            gap: 14px;
-            margin-bottom: 14px;
-        }
-
-        .guide-item:last-child {
-            margin-bottom: 0;
+            gap: 12px;
         }
 
         .guide-icon-box {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
+            width: 34px;
+            height: 34px;
+            border-radius: 6px;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
         }
 
-        .guide-icon-box.box-fake {
-            background: #FEF2F2;
-            color: #DC2626;
-            border: 1px solid #FECACA;
-        }
-
-        .guide-icon-box.box-real {
-            background: #F0FDF4;
-            color: #16A34A;
-            border: 1px solid #BBF7D0;
-        }
-
-        .guide-icon-box.box-hint {
-            background: #FEF9C3;
-            color: #CA8A04;
-            border: 1px solid #FDE047;
-        }
+        .box-fake { background: #FEF2F2; color: var(--status-fake); border: 1px solid #FECACA; }
+        .box-real { background: #F0FDF4; color: var(--status-real); border: 1px solid #BBF7D0; }
+        .box-hint { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
 
         .guide-text {
             display: flex;
             flex-direction: column;
-            gap: 2px;
-        }
-
-        .guide-text strong {
-            font-family: var(--font-heading);
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: var(--text-title);
+            font-size: 0.84rem;
         }
 
         .guide-text span {
-            font-family: var(--font-ui);
-            font-size: 0.77rem;
+            font-size: 0.76rem;
             color: var(--text-sub);
-            line-height: 1.35;
         }
 
-        /* RIGHT COLUMN: Swiping Game Deck & Interactive Controls */
-        .game-interactive-col {
-            width: 100%;
+        /* Mode Selector & Live Sync Bar */
+        .mode-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
         }
 
-        /* Progress Card */
+        .mode-pills {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .mode-pill {
+            background: #FFFFFF;
+            border: 1px solid var(--border-clean);
+            color: var(--text-body-slate);
+            font-family: var(--font-ui);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 7px 13px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .mode-pill:hover {
+            border-color: var(--text-title);
+        }
+
+        .mode-pill.active {
+            background: #111318;
+            border-color: #111318;
+            color: #FFFFFF;
+        }
+
+        .btn-sync-live {
+            background: #FFFFFF;
+            border: 1px solid var(--border-clean);
+            color: var(--brand-blue);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 7px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+        }
+
+        .btn-sync-live:hover {
+            background: #EFF6FF;
+            border-color: var(--brand-blue);
+        }
+
+        .btn-sync-live.syncing svg {
+            animation: spinSync 1s linear infinite;
+        }
+
+        @keyframes spinSync {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Progress & Telemetry HUD */
         .game-progress-card {
             background: #FFFFFF;
             border: 1px solid var(--border-clean);
-            border-radius: 14px;
-            padding: 12px 18px;
-            margin-bottom: 14px;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+            border-radius: 8px;
+            padding: 12px 16px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
         }
 
         .progress-info {
-            display: flex;
-            align-items: baseline;
-            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            white-space: nowrap;
         }
 
-        .progress-current {
-            font-family: var(--font-heading);
-            font-size: 1.25rem;
-            font-weight: 800;
-            color: var(--text-title);
-        }
-
-        .progress-total {
-            font-family: var(--font-ui);
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--text-sub);
-        }
+        .progress-total { color: var(--text-sub); font-weight: 500; }
 
         .progress-bar-track {
             flex: 1;
-            max-width: 180px;
-            height: 6px;
-            background: #F1F5F9;
-            border-radius: 9999px;
+            min-width: 100px;
+            height: 7px;
+            background: #EDEAE1;
+            border-radius: 999px;
             overflow: hidden;
-            border: 1px solid #E2E8F0;
         }
 
         .progress-bar-fill {
             height: 100%;
-            background: var(--brand-blue);
-            border-radius: 9999px;
+            background: #111318;
             transition: width 0.25s ease;
         }
 
-        .progress-controls-right {
+        .hud-badges-right {
             display: flex;
             align-items: center;
             gap: 8px;
         }
 
-        .score-pill-tag {
-            background: #F8FAFC;
-            border: 1px solid var(--border-clean);
-            padding: 5px 12px;
-            border-radius: 9999px;
-            font-family: var(--font-ui);
-            font-size: 0.8rem;
+        .hud-pill {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
             font-weight: 700;
-            color: var(--text-title);
+            padding: 4px 10px;
+            border-radius: 4px;
+            background: #FAF8F4;
+            border: 1px solid var(--border-clean);
         }
 
-        .btn-fresh-deck {
-            background: #FFFFFF;
-            border: 1px solid var(--border-clean);
-            color: var(--text-sub);
-            font-family: var(--font-ui);
-            font-size: 0.76rem;
-            font-weight: 700;
-            padding: 5px 11px;
-            border-radius: 9999px;
-            cursor: pointer;
-            display: inline-flex;
+        .hud-streak {
+            background: #FEF3C7;
+            border-color: #FDE68A;
+            color: #92400E;
+            display: none;
+        }
+
+        .hud-streak.active { display: inline-flex; align-items: center; gap: 4px; }
+
+        .hud-timer {
+            background: #FEF2F2;
+            border-color: #FECACA;
+            color: var(--status-fake);
+            display: none;
+        }
+
+        .hud-timer.active { display: inline-flex; }
+
+        .hud-lives {
+            display: none;
             align-items: center;
-            gap: 5px;
-            transition: all 0.2s ease;
+            gap: 3px;
+            font-size: 0.9rem;
         }
 
-        .btn-fresh-deck:hover {
-            background: #F8FAFC;
-            color: var(--brand-blue);
-            border-color: var(--brand-blue);
-            transform: translateY(-1px);
-        }
+        .hud-lives.active { display: inline-flex; }
 
-        /* Non-blocking Live Feedback Toast Pill */
+        /* Feedback Bar */
         .swipe-feedback-bar {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
             margin-bottom: 12px;
-            position: relative;
-            z-index: 25;
-            min-height: 38px;
         }
 
         .feedback-pill {
-            display: inline-flex;
+            display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 5px 14px;
-            border-radius: 9999px;
-            font-size: 0.82rem;
+            justify-content: space-between;
+            padding: 9px 14px;
+            border-radius: 6px;
+            font-size: 0.84rem;
             font-weight: 700;
-            font-family: var(--font-ui);
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-            animation: slideDownPill 0.2s ease-out;
-            transition: all 0.2s ease;
         }
 
-        @keyframes slideDownPill {
-            from { opacity: 0; transform: translateY(-8px); }
-            to { opacity: 1; transform: translateY(0); }
+        .feedback-pill.is-correct {
+            background: #F0FDF4;
+            border: 1px solid #BBF7D0;
+            color: var(--status-real);
         }
 
-        .feedback-pill.pill-correct {
-            background: #ECFDF5;
-            border: 1px solid #A7F3D0;
-            color: #065F46;
-        }
-
-        .feedback-pill.pill-wrong {
+        .feedback-pill.is-wrong {
             background: #FEF2F2;
             border: 1px solid #FECACA;
-            color: #991B1B;
-        }
-
-        .feedback-status-text {
-            font-weight: 700;
-            font-size: 0.82rem;
-            letter-spacing: 0.2px;
+            color: var(--status-fake);
         }
 
         .btn-feedback-expand {
             background: #FFFFFF;
-            border: 1px solid rgba(0, 0, 0, 0.1);
+            border: 1px solid currentColor;
             color: inherit;
-            border-radius: 9999px;
-            padding: 2px 10px;
-            font-size: 0.73rem;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
             font-weight: 700;
-            font-family: var(--font-ui);
+            padding: 3px 9px;
+            border-radius: 4px;
             cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            transition: all 0.15s ease;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-        }
-
-        .btn-feedback-expand:hover {
-            background: #F8FAFC;
-            transform: scale(1.03);
         }
 
         .feedback-drawer {
+            margin-top: 8px;
             background: #FFFFFF;
             border: 1px solid var(--border-clean);
-            border-radius: 12px;
-            padding: 12px 16px;
-            margin-top: 8px;
-            box-shadow: 0 10px 25px -4px rgba(15, 23, 42, 0.1);
-            text-align: left;
-            width: 100%;
-            max-width: 460px;
-            animation: fadeInDrawer 0.2s ease;
-        }
-
-        @keyframes fadeInDrawer {
-            from { opacity: 0; transform: translateY(-4px); }
-            to { opacity: 1; transform: translateY(0); }
+            border-radius: 6px;
+            padding: 12px 14px;
+            font-size: 0.85rem;
+            color: var(--text-body-slate);
         }
 
         .feedback-drawer-header {
@@ -512,335 +466,309 @@
         }
 
         .feedback-drawer-verdict {
-            font-family: var(--font-ui);
+            font-family: var(--font-mono);
             font-size: 0.72rem;
             font-weight: 700;
-            padding: 2px 8px;
-            border-radius: 9999px;
             text-transform: uppercase;
         }
 
-        .feedback-drawer-verdict.verdict-real {
-            background: #ECFDF5;
-            color: #059669;
-            border: 1px solid #A7F3D0;
-        }
-
-        .feedback-drawer-verdict.verdict-fake {
-            background: #FEF2F2;
-            color: #DC2626;
-            border: 1px solid #FECACA;
-        }
-
         .btn-drawer-close {
-            background: transparent;
+            background: none;
             border: none;
-            color: var(--text-sub);
             cursor: pointer;
-            font-size: 0.85rem;
-            padding: 2px 6px;
-            border-radius: 4px;
+            font-size: 0.9rem;
+            color: var(--text-sub);
         }
 
-        .btn-drawer-close:hover {
-            background: #F1F5F9;
-            color: var(--text-title);
+        .drawer-proof-link {
+            display: inline-block;
+            margin-top: 8px;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--brand-blue);
+            text-decoration: none;
         }
 
-        .feedback-drawer-explanation {
-            font-size: 0.86rem;
-            color: var(--text-body-slate);
-            line-height: 1.5;
-            margin: 0;
-            font-family: var(--font-ui);
-        }
+        .drawer-proof-link:hover { text-decoration: underline; }
 
-        /* Card Swipe Container */
+        /* Swipe Card Stack */
         .swipe-stack-container {
             position: relative;
-            width: 100%;
-            height: clamp(380px, 48vh, 450px);
+            height: 390px;
+            margin-bottom: 18px;
+            user-select: none;
             perspective: 1000px;
-            margin-bottom: 20px;
         }
 
-        /* Swipe Card - Clean Linear & Apple Aesthetic */
         .swipe-card {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             background: #FFFFFF;
-            border: 1px solid var(--border-clean);
-            border-radius: 20px;
-            box-shadow: 0 10px 30px -4px rgba(15, 23, 42, 0.08), 0 2px 8px -2px rgba(15, 23, 42, 0.04);
-            padding: 26px 26px 22px;
+            border: 1px solid var(--border-hover);
+            border-top: 4px solid #111318;
+            border-radius: 10px;
+            padding: 24px 26px;
             display: flex;
             flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 12px 30px -6px rgba(17, 19, 24, 0.12);
             cursor: grab;
-            user-select: none;
             touch-action: none;
-            overflow: hidden;
-            transform-origin: 50% 100%;
-            transition: box-shadow 0.2s ease;
-            box-sizing: border-box;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
         }
 
-        .swipe-card:active {
-            cursor: grabbing;
-        }
+        .swipe-card.skin-whatsapp { border-top-color: #16A34A; }
+        .swipe-card.skin-sms { border-top-color: #D97706; }
+        .swipe-card.skin-social { border-top-color: #1D4ED8; }
+        .swipe-card.skin-news { border-top-color: #111318; }
 
-        /* Stack Cards Behind (Depth) */
-        .swipe-card.card-behind.card-behind-1 {
-            transform: translateY(10px) scale(0.965);
-            opacity: 0.65;
+        .swipe-card:active { cursor: grabbing; }
+
+        .card-behind-1 {
+            transform: scale(0.96) translateY(12px);
+            opacity: 0.7;
             z-index: 1;
             pointer-events: none;
-            background: #FAFAFA;
-            border-color: #E2E8F0;
-            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
         }
 
-        .swipe-card.card-behind.card-behind-2 {
-            transform: translateY(18px) scale(0.93);
-            opacity: 0.35;
+        .card-behind-2 {
+            transform: scale(0.92) translateY(22px);
+            opacity: 0.4;
             z-index: 0;
             pointer-events: none;
-            background: #F4F4F5;
-            border-color: #E2E8F0;
         }
 
-        .swipe-card.card-top {
-            z-index: 2;
-        }
+        .card-top { z-index: 3; }
 
-        /* Drag Stamp Indicators */
         .card-stamp {
             position: absolute;
-            top: 22px;
-            padding: 5px 16px;
-            font-family: var(--font-heading);
+            top: 26px;
+            padding: 6px 14px;
+            border: 3px solid;
+            border-radius: 6px;
+            font-family: var(--font-mono);
             font-size: 1.25rem;
             font-weight: 800;
-            letter-spacing: 1.5px;
-            border-radius: 8px;
+            letter-spacing: 0.08em;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.12s ease;
             z-index: 10;
         }
 
         .stamp-fake {
-            left: 20px;
-            color: #DC2626;
-            background: rgba(254, 242, 242, 0.95);
-            border: 2px solid #EF4444;
-            transform: rotate(-15deg);
+            right: 24px;
+            color: var(--status-fake);
+            border-color: var(--status-fake);
+            background: rgba(254, 242, 242, 0.92);
+            transform: rotate(12deg);
         }
 
         .stamp-real {
-            right: 20px;
-            color: #16A34A;
-            background: rgba(236, 253, 245, 0.95);
-            border: 2px solid #10B981;
-            transform: rotate(15deg);
+            left: 24px;
+            color: var(--status-real);
+            border-color: var(--status-real);
+            background: rgba(240, 253, 244, 0.92);
+            transform: rotate(-12deg);
         }
 
-        /* Card Content Layout & Modern Typography */
         .card-top-meta {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            margin-bottom: 14px;
-            gap: 8px;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .card-origin-tag {
-            background: #F1F5F9;
-            border: 1px solid var(--border-clean);
-            color: var(--text-body-slate);
-            font-family: var(--font-ui);
-            font-size: 0.74rem;
-            font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 9999px;
-            letter-spacing: 0.2px;
             display: inline-flex;
             align-items: center;
             gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-title);
+            background: #FAF8F4;
+            border: 1px solid var(--border-clean);
+            padding: 4px 10px;
+            border-radius: 4px;
         }
 
         .card-origin-dot {
             width: 6px;
             height: 6px;
             border-radius: 50%;
-            background: var(--brand-blue);
-            flex-shrink: 0;
+            background: var(--status-fake);
         }
 
+        .card-origin-dot.is-live { background: #16A34A; }
+
         .card-category-tag {
-            color: var(--text-sub);
-            font-size: 0.76rem;
-            font-family: var(--font-ui);
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
             font-weight: 600;
+            color: var(--text-sub);
+            background: #EDEAE1;
+            padding: 4px 10px;
+            border-radius: 4px;
         }
+
+        .format-forwarded-strip {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.74rem;
+            font-style: italic;
+            color: #15803D;
+            margin-top: 8px;
+        }
+
+        .format-forwarded-strip.visible { display: inline-flex; }
 
         .card-claim-quote {
             flex: 1;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            text-align: left;
-            padding: 8px 0;
+            padding: 10px 0;
         }
 
         .card-claim-text {
             font-family: var(--font-heading);
-            font-size: clamp(1.15rem, 2.2vw, 1.35rem);
-            font-weight: 700;
-            line-height: 1.55;
+            font-size: clamp(1.18rem, 2vw, 1.42rem);
+            font-weight: 600;
+            line-height: 1.38;
             color: var(--text-title);
             margin: 0;
         }
 
         .card-hint-drawer {
-            background: #EFF6FF;
-            border: 1px solid #BFDBFE;
-            border-radius: 12px;
-            padding: 12px 16px;
-            margin-top: 12px;
-            font-family: var(--font-ui);
-            font-size: 0.84rem;
-            color: #1E40AF;
-            line-height: 1.5;
             display: none;
+            background: #FFFBEB;
+            border: 1px solid #FDE68A;
+            border-radius: 6px;
+            padding: 9px 12px;
+            font-size: 0.82rem;
+            color: #92400E;
+            margin-bottom: 10px;
         }
 
-        .hint-title {
-            color: #1E3A8A;
-            display: block;
-            margin-bottom: 2px;
-            font-weight: 700;
-        }
+        .card-hint-drawer.visible { display: block; }
 
         .card-bottom-actions {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            padding-top: 10px;
-            margin-top: auto;
+            justify-content: space-between;
+            gap: 10px;
+            border-top: 1px solid var(--border-clean);
+            padding-top: 12px;
         }
 
-        .btn-hint-toggle {
-            background: #F8FAFC;
+        .lifeline-btn {
+            background: #FAF8F4;
             border: 1px solid var(--border-clean);
             color: var(--text-body-slate);
-            font-size: 0.76rem;
-            font-weight: 600;
-            font-family: var(--font-ui);
-            padding: 6px 13px;
-            border-radius: 9999px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 6px 11px;
+            border-radius: 5px;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            transition: all 0.2s ease;
+            gap: 5px;
+            transition: all 0.15s ease;
         }
 
-        .btn-hint-toggle:hover {
-            background: #FFFFFF;
-            color: var(--brand-blue);
-            border-color: var(--brand-blue);
-            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
+        .lifeline-btn:hover:not(:disabled) {
+            background: #111318;
+            color: #FFFFFF;
+            border-color: #111318;
         }
 
-        /* Tactile Swipe Action Buttons */
+        .lifeline-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .card-source-date {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: var(--text-sub);
+        }
+
+        /* Swipe Action Buttons */
         .swipe-controls-bar {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 14px;
-            margin-bottom: 16px;
+            margin-bottom: 12px;
         }
 
         .btn-swipe-action {
+            padding: 14px 18px;
+            border-radius: 8px;
+            border: 1px solid;
+            cursor: pointer;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            padding: 14px 18px;
-            border-radius: 16px;
-            font-family: var(--font-heading);
-            cursor: pointer;
-            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-            position: relative;
-        }
-
-        .action-main-text {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 1.08rem;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-        }
-
-        .action-sub-hint {
+            gap: 3px;
+            transition: all 0.15s ease;
             font-family: var(--font-ui);
-            font-size: 0.74rem;
-            font-weight: 600;
-            margin-top: 4px;
-            opacity: 0.85;
         }
 
         .btn-swipe-fake {
-            background: #FFFFFF;
-            border: 2px solid #FECACA;
-            color: #DC2626;
-            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.08);
+            background: #FEF2F2;
+            border-color: #FECACA;
+            color: var(--status-fake);
         }
 
         .btn-swipe-fake:hover {
-            background: #FEF2F2;
-            border-color: #EF4444;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 22px rgba(239, 68, 68, 0.18);
-        }
-
-        .btn-swipe-fake:active {
-            transform: translateY(0);
+            background: var(--status-fake);
+            color: #FFFFFF;
+            border-color: var(--status-fake);
         }
 
         .btn-swipe-real {
-            background: #FFFFFF;
-            border: 2px solid #BBF7D0;
-            color: #16A34A;
-            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.08);
+            background: #F0FDF4;
+            border-color: #BBF7D0;
+            color: var(--status-real);
         }
 
         .btn-swipe-real:hover {
-            background: #F0FDF4;
-            border-color: #10B981;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 22px rgba(22, 163, 74, 0.18);
+            background: var(--status-real);
+            color: #FFFFFF;
+            border-color: var(--status-real);
         }
 
-        .btn-swipe-real:active {
-            transform: translateY(0);
+        .action-main-text {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.96rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+        }
+
+        .action-sub-hint {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            opacity: 0.85;
         }
 
         .keyboard-shortcuts-pill {
             text-align: center;
-            font-size: 0.76rem;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
             color: var(--text-sub);
-            font-family: var(--font-ui);
-            font-weight: 500;
         }
 
         .key-cap {
             background: #FFFFFF;
             border: 1px solid var(--border-clean);
-            padding: 2px 7px;
+            padding: 2px 6px;
             border-radius: 4px;
             font-weight: 700;
             color: var(--text-title);
@@ -851,269 +779,161 @@
             display: none;
             background: #FFFFFF;
             border: 1px solid var(--border-clean);
-            border-radius: 20px;
-            padding: 36px 28px;
-            box-shadow: 0 10px 30px -4px rgba(15, 23, 42, 0.08);
+            border-top: 4px solid #111318;
+            border-radius: 10px;
+            padding: 32px 28px;
             text-align: center;
-            animation: fadeInResults 0.3s ease;
         }
 
-        @keyframes fadeInResults {
-            from { opacity: 0; transform: translateY(12px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        .results-container.visible { display: block; }
 
         .results-trophy-wrap {
-            width: 72px;
-            height: 72px;
-            background: #EFF6FF;
-            color: var(--brand-blue);
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 14px;
             border-radius: 50%;
-            display: inline-flex;
+            background: #FAF8F4;
+            border: 1px solid var(--border-clean);
+            display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 16px;
+            color: #111318;
         }
 
         .results-headline {
             font-family: var(--font-heading);
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: var(--text-title);
-            margin-bottom: 8px;
+            font-size: 1.9rem;
+            margin: 0 0 8px;
         }
 
         .results-tier-badge {
             display: inline-block;
-            font-family: var(--font-ui);
-            font-size: 0.78rem;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
             font-weight: 800;
-            letter-spacing: 0.8px;
-            padding: 4px 14px;
-            border-radius: 9999px;
-            background: #F1F5F9;
-            color: var(--brand-blue);
-            margin-bottom: 12px;
-            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 4px 12px;
+            border-radius: 4px;
+            background: #111318;
+            color: #FFFFFF;
+            margin-bottom: 10px;
         }
 
         .results-score-big {
             font-family: var(--font-heading);
-            font-size: 3.5rem;
-            font-weight: 800;
+            font-size: 3.1rem;
+            font-weight: 700;
             color: var(--text-title);
-            line-height: 1;
-            margin-bottom: 10px;
+            line-height: 1.1;
         }
 
         .results-score-sub {
-            font-size: 0.96rem;
             color: var(--text-sub);
-            max-width: 440px;
-            margin: 0 auto 26px;
-            line-height: 1.55;
-            font-family: var(--font-ui);
+            font-size: 0.94rem;
+            margin: 8px auto 22px;
+            max-width: 480px;
         }
 
         .results-actions-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
+            display: flex;
+            justify-content: center;
             gap: 12px;
-            margin-bottom: 32px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
         }
 
         .btn-share-whatsapp {
-            background: #25D366;
+            background: #15803D;
             color: #FFFFFF;
-            text-decoration: none;
-            padding: 12px 18px;
-            border-radius: 12px;
+            padding: 11px 18px;
+            border-radius: 6px;
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
+            text-decoration: none;
             display: inline-flex;
             align-items: center;
-            justify-content: center;
             gap: 8px;
-            transition: all 0.2s ease;
-            font-family: var(--font-ui);
-        }
-
-        .btn-share-whatsapp:hover {
-            background: #1EBE5D;
-            transform: translateY(-1px);
         }
 
         .btn-play-again {
-            background: #0F172A;
+            background: #111318;
             color: #FFFFFF;
             border: none;
-            padding: 12px 18px;
-            border-radius: 12px;
+            padding: 11px 18px;
+            border-radius: 6px;
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            justify-content: center;
             gap: 8px;
-            transition: all 0.2s ease;
-            font-family: var(--font-ui);
-        }
-
-        .btn-play-again:hover {
-            background: #1E293B;
-            transform: translateY(-1px);
         }
 
         .results-review-title {
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
             text-align: left;
-            font-family: var(--font-heading);
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: var(--text-title);
-            margin-bottom: 14px;
-            padding-bottom: 10px;
             border-bottom: 1px solid var(--border-clean);
+            padding-bottom: 8px;
+            margin-bottom: 14px;
         }
 
         .results-review-list {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
             text-align: left;
         }
 
-        .review-row-item {
-            background: #F8FAFC;
+        .review-item-card {
+            background: #FAF8F4;
             border: 1px solid var(--border-clean);
-            border-radius: 12px;
-            padding: 14px 16px;
+            border-left: 4px solid;
+            border-radius: 6px;
+            padding: 12px 14px;
+        }
+
+        .review-item-card.correct { border-left-color: var(--status-real); }
+        .review-item-card.wrong { border-left-color: var(--status-fake); }
+
+        .review-item-top {
             display: flex;
-            gap: 12px;
-            align-items: flex-start;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            margin-bottom: 6px;
         }
 
-        .review-row-item.was-correct {
-            border-left: 4px solid #10B981;
-        }
-
-        .review-row-item.was-wrong {
-            border-left: 4px solid #EF4444;
-        }
-
-        .review-icon {
-            flex-shrink: 0;
-            margin-top: 2px;
-        }
-
-        .review-content strong {
-            display: block;
-            font-size: 0.92rem;
+        .review-claim {
+            font-weight: 700;
+            font-size: 0.9rem;
             color: var(--text-title);
-            margin-bottom: 4px;
-            line-height: 1.4;
-            font-family: var(--font-ui);
+            margin-bottom: 5px;
         }
 
-        .review-content p {
+        .review-expl {
             font-size: 0.82rem;
             color: var(--text-sub);
-            line-height: 1.5;
-            margin: 0;
-            font-family: var(--font-ui);
+            margin-bottom: 6px;
         }
 
-        /* Responsive Breakpoints */
-        @media (max-width: 960px) {
-            .game-viewport-container {
-                margin: 20px auto 40px;
-                padding: 0 16px;
-            }
-
+        @media (max-width: 920px) {
             .game-dual-layout {
                 grid-template-columns: 1fr;
                 gap: 24px;
             }
-
             .sidebar-sticky-panel {
                 position: static;
-                text-align: center;
-                align-items: center;
-                gap: 16px;
-            }
-
-            .game-hero-sub {
-                max-width: 540px;
-                margin: 0 auto;
-            }
-
-            .arena-stats-card {
-                width: 100%;
-                max-width: 520px;
-                margin: 0 auto;
-            }
-
-            .arena-stats-grid {
-                grid-template-columns: repeat(4, 1fr);
-            }
-
-            .arena-guide-card,
-            .arena-tactical-card {
-                display: none; /* Keep swiping arena immediate on mobile */
-            }
-
-            .game-interactive-col {
-                max-width: 520px;
-                margin: 0 auto;
-            }
-        }
-
-        @media (max-width: 680px) {
-            .arena-stats-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .btn-header-tool .header-tool-label {
-                display: none;
-            }
-
-            .btn-header-tool {
-                padding: 8px;
-                width: 36px;
-                height: 36px;
-                justify-content: center;
-            }
-
-            .btn-telegram-header {
-                padding: 0;
-                width: 38px;
-                height: 38px;
-                min-width: 38px;
-                border-radius: var(--radius-sm, 8px);
-                justify-content: center;
-                gap: 0;
-            }
-
-            .btn-telegram-header .btn-telegram-text {
-                display: none;
-            }
-
-            .btn-telegram-header svg {
-                width: 18px;
-                height: 18px;
-                margin: 0;
-            }
-
-            .mobile-menu-btn {
-                display: flex;
             }
         }
     </style>
 </head>
 
 <body class="game-page-body">
-
-    <!-- Navigation Header -->
     <header class="site-header">
         <div class="header-inner">
             <a href="/" class="brand-logo" aria-label="Verify It">
@@ -1122,37 +942,16 @@
 
             <nav class="nav-links" id="mainNav">
                 <a href="/" class="nav-link">Verification Desk</a>
-                <a href="/game" class="nav-link active nav-highlight">Swipe Game</a>
+                <a href="/game" class="nav-link nav-highlight active">Swipe Game</a>
                 <a href="/forensics" class="nav-link">Spot The Fake</a>
                 <a href="/#trending-section" class="nav-link">Trending Debunks</a>
             </nav>
 
             <div class="header-actions">
-                <a href="https://t.me/Verifyitprobot" target="_blank" rel="noopener noreferrer" class="btn-telegram-header" aria-label="VerifyIt Telegram Bot" title="Open Telegram Bot Assistant">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18.784-1.291 5.918-1.859 8.785-.24.11-.476.166-.71.166-.368 0-.583-.14-.844-.313-.41-.274-2.298-1.517-2.73-1.808-.288-.194-.572-.387-.272-.693.078-.08 1.439-1.378 2.651-2.544.186-.179.37-.36.216-.541-.153-.182-.397-.11-.571-.035-.246.106-3.957 2.56-4.475 2.898-.517.338-.988.384-1.391.265-.403-.119-1.233-.393-1.838-.592-.743-.245-.802-.572-.058-.871 3.097-1.348 7.42-3.153 9.49-3.965.987-.387 1.841-.309 2.012.185.07.202.046.621.03.864z" />
-                    </svg>
-                    <span class="btn-telegram-text">Telegram Bot</span>
-                </a>
-                <button type="button" class="btn-header-tool" id="btnToggleSound" onclick="toggleSound()" title="Sound Effects: ON (Click to toggle)">
-                    <svg class="sound-on-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
-                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                    </svg>
-                    <svg class="sound-off-svg" style="display:none;" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
-                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                        <line x1="23" y1="9" x2="17" y2="15"></line>
-                        <line x1="17" y1="9" x2="23" y2="15"></line>
-                    </svg>
+                <button type="button" class="btn-header-tool" id="btnToggleSound" onclick="toggleSound()">
                     <span class="header-tool-label">Sound: ON</span>
                 </button>
-                <button type="button" class="btn-header-tool" onclick="resetGameStats()" title="Reset score record">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-                        <path d="M3 3v5h5"/>
-                    </svg>
-                    <span class="header-tool-label">Reset</span>
-                </button>
+                <button type="button" class="btn-header-tool" onclick="resetGameStats()">Reset Stats</button>
                 <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" onclick="toggleMobileMenu()">
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
                         <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -1164,1488 +963,266 @@
         </div>
     </header>
 
-    <!-- Main Game Dual-Column Layout Container -->
     <main class="game-viewport-container">
         <div class="game-dual-layout">
-            <!-- LEFT COLUMN: Arena Briefing & Guide -->
+            <!-- LEFT COLUMN -->
             <aside class="game-sidebar-col">
                 <div class="sidebar-sticky-panel">
                     <div class="game-hero-badge">
                         <span class="badge-dot-live"></span>
-                        <span>Fact or Fake Quiz</span>
+                        <span>Live Indian Bureau Feed</span>
                     </div>
-                    <h1 class="game-hero-title">Swipe The Fake</h1>
+                    <h1 class="game-hero-title">Swipe The <em>Fake</em></h1>
                     <p class="game-hero-sub">
-                        10 viral claims. Test your instincts: Swipe <strong>Left for Fake</strong>, <strong>Right for Real</strong>. Quick, fun, and non-stop.
+                        Powered by live fact-checks from <strong>Alt News</strong>, <strong>BOOM Live</strong>, <strong>Vishvas News</strong> &amp; <strong>Newschecker</strong>, mixed with everyday Indian UPI, SMS, and WhatsApp scams.
                     </p>
 
-                    <!-- Stats Grid -->
                     <div class="arena-stats-card">
                         <div class="arena-stats-header">
-                            <span class="arena-stats-title">Your Stats</span>
-                            <button type="button" class="btn-stats-reset-link" onclick="resetGameStats()" title="Reset saved scores in browser">Reset</button>
+                            <span class="arena-stats-title">Your Truth Radar</span>
+                            <button type="button" class="btn-stats-reset-link" onclick="resetGameStats()">Reset</button>
                         </div>
                         <div class="arena-stats-grid">
                             <div class="arena-stat-tile">
                                 <span class="tile-label">Best Score</span>
-                                <strong class="tile-val" id="statBestScore">0/10</strong>
+                                <strong class="tile-val" id="statBestScore">0</strong>
                             </div>
                             <div class="arena-stat-tile">
                                 <span class="tile-label">Accuracy</span>
                                 <strong class="tile-val val-green" id="statAccuracy">0%</strong>
                             </div>
                             <div class="arena-stat-tile">
-                                <span class="tile-label">Played</span>
-                                <strong class="tile-val" id="statGamesPlayed">0</strong>
+                                <span class="tile-label">Best Streak</span>
+                                <strong class="tile-val val-blue" id="statBestStreak">0x</strong>
                             </div>
                             <div class="arena-stat-tile">
-                                <span class="tile-label">Total Claims</span>
-                                <strong class="tile-val val-blue">105+</strong>
+                                <span class="tile-label">Live Cards</span>
+                                <strong class="tile-val" id="statLivePool">Loading...</strong>
                             </div>
                         </div>
                     </div>
 
-                    <!-- How to Play Guide -->
                     <div class="arena-guide-card">
                         <div class="guide-heading">How to Play</div>
                         <div class="guide-item">
-                            <div class="guide-icon-box box-fake" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-                                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                                </svg>
-                            </div>
+                            <div class="guide-icon-box box-fake">✕</div>
                             <div class="guide-text">
                                 <strong>Swipe Left for Fake</strong>
-                                <span>Rumors, false claims, and hoaxes</span>
+                                <span>UPI scams, fake SMS, AI clips &amp; hoaxes</span>
                             </div>
                         </div>
                         <div class="guide-item">
-                            <div class="guide-icon-box box-real" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg>
-                            </div>
+                            <div class="guide-icon-box box-real">✓</div>
                             <div class="guide-text">
                                 <strong>Swipe Right for Real</strong>
-                                <span>Verified news and true facts</span>
+                                <span>Verified RBI/UIDAI/IRCTC rules &amp; true news</span>
                             </div>
                         </div>
                         <div class="guide-item">
-                            <div class="guide-icon-box box-hint" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M9 18h6"></path>
-                                    <path d="M10 22h4"></path>
-                                    <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
-                                </svg>
-                            </div>
+                            <div class="guide-icon-box box-hint">★</div>
                             <div class="guide-text">
-                                <strong>Need a Hint?</strong>
-                                <span>Tap "Need Clue?" if you get stuck</span>
+                                <strong>Build Streaks &amp; Use Lifelines</strong>
+                                <span>3+ streak = bonus points &amp; +3s in Blitz mode</span>
                             </div>
                         </div>
                     </div>
                 </div>
             </aside>
 
-            <!-- RIGHT COLUMN: Swiping Deck & Interactive Controls -->
+            <!-- RIGHT COLUMN -->
             <section class="game-interactive-col">
-                <!-- Active Game Screen -->
+                <div class="mode-toolbar">
+                    <div class="mode-pills" id="modePills">
+                        <button type="button" class="mode-pill active" data-mode="daily" onclick="switchGameMode('daily', this)">Daily Mix (10)</button>
+                        <button type="button" class="mode-pill" data-mode="live" onclick="switchGameMode('live', this)">Live Bureaus</button>
+                        <button type="button" class="mode-pill" data-mode="blitz" onclick="switchGameMode('blitz', this)">60s Blitz</button>
+                        <button type="button" class="mode-pill" data-mode="survival" onclick="switchGameMode('survival', this)">3-Lives Survival</button>
+                    </div>
+                    <button type="button" class="btn-sync-live" id="btnSyncLive" onclick="syncLiveBureaus()" title="Fetch latest debunks from Indian fact-check bureaus">
+                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <polyline points="23 4 23 10 17 10"></polyline>
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                        </svg>
+                        <span id="syncBtnText">Sync Live Bureaus</span>
+                    </button>
+                </div>
+
                 <div id="gamePlayScreen">
-                    <!-- Progress Tracker -->
                     <div class="game-progress-card">
                         <div class="progress-info">
-                            <span class="progress-current" id="currentQuestionNum">1</span>
-                            <span class="progress-total">/ 10 Questions</span>
+                            <span id="currentQuestionNum">1</span>
+                            <span class="progress-total" id="totalQuestionsLabel">/ 10</span>
                         </div>
                         <div class="progress-bar-track">
                             <div class="progress-bar-fill" id="progressBarFill" style="width: 10%;"></div>
                         </div>
-                        <div class="progress-controls-right">
-                            <button type="button" class="btn-fresh-deck" onclick="reshuffleDeck()" title="Draw a fresh set of 10 claims">
-                                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5">
-                                    <polyline points="23 4 23 10 17 10"></polyline>
-                                    <polyline points="1 20 1 14 7 14"></polyline>
-                                    <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path>
-                                </svg>
-                                <span>New Questions</span>
-                            </button>
-                            <div class="score-pill-tag">
-                                Score: <span id="currentScoreCount">0</span>
-                            </div>
+                        <div class="hud-badges-right">
+                            <span class="hud-pill hud-timer" id="hudTimer">60s</span>
+                            <span class="hud-pill hud-lives" id="hudLives">❤️❤️❤️</span>
+                            <span class="hud-pill hud-streak" id="hudStreak">🔥 2x</span>
+                            <span class="hud-pill">Score: <span id="currentScoreCount">0</span></span>
                         </div>
                     </div>
 
-                    <!-- Clean Feedback Toast Pill -->
                     <div class="swipe-feedback-bar" id="swipeFeedbackBar" style="display: none;">
                         <div class="feedback-pill" id="feedbackPill">
-                            <span class="feedback-status-text" id="feedbackText">Correct</span>
-                            <button type="button" class="btn-feedback-expand" id="btnFeedbackExpand" onclick="toggleFeedbackDetail(event)" title="View explanation">
-                                <span>Why?</span>
-                            </button>
+                            <span id="feedbackText">Correct!</span>
+                            <button type="button" class="btn-feedback-expand" onclick="toggleFeedbackDetail(event)">Why?</button>
                         </div>
                         <div class="feedback-drawer" id="feedbackDetailDrawer" style="display: none;">
                             <div class="feedback-drawer-header">
-                                <span class="feedback-drawer-verdict" id="drawerVerdictBadge">Verified Fact</span>
+                                <span class="feedback-drawer-verdict" id="drawerVerdictBadge">FACT-CHECK PROOF</span>
                                 <button type="button" class="btn-drawer-close" onclick="closeFeedbackDetail(event)">✕</button>
                             </div>
-                            <p class="feedback-drawer-explanation" id="drawerExplanationText"></p>
+                            <p id="drawerExplanationText" style="margin:0;"></p>
+                            <a href="#" id="drawerProofLink" class="drawer-proof-link" target="_blank" rel="noopener noreferrer" style="display:none;">Read Bureau Debunk &rarr;</a>
                         </div>
                     </div>
 
-                    <!-- Swipe Cards Stack Area -->
                     <div class="swipe-stack-container" id="swipeContainer">
-                        <!-- Top Card (Active) -->
                         <div class="swipe-card card-top" id="topCard">
-                            <!-- Stamps -->
                             <div class="card-stamp stamp-fake" id="stampFake">FAKE ✕</div>
                             <div class="card-stamp stamp-real" id="stampReal">REAL ✓</div>
 
-                            <div class="card-top-meta">
-                                <span class="card-origin-tag" id="cardOrigin">
-                                    <span class="card-origin-dot"></span>
-                                    <span id="cardOriginText">WhatsApp Forward</span>
-                                </span>
-                                <span class="card-category-tag" id="cardCategory">Culture & National</span>
-                            </div>
-
-                            <div class="card-claim-quote">
-                                <p class="card-claim-text" id="cardClaimText">
-                                    UNESCO officially declared India's National Anthem ("Jana Gana Mana") the best anthem in the world.
-                                </p>
-                            </div>
-
-                            <div class="card-hint-drawer" id="cardHintDrawer">
-                                <strong class="hint-title">Fact-Check Clue:</strong>
-                                <span id="cardHintText">Does UNESCO actually hold competitive rankings for national anthems?</span>
-                            </div>
-
-                            <div class="card-bottom-actions">
-                                <button type="button" class="btn-hint-toggle" onclick="toggleHint()">
+                            <div>
+                                <div class="card-top-meta">
+                                    <span class="card-origin-tag">
+                                        <span class="card-origin-dot" id="cardOriginDot"></span>
+                                        <span id="cardOriginText">Loading live deck...</span>
+                                    </span>
+                                    <span class="card-category-tag" id="cardCategory">India Desk</span>
+                                </div>
+                                <div class="format-forwarded-strip" id="forwardedStrip">
                                     <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <line x1="12" y1="16" x2="12" y2="12"></line>
-                                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                                        <polyline points="15 17 20 12 15 7"></polyline>
+                                        <path d="M4 18v-2a4 4 0 0 1 4-4h12"></path>
                                     </svg>
-                                    <span>Need Clue?</span>
-                                </button>
+                                    <span>Forwarded many times on WhatsApp</span>
+                                </div>
+                            </div>
+
+                            <div class="card-claim-quote">
+                                <p class="card-claim-text" id="cardClaimText">Fetching latest Indian debunks &amp; everyday scenarios...</p>
+                            </div>
+
+                            <div>
+                                <div class="card-hint-drawer" id="cardHintDrawer">
+                                    <strong>Red Flag Clue:</strong> <span id="cardHintText"></span>
+                                </div>
+                                <div class="card-bottom-actions">
+                                    <div style="display:flex; gap:8px;">
+                                        <button type="button" class="lifeline-btn" id="btnClue" onclick="useClueLifeline()">
+                                            <span>Red Flag Clue (<span id="clueCount">2</span>)</span>
+                                        </button>
+                                        <button type="button" class="lifeline-btn" id="btnSkip" onclick="useSkipLifeline()">
+                                            <span>Skip (<span id="skipCount">1</span>)</span>
+                                        </button>
+                                    </div>
+                                    <span class="card-source-date" id="cardSourceDate"></span>
+                                </div>
                             </div>
                         </div>
 
-                        <!-- Behind Card 1 (Visual Depth) -->
-                        <div class="swipe-card card-behind card-behind-1" id="behindCard">
+                        <div class="swipe-card card-behind-1">
                             <div class="card-top-meta">
-                                <span class="card-origin-tag">Incoming Claim</span>
-                                <span class="card-category-tag">Next in Deck</span>
+                                <span class="card-origin-tag">Next in Wire</span>
+                                <span class="card-category-tag">Queued</span>
                             </div>
                             <div class="card-claim-quote">
-                                <p class="card-claim-text" style="color: #94A3B8;">
-                                    Loading next claim...
-                                </p>
+                                <p class="card-claim-text" style="color:#8C929D;">Loading next claim...</p>
                             </div>
                         </div>
-
-                        <!-- Behind Card 2 (Bottom Deck Depth) -->
-                        <div class="swipe-card card-behind card-behind-2" id="behindCard2"></div>
+                        <div class="swipe-card card-behind-2"></div>
                     </div>
 
-                    <!-- Tactile Swipe Buttons -->
                     <div class="swipe-controls-bar">
-                        <button type="button" class="btn-swipe-action btn-swipe-fake" onclick="triggerDecision(false)" id="btnFake">
-                            <span class="action-main-text">
-                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
-                                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                                </svg>
-                                <span>FAKE</span>
-                            </span>
-                            <span class="action-sub-hint">Swipe Left ←</span>
+                        <button type="button" class="btn-swipe-action btn-swipe-fake" onclick="triggerDecision(false)">
+                            <span class="action-main-text">✕ FAKE / SCAM</span>
+                            <span class="action-sub-hint">Swipe Left &larr;</span>
                         </button>
-
-                        <button type="button" class="btn-swipe-action btn-swipe-real" onclick="triggerDecision(true)" id="btnReal">
-                            <span class="action-main-text">
-                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg>
-                                <span>REAL</span>
-                            </span>
-                            <span class="action-sub-hint">Swipe Right →</span>
+                        <button type="button" class="btn-swipe-action btn-swipe-real" onclick="triggerDecision(true)">
+                            <span class="action-main-text">✓ REAL / VERIFIED</span>
+                            <span class="action-sub-hint">Swipe Right &rarr;</span>
                         </button>
                     </div>
 
-                    <!-- Keyboard Guide -->
                     <div class="keyboard-shortcuts-pill">
-                        Press <span class="key-cap">← Left Arrow</span> for Fake &nbsp;&bull;&nbsp; <span class="key-cap">→ Right Arrow</span> for Real
+                        Press <span class="key-cap">&larr; Left</span> for Fake &nbsp;&bull;&nbsp; <span class="key-cap">&rarr; Right</span> for Real &nbsp;&bull;&nbsp; <span class="key-cap">H</span> for Red Flag Clue
                     </div>
                 </div>
 
-                <!-- End of Game Results Screen -->
+                <!-- Results Screen -->
                 <div class="results-container" id="resultsScreen">
                     <div class="results-trophy-wrap">
-                        <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2">
+                        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
                             <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
                             <path d="M4 22h16"></path>
-                            <path d="M10 14.66V17c0 .55-.45 1-1 1H7c-.55 0-1 .45-1 1v1c0 .55.45 1 1 1h10c.55 0 1-.45 1-1v-1c0-.55-.45-1-1-1h-2c-.55 0-1-.45-1-1v-2.34"></path>
                             <path d="M18 4H6v7a6 6 0 0 0 12 0V4z"></path>
                         </svg>
                     </div>
-                    <h2 class="results-headline">Quiz Complete!</h2>
-                    <div class="results-tier-badge" id="resultsTierBadge">FACT-CHECK PRO</div>
+                    <h2 class="results-headline">Round Complete</h2>
+                    <div class="results-tier-badge" id="resultsTierBadge">BUREAU DETECTIVE</div>
                     <div class="results-score-big" id="resultsScoreBig">8/10</div>
-                    <p class="results-score-sub" id="resultsScoreSub">
-                        You spotted 8 out of 10 viral claims correctly. Great job spotting real facts from rumors!
-                    </p>
+                    <p class="results-score-sub" id="resultsScoreSub"></p>
 
                     <div class="results-actions-grid">
-                        <a href="#" class="btn-share-whatsapp" id="btnShareWhatsapp" target="_blank" rel="noopener noreferrer">
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                                <path d="M12.031 2C6.496 2 2 6.5 2 12.043c0 1.77.464 3.498 1.345 5.027L2 22l5.101-1.336a10.024 10.024 0 0 0 4.93 1.285h.004c5.535 0 10.031-4.5 10.031-10.043C22.066 6.5 17.566 2 12.031 2zm5.86 14.207c-.244.686-1.42 1.32-1.956 1.378-.49.052-1.127.075-3.626-.957-3.197-1.321-5.253-4.568-5.412-4.781-.158-.213-1.295-1.724-1.295-3.288 0-1.564.818-2.333 1.108-2.651.29-.317.633-.396.844-.396.21 0 .422.002.607.012.195.01.457-.074.714.545.264.633.9 2.193.978 2.352.079.158.132.343.026.555-.105.211-.158.343-.316.528-.158.185-.333.413-.475.555-.158.158-.322.33-.138.647.185.316.822 1.353 1.764 2.193 1.213 1.08 2.235 1.415 2.552 1.573.316.158.502.132.686-.079.185-.211.792-.924 1.003-1.241.21-.316.422-.264.713-.158.29.106 1.847.871 2.164 1.03.316.158.528.237.607.369.079.132.079.766-.165 1.452z"/>
-                            </svg>
-                            <span>Share on WhatsApp</span>
-                        </a>
-                        <button type="button" class="btn-play-again" onclick="restartGame()">
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-                                <polyline points="1 4 1 10 7 10"></polyline>
-                                <polyline points="23 20 23 14 17 14"></polyline>
-                                <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path>
-                            </svg>
-                            <span>Play Again</span>
-                        </button>
+                        <a href="#" class="btn-share-whatsapp" id="btnShareWhatsapp" target="_blank" rel="noopener noreferrer">Share Score on WhatsApp</a>
+                        <button type="button" class="btn-play-again" onclick="startRound()">Play Fresh Deck</button>
                     </div>
 
-                    <!-- Detailed Review breakdown (Shown ONLY at end of 10 cards) -->
-                    <h3 class="results-review-title">Answers &amp; Explanations</h3>
+                    <h3 class="results-review-title">Bureau Verification Breakdown</h3>
                     <div class="results-review-list" id="reviewListContainer"></div>
                 </div>
             </section>
         </div>
     </main>
 
-    <!-- Professional Footer -->
-    <footer class="portal-footer-block">
-        <div class="footer-wrap">
-            <div class="footer-top">
-                <div class="footer-brand-info">
-                    <div class="footer-brand-name">
-                        <svg class="footer-brand-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                            <path d="m9 12 2 2 4-4" />
-                        </svg>
-                        <span>Verify<span class="brand-accent">It</span> Portal</span>
-                    </div>
-                    <p>Interactive verification training designed to build cognitive defense against manipulated media, AI deepfakes, and viral hoaxes.</p>
-                </div>
-                <div class="footer-links-col">
-                    <strong>Portals</strong>
-                    <a href="index.html" style="color: inherit; text-decoration: none;">Verification Desk</a>
-                    <a href="forensics.html" style="color: inherit; text-decoration: none;">Spot The Fake Guide</a>
-                    <a href="game.html" style="color: inherit; text-decoration: none;">Swipe Game</a>
-                </div>
-                <div class="footer-links-col">
-                    <strong>Fact Check Bureaus</strong>
-                    <span>FactCheck.org</span>
-                    <span>BOOM Live & Alt News</span>
-                    <span>Snopes & Vishvas News</span>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <span>&copy; 2026 VerifyIt Misinformation Detection Portal</span>
-                <span>All game progress stored locally in your browser.</span>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Game Logic & High-Speed Swipe Physics Script -->
     <script>
-        // Master Curated Library of 105+ Realistic Viral Claims
-        const ALL_VIRAL_CLAIMS_POOL = [
-        {
-                "id": 1,
-                "claim": "UNESCO officially declared India's National Anthem ('Jana Gana Mana') as the 'Best Anthem in the World'.",
-                "isReal": false,
-                "category": "Culture & National",
-                "origin": "WhatsApp Viral Forward",
-                "hint": "Does UNESCO ever hold competitive voting or rank national anthems?",
-                "explanation": "Debunked: UNESCO has clarified repeatedly that it does not rank or award 'best national anthems.' This viral forward has circulated on SMS and WhatsApp since 2008."
-        },
-        {
-                "id": 2,
-                "claim": "The Reserve Bank of India (RBI) is introducing new ₹1,000 currency notes embedded with GPS nano-chips for satellite tracking.",
-                "isReal": false,
-                "category": "Economy & Banking",
-                "origin": "WhatsApp Rumor",
-                "hint": "Could passive paper hold a satellite transmitter, power cell, and antenna?",
-                "explanation": "Debunked: The RBI confirmed no ₹1,000 notes are being reintroduced and banknotes do not contain micro-transmitters or GPS tracking chips."
-        },
-        {
-                "id": 3,
-                "claim": "UNESCO officially declared Narendra Modi as the 'Best Prime Minister in the World'.",
-                "isReal": false,
-                "category": "Politics & Governance",
-                "origin": "WhatsApp Forward",
-                "hint": "Does UNESCO evaluate or rank world leaders?",
-                "explanation": "Debunked: UNESCO has never ranked political leaders or awarded a 'best prime minister' title. The claim is a fabricated viral hoax."
-        },
-        {
-                "id": 4,
-                "claim": "If you forward this message to 20 WhatsApp contacts, your checkmark will turn green and WhatsApp remains free.",
-                "isReal": false,
-                "category": "Social Media Hoax",
-                "origin": "Chain Message",
-                "hint": "Do messaging platforms use message chains to control account billing status?",
-                "explanation": "Debunked: Meta/WhatsApp never conditions service availability or checkmark colors on forwarding chain messages."
-        },
-        {
-                "id": 5,
-                "claim": "NASA satellite cameras captured India shining as the brightest country on Earth during Diwali night.",
-                "isReal": false,
-                "category": "Culture & National",
-                "origin": "Viral Facebook Image",
-                "hint": "Is the widely shared multi-colored map an actual photograph or a population composite?",
-                "explanation": "Debunked: The multi-colored map is a graphic composite created by NOAA in 2003 illustrating population growth over time, not a live Diwali photo."
-        },
-        {
-                "id": 6,
-                "claim": "Typing 'BFF' in the comments of a Facebook post checks if your account has been hacked; green text means safe.",
-                "isReal": false,
-                "category": "Cybersecurity Myth",
-                "origin": "Facebook Viral Post",
-                "hint": "Does Facebook text color animation have anything to do with password or account security?",
-                "explanation": "Debunked: 'BFF' turned green due to Facebook's Text Delights animation feature (like 'Congrats'), completely unrelated to account security."
-        },
-        {
-                "id": 7,
-                "claim": "Putting sliced red onions in your socks overnight absorbs toxic impurities and cures the flu through reflexology points.",
-                "isReal": false,
-                "category": "Health Hoax",
-                "origin": "TikTok / WhatsApp",
-                "hint": "Can food placed on outer skin draw viruses out of the respiratory bloodstream?",
-                "explanation": "Debunked: Medical science confirms viruses multiply within cellular respiratory tissue. Onions outside the body cannot draw toxins out of internal organs."
-        },
-        {
-                "id": 8,
-                "claim": "Dialing *#06# on any mobile phone displays the device's unique 15-digit IMEI number.",
-                "isReal": true,
-                "category": "Technology & Telecom",
-                "origin": "Telecom Standard",
-                "hint": "Is this a universal GSM USSD command recognized across smartphones?",
-                "explanation": "Verified Fact: Dialing *#06# is a standardized GSM protocol command that displays the International Mobile Equipment Identity (IMEI) number on any phone."
-        },
-        {
-                "id": 9,
-                "claim": "Three blue checkmarks on WhatsApp mean the government is actively monitoring your chat messages.",
-                "isReal": false,
-                "category": "Privacy & Surveillance",
-                "origin": "WhatsApp Forward",
-                "hint": "Does WhatsApp even have a three-checkmark UI state?",
-                "explanation": "Debunked: WhatsApp uses single grey (sent), double grey (delivered), and double blue (read). Chats have end-to-end encryption; three checkmarks do not exist."
-        },
-        {
-                "id": 10,
-                "claim": "A backward-spinning hurricane causes toilet water to flush clockwise in the northern hemisphere and counterclockwise in the south.",
-                "isReal": false,
-                "category": "Science Myth",
-                "origin": "Common Folklore",
-                "hint": "Is the Coriolis force strong enough on small household bowl volumes?",
-                "explanation": "Debunked: While Coriolis affects massive storms like cyclones, household toilet swirl direction is determined entirely by the angle of the plumbing jets."
-        },
-        {
-                "id": 11,
-                "claim": "The Reserve Bank of India (RBI) confirmed that currency notes with writing on them remain legal tender and can be deposited in banks.",
-                "isReal": true,
-                "category": "Banking & Economy",
-                "origin": "RBI Official Circular",
-                "hint": "Did the RBI clarify its Clean Note Policy regarding scribbled banknotes?",
-                "explanation": "Verified Fact: The RBI clarified under its Clean Note Policy that banknotes with writing or scribbles remain valid legal tender and are fully acceptable at banks."
-        },
-        {
-                "id": 12,
-                "claim": "Drinking water stored in copper vessels overnight imparts micro trace amounts of copper with mild antimicrobial properties.",
-                "isReal": true,
-                "category": "Health & Chemistry",
-                "origin": "Peer-Reviewed Studies",
-                "hint": "Does the oligodynamic effect of copper show antibacterial activity in laboratory tests?",
-                "explanation": "Verified Fact: Copper exhibits the oligodynamic effect, where trace copper ions dissolve into stored water and inhibit bacteria like E. coli within safe daily dietary limits."
-        },
-        {
-                "id": 13,
-                "claim": "Leaving your phone charger plugged into the wall without a phone connected consumes active electricity and spikes electric bills significantly.",
-                "isReal": false,
-                "category": "Energy & Tech",
-                "origin": "Viral Advice",
-                "hint": "How many milliwatts does an idle modern switched-mode transformer actually draw?",
-                "explanation": "Debunked: Modern certified phone chargers draw less than 0.1 to 0.2 watts in standby vampire mode, costing less than a few cents per year if left plugged."
-        },
-        {
-                "id": 14,
-                "claim": "A viral circular claims the Indian government is deducting ₹2,500 from every citizen's bank account for national disaster relief.",
-                "isReal": false,
-                "category": "Government Scheme",
-                "origin": "Fake Circular",
-                "hint": "Check official PIB Fact Check notices on unauthorized bank debits.",
-                "explanation": "Debunked: PIB Fact Check declared this circular completely fabricated. The government does not deduct disaster tax directly from private savings accounts."
-        },
-        {
-                "id": 15,
-                "claim": "Honey found in ancient Egyptian tombs dating back over 3,000 years remains completely edible and unspotted by bacteria.",
-                "isReal": true,
-                "category": "Food Science & History",
-                "origin": "Archaeological Research",
-                "hint": "Does honey's low moisture content and high acidity prevent microbial bacterial growth indefinitely?",
-                "explanation": "Verified Fact: Archaeologists excavating Egyptian tombs found 3,000-year-old pots of honey still preserved, because low water activity and hydrogen peroxide prevent bacterial decay."
-        },
-        {
-                "id": 16,
-                "claim": "A viral photo shows Pope Francis walking outdoors wearing a stylish white Balenciaga designer puffer jacket.",
-                "isReal": false,
-                "category": "AI Deepfakes & Media",
-                "origin": "Midjourney AI Creation",
-                "hint": "Examine the fingers, glasses bridge, and crucifix chain for blurring.",
-                "explanation": "Debunked: This viral image was generated using Midjourney v5 by a construction worker in Chicago. The Vatican confirmed the photograph is synthetic."
-        },
-        {
-                "id": 17,
-                "claim": "A video shows Ukrainian President Volodymyr Zelensky ordering soldiers to lay down arms and surrender to Russian forces.",
-                "isReal": false,
-                "category": "Deepfakes & War",
-                "origin": "Hacked TV Broadcast",
-                "hint": "Inspect the unnatural head tilt, neck seam, and static facial muscle expressions.",
-                "explanation": "Debunked: This video was an AI deepfake broadcast during a cyberattack on Ukrainian TV news in March 2022. President Zelensky immediately released a real rebuttal video."
-        },
-        {
-                "id": 18,
-                "claim": "A photo showing a large plume of black smoke near the Pentagon in May 2023 caused a brief 500-point dip in the US S&P 500 stock index.",
-                "isReal": false,
-                "category": "AI Hoax & Financial Impact",
-                "origin": "AI Generated Twitter Post",
-                "hint": "Did the Arlington Fire Department or DoD confirm any explosion on site?",
-                "explanation": "Debunked: Arlington Police and the Pentagon confirmed no explosion occurred. The image was an AI-generated fake posted by verified rogue social media accounts."
-        },
-        {
-                "id": 19,
-                "claim": "Viral photos showed former US President Donald Trump being physically tackled and arrested by NYPD officers in March 2023.",
-                "isReal": false,
-                "category": "AI Deepfakes",
-                "origin": "Midjourney Generated",
-                "hint": "Look at the unnatural hands, distorted badges, and inconsistent officer uniforms.",
-                "explanation": "Debunked: The images were generated using Midjourney by journalist Eliot Higgins to demonstrate how easily AI images can spread false news narratives."
-        },
-        {
-                "id": 20,
-                "claim": "An audio clip circulated of US President Joe Biden calling voters in New Hampshire telling them to stay home during the primary election.",
-                "isReal": false,
-                "category": "Voice Clones & Elections",
-                "origin": "AI Robocall",
-                "hint": "Did federal regulators fine a political consultant for deploying synthetic voice robocalls?",
-                "explanation": "Debunked: The FCC investigated and confirmed this was an AI-cloned audio robocall created using ElevenLabs software. The consultant responsible was fined millions by the FCC."
-        },
-        {
-                "id": 21,
-                "claim": "A photo shows a giant shark swimming down a flooded highway in Florida during Hurricane Ian.",
-                "isReal": false,
-                "category": "Digital Photomontage",
-                "origin": "Repeated Urban Legend",
-                "hint": "Has this exact same cutout shark photo appeared after Hurricane Irene, Sandy, and Harvey?",
-                "explanation": "Debunked: The 'highway shark' is a recurring photoshop hoax created by overlaying a 2005 photo of a great white shark originally published in Africa Geographic."
-        },
-        {
-                "id": 22,
-                "claim": "A video circulated showing billionaire Elon Musk promoting a quantum trading platform that guarantees ₹2,00,000 daily returns.",
-                "isReal": false,
-                "category": "AI Deepfakes & Scams",
-                "origin": "YouTube Scam Ad",
-                "hint": "Watch the lip synchronization against the spoken audio syllables.",
-                "explanation": "Debunked: Scammers took real archival interviews of Elon Musk and used neural audio/lip dubbing to promote fraudulent crypto investment schemes."
-        },
-        {
-                "id": 23,
-                "claim": "Researchers at Stanford and Google developed AI models that can generate 3D video scenes from 2D photos using Neural Radiance Fields (NeRFs).",
-                "isReal": true,
-                "category": "AI Research & Graphics",
-                "origin": "Computer Vision Science",
-                "hint": "Is NeRF a recognized breakthrough in computer graphics published at major conferences?",
-                "explanation": "Verified Fact: Neural Radiance Fields (NeRF) represents a legitimate AI breakthrough in synthesizing novel photorealistic viewpoints of complex 3D scenes from 2D images."
-        },
-        {
-                "id": 24,
-                "claim": "A viral photo showed Russian President Vladimir Putin kneeling and kissing the hand of Chinese President Xi Jinping during a state visit.",
-                "isReal": false,
-                "category": "AI Imagery",
-                "origin": "Social Media Viral",
-                "hint": "Inspect the hands, elongated ears, and blurred heads of diplomats in the background.",
-                "explanation": "Debunked: The image is an AI-generated synthetic picture. In the image, the kneeling figure's hand appears disproportionately large and background figures are distorted."
-        },
-        {
-                "id": 25,
-                "claim": "In 2024, the US Federal Communications Commission (FCC) officially outlawed robocalls using AI-generated voices.",
-                "isReal": true,
-                "category": "AI Policy & Regulation",
-                "origin": "FCC Official Ruling",
-                "hint": "Did the FCC issue a unanimous ruling targeting synthetic voice telemarketing?",
-                "explanation": "Verified Fact: On February 8, 2024, the FCC declared voice cloning in robocalls illegal under the Telephone Consumer Protection Act to protect citizens from scams."
-        },
-        {
-                "id": 26,
-                "claim": "A viral video shows French President Emmanuel Macron dancing wildly in a nightclub during nationwide pension protests.",
-                "isReal": false,
-                "category": "Deepfake Video",
-                "origin": "TikTok Viral",
-                "hint": "Compare the body proportions and face-swapping seam near the hairline.",
-                "explanation": "Debunked: The video was created using a deepfake face-swap tool over an Instagram influencer's dancing video. Agence France-Presse (AFP) debunked it."
-        },
-        {
-                "id": 27,
-                "claim": "Viral photos showed Taylor Swift endorsing a specific political candidate on social media with customized merchandise.",
-                "isReal": false,
-                "category": "AI Disinformation",
-                "origin": "Synthetic Campaign Posts",
-                "hint": "Were these synthetic fans wearing 'Swifties for Trump' AI-generated images?",
-                "explanation": "Debunked: Multiple images featuring AI-generated women wearing campaign merchandise were circulated online. Swift later issued a statement clarifying her actual stance."
-        },
-        {
-                "id": 28,
-                "claim": "A viral photo claims to show a new species of glowing purple owl discovered in the Amazon rainforest.",
-                "isReal": false,
-                "category": "Synthetic Fauna",
-                "origin": "Facebook Wildlife Group",
-                "hint": "Do any known avian species possess bioluminescent purple plumage across their entire body?",
-                "explanation": "Debunked: Biologists confirmed no such purple owl exists. The image was generated using Midjourney and shared by AI image farming pages."
-        },
-        {
-                "id": 29,
-                "claim": "In 2023, Deepfake audio imitating the CEO of an energy firm tricked a UK managing director into wiring €220,000 to an offshore account.",
-                "isReal": true,
-                "category": "Cybercrime & AI",
-                "origin": "The Wall Street Journal",
-                "hint": "Did insurance investigators report one of the earliest executive voice-clone wire frauds?",
-                "explanation": "Verified Fact: Criminals used commercial AI voice-generating software to mimic the German CEO's exact vocal timbre and German accent to siphon €220,000."
-        },
-        {
-                "id": 30,
-                "claim": "Viral video shows Will Smith aggressively eating spaghetti in an ultra-bizarre, glitchy, unnatural way.",
-                "isReal": false,
-                "category": "Early Generative Video",
-                "origin": "ModelScope AI Demo",
-                "hint": "Was this real footage or an early text-to-video AI demonstration created in 2023?",
-                "explanation": "Debunked: This viral video was an early AI text-to-video test created on Reddit using the open-source ModelScope AI model in March 2023, not real camera footage."
-        },
-        {
-                "id": 31,
-                "claim": "Drinking hot water with boiled lemon slices and baking soda cures 100% of cancer cases without chemotherapy.",
-                "isReal": false,
-                "category": "Health & Oncology",
-                "origin": "Viral Forward",
-                "hint": "Can dietary alkalinity alter human cellular pH to destroy genetic tumors?",
-                "explanation": "Debunked: Oncologists and the American Cancer Society confirm cancer cannot be cured by lemon water or baking soda. Human blood pH is strictly regulated by lungs and kidneys."
-        },
-        {
-                "id": 32,
-                "claim": "Eating raw crushed garlic on an empty stomach permanently cures Type 2 diabetes within 7 days.",
-                "isReal": false,
-                "category": "Dietary Hoax",
-                "origin": "YouTube Shorts",
-                "hint": "Is Type 2 diabetes a chronic endocrine disorder involving cellular insulin resistance?",
-                "explanation": "Debunked: While garlic contains allicin and antioxidants, endocrinologists state that no food permanently cures diabetes, and halting insulin medication can be fatal."
-        },
-        {
-                "id": 33,
-                "claim": "Holding your breath for 10 seconds without coughing or discomfort proves your lungs are 100% free of COVID-19 or pneumonia.",
-                "isReal": false,
-                "category": "Medical Diagnostic Myth",
-                "origin": "Early Pandemic WhatsApp",
-                "hint": "Can lung capacity tests diagnose the presence of microscopic viral pathogens?",
-                "explanation": "Debunked: The World Health Organization (WHO) clarified that holding breath cannot detect respiratory virus infection. Only molecular RT-PCR or antigen tests can confirm."
-        },
-        {
-                "id": 34,
-                "claim": "The World Health Organization (WHO) declared the mpox outbreak in Africa a Public Health Emergency of International Concern (PHEIC) in August 2024.",
-                "isReal": true,
-                "category": "Public Health",
-                "origin": "WHO Official Bulletin",
-                "hint": "Did WHO Director-General Tedros trigger emergency response protocols following clade Ib transmission?",
-                "explanation": "Verified Fact: On August 14, 2024, WHO declared mpox a Public Health Emergency of International Concern due to the rapid spread of the clade Ib strain."
-        },
-        {
-                "id": 35,
-                "claim": "Consuming colloidal silver liquid turns human skin permanently blue-gray (a condition called argyria).",
-                "isReal": true,
-                "category": "Dermatology & Toxicology",
-                "origin": "National Institutes of Health",
-                "hint": "Does metallic silver accumulate in deep dermis tissue when ingested?",
-                "explanation": "Verified Fact: Ingesting colloidal silver causes silver particles to deposit in organs and skin, where light reduces them to metallic silver, resulting in permanent blue argyria."
-        },
-        {
-                "id": 36,
-                "claim": "COVID-19 vaccines contain microscopic 5G tracking microchips designed to monitor citizens' GPS locations.",
-                "isReal": false,
-                "category": "Vaccine Conspiracy",
-                "origin": "Viral Conspiracy",
-                "hint": "Can a microchip with antenna, processor, and power supply fit through a 25-gauge vaccine syringe needle?",
-                "explanation": "Debunked: Vaccine ingredients are publicly published and verified by regulatory authorities worldwide. Microchips cannot be suspended in aqueous vaccine fluids."
-        },
-        {
-                "id": 37,
-                "claim": "Human blood inside veins is naturally blue and only turns red when exposed to oxygen outside the body.",
-                "isReal": false,
-                "category": "Human Biology",
-                "origin": "Common Schoolyard Myth",
-                "hint": "What is the true color of deoxygenated hemoglobin inside your veins?",
-                "explanation": "Debunked: Human blood is always red. Deoxygenated venous blood is dark burgundy red. Veins appear blue through skin due to how subcutaneous fat absorbs and scatters red light."
-        },
-        {
-                "id": 38,
-                "claim": "Octopuses have three hearts and their blood is naturally light blue in color.",
-                "isReal": true,
-                "category": "Marine Biology",
-                "origin": "Marine Research",
-                "hint": "Do cephalopods use copper-based hemocyanin rather than iron-based hemoglobin?",
-                "explanation": "Verified Fact: Octopuses possess three distinct hearts (two branchial, one systemic) and blue blood because oxygen is transported by copper-rich hemocyanin."
-        },
-        {
-                "id": 39,
-                "claim": "Cracking your knuckles causes arthritis and permanent joint cartilage damage over time.",
-                "isReal": false,
-                "category": "Orthopedics Myth",
-                "origin": "Parental Warning",
-                "hint": "What actually creates the popping sound inside synovial fluid?",
-                "explanation": "Debunked: The cracking sound is caused by nitrogen gas bubbles bursting within synovial joint fluid. Decades of clinical studies show no link to arthritis."
-        },
-        {
-                "id": 40,
-                "claim": "Swallowing chewing gum takes seven years for the human digestive tract to digest and pass.",
-                "isReal": false,
-                "category": "Digestive Science",
-                "origin": "Folklore",
-                "hint": "Does indigestible matter get trapped in the stomach or pass through the gastrointestinal tract in days?",
-                "explanation": "Debunked: While gum base cannot be chemically broken down by enzymes, gut peristalsis moves it along and expels it in stool within 24 to 48 hours."
-        },
-        {
-                "id": 41,
-                "claim": "Drinking alkaline water with a pH above 8.5 neutralizes all body acidity and prevents chronic diseases.",
-                "isReal": false,
-                "category": "Dietary Myth",
-                "origin": "Commercial Wellness",
-                "hint": "What happens when alkaline fluid hits stomach hydrochloric acid (pH 1.5 - 3.5)?",
-                "explanation": "Debunked: The stomach contains strong hydrochloric acid which immediately neutralizes alkaline water. Blood pH is strictly maintained at 7.35–7.45 by kidneys and lungs."
-        },
-        {
-                "id": 42,
-                "claim": "In 2023, the FDA and UK regulators approved Casgevy, the world's first CRISPR-based gene therapy for sickle cell disease.",
-                "isReal": true,
-                "category": "Biotechnology",
-                "origin": "FDA & MHRA Announcements",
-                "hint": "Did scientists win Nobel prizes for CRISPR technology that entered clinical reality in 2023?",
-                "explanation": "Verified Fact: In late 2023, UK MHRA and US FDA approved Vertex and CRISPR Therapeutics' Casgevy, a landmark cure using CRISPR-Cas9 gene editing."
-        },
-        {
-                "id": 43,
-                "claim": "Sleeping with your mobile phone next to your head on the pillow emits ionizing radiation that causes brain tumors.",
-                "isReal": false,
-                "category": "Radiation Science",
-                "origin": "Viral Health Warnings",
-                "hint": "Do cell phones emit ionizing radiation (like X-rays) or non-ionizing RF radio waves?",
-                "explanation": "Debunked: Cell phones emit non-ionizing radiofrequency radiation, which lacks the photon energy to break DNA bonds or cause cellular cancer mutations."
-        },
-        {
-                "id": 44,
-                "claim": "Eating carrots gives humans night vision, allowing people to see clearly in pitch-black conditions.",
-                "isReal": false,
-                "category": "Military WWII Propaganda",
-                "origin": "British Air Ministry WWII",
-                "hint": "Did the British military invent this story to hide airborne radar technology during WWII?",
-                "explanation": "Debunked: In WWII, the British Royal Air Force claimed pilots ate carrots to conceal their secret airborne radar interceptions. Vitamin A supports eye health, but doesn't grant night vision."
-        },
-        {
-                "id": 45,
-                "claim": "Bananas are naturally slightly radioactive because they contain the potassium-40 isotope.",
-                "isReal": true,
-                "category": "Nuclear Physics & Chemistry",
-                "origin": "Physics Fact Sheet",
-                "hint": "Is there a playful measurement unit known as the 'Banana Equivalent Dose' (BED)?",
-                "explanation": "Verified Fact: Bananas are rich in potassium, of which ~0.012% is naturally occurring radioactive Potassium-40 (K-40). The radiation dose is completely harmless to humans."
-        },
-        {
-                "id": 46,
-                "claim": "A viral post claims drinking raw silver liquid cures malaria, dengue, and snake bites instantly.",
-                "isReal": false,
-                "category": "Dangerous Cure Myth",
-                "origin": "Alternative Medicine Group",
-                "hint": "Is silver recognized as an anti-venom or anti-parasitic cure by pharmacology?",
-                "explanation": "Debunked: Silver ingestion does not neutralize snake venom or cure blood parasites. Ingesting it risks kidney toxicity and permanent tissue discoloration."
-        },
-        {
-                "id": 47,
-                "claim": "Vaccines administered to children cause autism spectrum disorders.",
-                "isReal": false,
-                "category": "Debunked Medical Fraud",
-                "origin": "Retracted 1998 Paper",
-                "hint": "Was Andrew Wakefield's 1998 Lancet paper formally retracted for ethical fraud and data falsification?",
-                "explanation": "Debunked: The Lancet formally retracted the 1998 paper after the British General Medical Council found Wakefield guilty of ethical violations and data fabrication."
-        },
-        {
-                "id": 48,
-                "claim": "Taking mega-doses of Vitamin C (10,000 mg/day) guarantees you will never catch the common cold.",
-                "isReal": false,
-                "category": "Vitamin Myth",
-                "origin": "Linus Pauling Hypothesis",
-                "hint": "What does human renal biology do with excess water-soluble Vitamin C?",
-                "explanation": "Debunked: Excess water-soluble Vitamin C is excreted in urine. Comprehensive Cochrane reviews show high doses do not prevent cold infection and can cause kidney stones."
-        },
-        {
-                "id": 49,
-                "claim": "Antibiotics are effective at curing the viral common cold and seasonal influenza.",
-                "isReal": false,
-                "category": "Pharmacology",
-                "origin": "Over-the-Counter Misuse",
-                "hint": "Do antibiotics target bacterial cell walls or viral replication cycles?",
-                "explanation": "Debunked: Antibiotics only kill bacteria. Colds and flu are caused by viruses (rhinoviruses and influenza), making antibiotics completely useless against them."
-        },
-        {
-                "id": 50,
-                "claim": "A real human heart beats over 100,000 times in a single day and pumps around 7,500 liters of blood.",
-                "isReal": true,
-                "category": "Cardiovascular Physiology",
-                "origin": "American Heart Association",
-                "hint": "At an average rate of 70–75 bpm, do daily cycles calculate to ~100k beats?",
-                "explanation": "Verified Fact: An adult heart beating ~72 times per minute beats roughly 103,680 times per day, pumping approximately 2,000 gallons (7,500 liters) of blood."
-        },
-        {
-                "id": 51,
-                "claim": "ISRO successfully landed the Chandrayaan-3 Vikram lander near the Moon's South Pole on August 23, 2023.",
-                "isReal": true,
-                "category": "Space Exploration",
-                "origin": "ISRO & NASA Announcements",
-                "hint": "Did India become the first nation to achieve a soft-landing in the lunar southern polar zone?",
-                "explanation": "Verified Fact: India made history on August 23, 2023, when ISRO's Chandrayaan-3 successfully touched down near the Lunar South Pole."
-        },
-        {
-                "id": 52,
-                "claim": "The Great Wall of China is clearly visible from the Moon with the naked human eye.",
-                "isReal": false,
-                "category": "Astronomy & Geography",
-                "origin": "Common Legend",
-                "hint": "Can human optical resolution see a structure less than 10 meters wide from 384,000 km away?",
-                "explanation": "Debunked: NASA astronauts confirm the Great Wall is not visible from low Earth orbit without camera zoom, let alone from the Moon (384,000 km away)."
-        },
-        {
-                "id": 53,
-                "claim": "NASA's James Webb Space Telescope detected the most distant known galaxy, JADES-GS-z14-0, formed just 290 million years after the Big Bang.",
-                "isReal": true,
-                "category": "Astrophysics",
-                "origin": "Nature & NASA Releases",
-                "hint": "Did international astronomers confirm a cosmic redshift distance record in May 2024?",
-                "explanation": "Verified Fact: In May 2024, astronomers confirmed galaxy JADES-GS-z14-0 at redshift z=14.32, setting a new cosmic record for the earliest observable galaxy."
-        },
-        {
-                "id": 54,
-                "claim": "NASA warned that Earth will experience 3 consecutive days of complete darkness due to an alignment of planets.",
-                "isReal": false,
-                "category": "Space Hoax",
-                "origin": "Repeated Doomsday Chain",
-                "hint": "Can planetary orbital alignments block sunlight across the entire globe?",
-                "explanation": "Debunked: NASA has repeatedly debunked this recurring internet hoax. No planetary alignment can physically obstruct sunlight reaching planet Earth."
-        },
-        {
-                "id": 55,
-                "claim": "Trees in a forest communicate and share nutrients through an underground mycorrhizal network of fungi.",
-                "isReal": true,
-                "category": "Botany & Ecology",
-                "origin": "Nature Journal",
-                "hint": "Is the 'Wood Wide Web' a validated biological discovery documented by forest ecologists?",
-                "explanation": "Verified Fact: Ecologist Suzanne Simard and researchers proved trees share carbon, nitrogen, and warning signals through subterranean fungal mycorrhizal networks."
-        },
-        {
-                "id": 56,
-                "claim": "5G cell towers emit millimeter radiation waves that directly cause COVID-19 viral replication.",
-                "isReal": false,
-                "category": "Telecom Conspiracy",
-                "origin": "Early Pandemic Conspiracies",
-                "hint": "Can electromagnetic radio waves create biological viral ribonucleic acid (RNA)?",
-                "explanation": "Debunked: 5G uses non-ionizing radio waves. Viruses are biological microorganisms that transmit through respiratory droplets, not telecom frequencies."
-        },
-        {
-                "id": 57,
-                "claim": "Lightning never strikes the same place twice.",
-                "isReal": false,
-                "category": "Meteorology",
-                "origin": "Old Adage",
-                "hint": "How many times per year is the Empire State Building struck by lightning?",
-                "explanation": "Debunked: Lightning frequently strikes the same location multiple times. Tall structures like the Empire State Building and CN Tower are struck dozens of times annually."
-        },
-        {
-                "id": 58,
-                "claim": "NASA's Voyager 1 spacecraft, launched in 1977, is currently over 24 billion kilometers from Earth in interstellar space.",
-                "isReal": true,
-                "category": "Deep Space Exploration",
-                "origin": "NASA JPL",
-                "hint": "Did Voyager 1 cross the heliopause boundary in 2012?",
-                "explanation": "Verified Fact: Voyager 1 is the farthest human-made object in history, operating in interstellar space beyond the Sun's heliosphere over 24 billion km away."
-        },
-        {
-                "id": 59,
-                "claim": "Humans only use 10 percent of their brain capacity at any given time.",
-                "isReal": false,
-                "category": "Neuroscience Myth",
-                "origin": "Pop Psychology / Movies",
-                "hint": "Do modern fMRI scans reveal neural activity throughout all brain lobes?",
-                "explanation": "Debunked: Functional neuroimaging (fMRI and PET) shows virtually all parts of the brain are active even during sleep. Damage to even small areas causes severe deficits."
-        },
-        {
-                "id": 60,
-                "claim": "Water spirals down drains in opposite directions in Australia versus Canada due to the Coriolis effect.",
-                "isReal": false,
-                "category": "Physics Myth",
-                "origin": "Folklore & TV Shows",
-                "hint": "Is the rotational force of the Earth noticeable in small household sinks?",
-                "explanation": "Debunked: The Coriolis force is far too minuscule to affect small volumes of sink or toilet water. Basin geometry and initial momentum dictate the swirl."
-        },
-        {
-                "id": 61,
-                "claim": "One day on the planet Venus is longer than one full year on Venus.",
-                "isReal": true,
-                "category": "Planetary Science",
-                "origin": "Astronomical Catalog",
-                "hint": "Does Venus take 243 Earth days to rotate on its axis but only 225 Earth days to orbit the Sun?",
-                "explanation": "Verified Fact: Venus has an extremely slow retrograde rotation: one sidereal day takes 243 Earth days, while its orbit around the Sun takes only 224.7 Earth days."
-        },
-        {
-                "id": 62,
-                "claim": "A coin dropped from the top of the Empire State Building will accelerate and kill a pedestrian on the sidewalk.",
-                "isReal": false,
-                "category": "Terminal Velocity Physics",
-                "origin": "Urban Legend",
-                "hint": "Does aerodynamic drag create a low terminal velocity for small tumbling flat coins?",
-                "explanation": "Debunked: A small coin's terminal velocity in air is capped at ~40–50 km/h due to air resistance. It would sting or hurt, but cannot penetrate human skull bone."
-        },
-        {
-                "id": 63,
-                "claim": "A full moon causes emergency rooms and police stations to experience massive statistical surges in criminal madness.",
-                "isReal": false,
-                "category": "Psychology Myth",
-                "origin": "Lunar Effect Legend",
-                "hint": "Do statistical hospital admission studies corroborate the lunar crime hypothesis?",
-                "explanation": "Debunked: Extensive meta-analyses of police reports, psychiatric admissions, and hospital visits show zero statistically significant correlation with lunar phases."
-        },
-        {
-                "id": 64,
-                "claim": "Glass is a slow-flowing liquid at room temperature, which is why old antique cathedral windows are thicker at the bottom.",
-                "isReal": false,
-                "category": "Materials Science",
-                "origin": "Schoolroom Myth",
-                "hint": "Is glass an amorphous solid, and were historic window panes made via crown glass spinning?",
-                "explanation": "Debunked: Glass is an amorphous solid. Historical crown glass blowing produced uneven glass discs, and glaziers simply installed the heavier, thicker rim at the bottom."
-        },
-        {
-                "id": 65,
-                "claim": "Gravitational waves from colliding black holes billions of light-years away were physically detected by LIGO in 2015.",
-                "isReal": true,
-                "category": "General Relativity",
-                "origin": "LIGO / Nobel Prize in Physics",
-                "hint": "Did laser interferometry measure spacetime ripples smaller than the width of a proton?",
-                "explanation": "Verified Fact: On September 14, 2015, the LIGO detectors observed gravitational waves predicted by Einstein, earning the 2017 Nobel Prize in Physics."
-        },
-        {
-                "id": 66,
-                "claim": "A viral photo claims scientists in Antarctica discovered a perfectly preserved woolly mammoth with liquid blood flowing in its veins.",
-                "isReal": false,
-                "category": "Paleontology Hoax",
-                "origin": "Tabloid Viral",
-                "hint": "Did woolly mammoths live in the Arctic hemisphere (Siberia/Alaska) or in Antarctica?",
-                "explanation": "Debunked: Woolly mammoths inhabited the Northern Hemisphere (Eurasia and North America), never Antarctica. The photo was an edited museum replica."
-        },
-        {
-                "id": 67,
-                "claim": "There are more trees on planet Earth than there are stars in the Milky Way galaxy.",
-                "isReal": true,
-                "category": "Astrophysics & Ecology",
-                "origin": "Nature 2015 Study",
-                "hint": "Are there ~3 trillion trees on Earth compared to ~100–400 billion stars in the Milky Way?",
-                "explanation": "Verified Fact: A 2015 study published in Nature estimated Earth has approximately 3.04 trillion trees, whereas the Milky Way contains roughly 100 to 400 billion stars."
-        },
-        {
-                "id": 68,
-                "claim": "A viral claim states that a secret US military weather machine called HAARP intentionally caused the 2023 Turkey-Syria earthquake.",
-                "isReal": false,
-                "category": "Geophysics Conspiracy",
-                "origin": "Conspiracy Channels",
-                "hint": "Can ionospheric radio wave heating trigger tectonic plate subduction 15 km deep underground?",
-                "explanation": "Debunked: Seismologists confirmed the earthquake was caused by the natural rupture of the East Anatolian Fault. HAARP studies the upper ionosphere and has zero effect on tectonic geology."
-        },
-        {
-                "id": 69,
-                "claim": "Sharks existed on Earth before trees evolved.",
-                "isReal": true,
-                "category": "Evolutionary Biology",
-                "origin": "Paleontology Records",
-                "hint": "Did early shark fossil scales appear ~450 million years ago versus earliest wood trees ~350 million years ago?",
-                "explanation": "Verified Fact: Fossil evidence shows early shark-like scales date back ~450 million years, whereas the earliest tree-like plants (Archaeopteris) evolved around 350 million years ago."
-        },
-        {
-                "id": 70,
-                "claim": "A viral video shows a working perpetual motion engine powered entirely by magnets running indefinitely without external energy.",
-                "isReal": false,
-                "category": "Thermodynamics Hoax",
-                "origin": "YouTube Viral Video",
-                "hint": "Does this violate the First and Second Laws of Thermodynamics?",
-                "explanation": "Debunked: Perpetual motion machines violate basic thermodynamics (conservation of energy and friction losses). Such viral videos always conceal hidden wires or batteries."
-        },
-        {
-                "id": 71,
-                "claim": "The Reserve Bank of India (RBI) announced that all ₹500 currency notes will be completely demonetized and cancelled starting this month.",
-                "isReal": false,
-                "category": "Banking & Economy",
-                "origin": "Viral WhatsApp Forward",
-                "hint": "Did the RBI or Press Information Bureau confirm any demonetization of the current ₹500 note?",
-                "explanation": "Debunked: The RBI and PIB Fact Check confirmed ₹500 currency notes remain valid legal tender. No circular was issued demonetizing ₹500 notes."
-        },
-        {
-                "id": 72,
-                "claim": "A WhatsApp message claiming to be from State Bank of India (SBI) asks users to update their PAN to avoid account freezing.",
-                "isReal": false,
-                "category": "Phishing & Cybersecurity",
-                "origin": "Phishing SMS / WhatsApp",
-                "hint": "Do official banks ever request credential or PAN uploads through unsolicited third-party APK links?",
-                "explanation": "Debunked: This is a known smishing/phishing fraud. SBI clarified it never sends APK download links or asks for sensitive credentials over SMS/WhatsApp."
-        },
-        {
-                "id": 73,
-                "claim": "The central government is distributing free ₹50,000 cash to all smartphone owners under the 'Pradhan Mantri Smartphone Digital Scheme'.",
-                "isReal": false,
-                "category": "Government Scheme Hoax",
-                "origin": "YouTube Clickbait",
-                "hint": "Check official government portals for any scheme named 'Pradhan Mantri Smartphone Digital Scheme'.",
-                "explanation": "Debunked: PIB Fact Check confirmed no such scheme exists. The viral YouTube video used deceptive thumbnails to collect personal registration data."
-        },
-        {
-                "id": 74,
-                "claim": "In 2024, the Indian Ministry of Finance confirmed that UPI transactions remain 100% free for normal person-to-person and merchant payments.",
-                "isReal": true,
-                "category": "Digital Payments",
-                "origin": "Ministry of Finance Statement",
-                "hint": "Did the Finance Ministry clarify that standard consumer UPI transfers incur zero transaction fees?",
-                "explanation": "Verified Fact: The Ministry of Finance clarified that UPI is a public digital good and consumer person-to-person (P2P) and person-to-merchant (P2M) payments remain free."
-        },
-        {
-                "id": 75,
-                "claim": "The Income Tax Department is offering a lottery prize of ₹10,00,000 to random taxpayers who click a viral link to verify their Aadhaar.",
-                "isReal": false,
-                "category": "Phishing Scam",
-                "origin": "Viral SMS / Telegram",
-                "hint": "Does the tax department run lottery prize promotions for taxpayers?",
-                "explanation": "Debunked: The Income Tax Department does not conduct prize lotteries. The link is a malicious phishing campaign designed to steal identity credentials."
-        },
-        {
-                "id": 76,
-                "claim": "A YouTube live stream featuring Elon Musk claims to double any Bitcoin, Ethereum, or Dogecoin sent to a displayed QR code address.",
-                "isReal": false,
-                "category": "Cryptocurrency Scam",
-                "origin": "Hacked YouTube Channels",
-                "hint": "Has any legitimate billionaire or company ever run a 'send 1 BTC get 2 BTC back' giveaway?",
-                "explanation": "Debunked: This is a classic crypto doubling scam using hijacked YouTube channels and looped interview footage. Sent cryptocurrency is permanently stolen."
-        },
-        {
-                "id": 77,
-                "claim": "Under the PM Suryaghar Muft Bijli Yojana, eligible households can receive government subsidies up to ₹78,000 for installing rooftop solar systems.",
-                "isReal": true,
-                "category": "Government Schemes",
-                "origin": "Official Scheme Guidelines",
-                "hint": "Did Prime Minister Modi launch the PM-Surya Ghar solar rooftop subsidy initiative in 2024?",
-                "explanation": "Verified Fact: The PM Surya Ghar scheme provides legitimate central financial assistance up to ₹78,000 for residential rooftop solar installations up to 3kW."
-        },
-        {
-                "id": 78,
-                "claim": "Typing your ATM PIN backwards at a bank cash machine automatically sends a secret silent panic distress alert to local police.",
-                "isReal": false,
-                "category": "Banking Urban Legend",
-                "origin": "Social Media Chain Mail",
-                "hint": "What happens if a user's legitimate PIN is already a palindrome (e.g. 1221 or 4554)?",
-                "explanation": "Debunked: ATM networks have never implemented reversed-PIN emergency triggers. Typing your PIN backwards will simply result in an 'Incorrect PIN' error."
-        },
-        {
-                "id": 79,
-                "claim": "The Reserve Bank of India launched the Digital Rupee (e₹), an official central bank digital currency (CBDC) backed by sovereign guarantee.",
-                "isReal": true,
-                "category": "Fintech & Currency",
-                "origin": "RBI Official Launch",
-                "hint": "Did RBI begin retail pilot tests for the digital rupee across Indian cities in 2022-2023?",
-                "explanation": "Verified Fact: The RBI rolled out the Central Bank Digital Currency (CBDC), known as the Digital Rupee (e₹), piloted for retail and wholesale banking transactions."
-        },
-        {
-                "id": 80,
-                "claim": "A viral SMS states that your electricity connection will be disconnected tonight at 9:30 PM unless you call a personal mobile number immediately.",
-                "isReal": false,
-                "category": "Utility Scam",
-                "origin": "Fraudulent SMS Campaign",
-                "hint": "Do state electricity boards instruct consumers to call 10-digit personal mobile numbers?",
-                "explanation": "Debunked: This is a widespread utility scam. State power distribution companies warn citizens that disconnection notices are never sent with personal phone numbers."
-        },
-        {
-                "id": 81,
-                "claim": "Deposits in all scheduled commercial banks in India are insured up to ₹5,00,000 per depositor by the DICGC (an RBI subsidiary).",
-                "isReal": true,
-                "category": "Banking Security",
-                "origin": "DICGC Official Act",
-                "hint": "Was the bank deposit insurance limit increased from ₹1 lakh to ₹5 lakh in 2020?",
-                "explanation": "Verified Fact: The Deposit Insurance and Credit Guarantee Corporation (DICGC) guarantees bank deposits up to ₹5,00,000 per depositor in each commercial bank."
-        },
-        {
-                "id": 82,
-                "claim": "An audio clip claims the government has authorized banks to confiscate all citizen gold jewelry kept in safety locker vaults.",
-                "isReal": false,
-                "category": "Financial Panic Hoax",
-                "origin": "Voice Note Forward",
-                "hint": "Did the Finance Ministry issue any notice permitting confiscation of private bank locker gold?",
-                "explanation": "Debunked: The Ministry of Finance dismissed this audio forward as baseless rumor. Locker contents remain private property and cannot be seized arbitrarily."
-        },
-        {
-                "id": 83,
-                "claim": "The National Cyber Crime Reporting Portal (cybercrime.gov.in) and helpline 1930 allow citizens to report digital financial cyber fraud in India.",
-                "isReal": true,
-                "category": "Cyber Safety",
-                "origin": "Ministry of Home Affairs",
-                "hint": "Is 1930 the official Indian helpline for reporting online financial cybercrime?",
-                "explanation": "Verified Fact: Helpline 1930 and cybercrime.gov.in are official Indian government platforms operated by the Ministry of Home Affairs to freeze defrauded funds."
-        },
-        {
-                "id": 84,
-                "claim": "A viral message claims you can claim a free electric scooter simply by paying a ₹499 registration fee via UPI.",
-                "isReal": false,
-                "category": "UPI Advance Fee Fraud",
-                "origin": "Telegram Forward",
-                "hint": "Is this a classic advance-fee scam asking for small upfront processing charges?",
-                "explanation": "Debunked: Police cyber cells have arrested multiple fraudulent gangs running fake EV subsidy portals. No legitimate company gives away scooters for ₹499."
-        },
-        {
-                "id": 85,
-                "claim": "The Reserve Bank of India does not contact individual citizens through email or WhatsApp demanding payments for lottery or fund clearances.",
-                "isReal": true,
-                "category": "RBI Public Advisory",
-                "origin": "RBI Kehta Hai Advisory",
-                "hint": "Does the RBI maintain individual retail consumer accounts or solicit processing fees?",
-                "explanation": "Verified Fact: The RBI's official awareness campaign ('RBI Kehta Hai') emphasizes that the central bank never asks for fees, OTPs, or handles personal funds."
-        },
-        {
-                "id": 86,
-                "claim": "A viral notification claims that the government is imposing a 50% GST tax on all UPI transactions above ₹500.",
-                "isReal": false,
-                "category": "Taxation Hoax",
-                "origin": "Fake News Card",
-                "hint": "Check official PIB Fact Check notices on GST on UPI.",
-                "explanation": "Debunked: PIB Fact Check confirmed no such tax has been proposed or enacted. Normal UPI fund transfers do not attract Goods and Services Tax."
-        },
-        {
-                "id": 87,
-                "claim": "A digital message claims a high court judge issued an urgent warrant on your Aadhaar card and orders you to pay fine money via digital court link.",
-                "isReal": false,
-                "category": "Digital Arrest Fraud",
-                "origin": "Digital Arrest Scam",
-                "hint": "Do law enforcement agencies conduct 'digital arrests' or trials over Skype/WhatsApp video calls?",
-                "explanation": "Debunked: Law enforcement and the Prime Minister warned the nation against 'digital arrest' scams. Genuine police and courts never arrest or demand fines via video calls."
-        },
-        {
-                "id": 88,
-                "claim": "The Bureau of Indian Standards (BIS) Hallmark on gold jewelry consists of a BIS logo, purity grade, and a 6-digit alphanumeric HUID code.",
-                "isReal": true,
-                "category": "Consumer Rights",
-                "origin": "BIS Official Standards",
-                "hint": "Did mandatory hallmarking introduce the 6-digit Hallmark Unique Identification (HUID) in India?",
-                "explanation": "Verified Fact: Genuine hallmarked gold jewelry carries three marks: the BIS logo, the gold purity mark (e.g., 22K916), and a laser-engraved 6-digit HUID code."
-        },
-        {
-                "id": 89,
-                "claim": "The Ministry of Railways announced that all senior citizens aged 60 and above will receive free 100% concession on all trains starting next week.",
-                "isReal": false,
-                "category": "Railway Concession Hoax",
-                "origin": "Viral WhatsApp Forward",
-                "hint": "Did the Ministry of Railways restore pre-pandemic general senior citizen concessions?",
-                "explanation": "Debunked: Indian Railways has not announced universal free travel for senior citizens. Concessions remain limited to specific medical and disabled categories."
-        },
-        {
-                "id": 90,
-                "claim": "In 2024, the Supreme Court of India declared the Electoral Bonds scheme unconstitutional and violative of the right to information.",
-                "isReal": true,
-                "category": "Constitutional Law",
-                "origin": "Supreme Court Ruling",
-                "hint": "Did a five-judge Constitution bench strike down anonymous political funding bonds?",
-                "explanation": "Verified Fact: On February 15, 2024, a unanimous 5-judge Supreme Court bench headed by the Chief Justice struck down the Electoral Bonds scheme as unconstitutional."
-        },
-        {
-                "id": 91,
-                "claim": "A viral gazette circular claims the government has made it mandatory for all citizens to undergo 2 years of compulsory military service.",
-                "isReal": false,
-                "category": "Defense Hoax",
-                "origin": "Fabricated Circular",
-                "hint": "Has India ever instituted compulsory universal military conscription?",
-                "explanation": "Debunked: India maintains an entirely volunteer armed force. PIB Fact Check confirmed the notification was fabricated and no draft conscription exists."
-        },
-        {
-                "id": 92,
-                "claim": "India's DigiLocker platform is legally recognized as equivalent to original physical documents under the Information Technology Rules, 2016.",
-                "isReal": true,
-                "category": "Digital Governance",
-                "origin": "IT Act & Ministry of Transport",
-                "hint": "Are driving licenses and vehicle registration documents in DigiLocker legally valid for police inspection?",
-                "explanation": "Verified Fact: Under Rule 9A of the IT Rules 2016 and Ministry of Transport advisories, electronic documents in DigiLocker have the same legal standing as original certificates."
-        },
-        {
-                "id": 93,
-                "claim": "A viral WhatsApp post claims the Election Commission of India postponed the national election dates due to extreme summer heatwaves.",
-                "isReal": false,
-                "category": "Election Misinformation",
-                "origin": "Social Media Forward",
-                "hint": "Check official Election Commission of India (ECI) press releases.",
-                "explanation": "Debunked: The Election Commission of India confirmed the viral claim was completely false. Election schedules are strictly governed by formal Gazette notifications."
-        },
-        {
-                "id": 94,
-                "claim": "India's first solar space observatory, Aditya-L1, successfully entered its halo orbit around the Sun-Earth Lagrange point 1 (L1) in January 2024.",
-                "isReal": true,
-                "category": "Space Exploration",
-                "origin": "ISRO Press Release",
-                "hint": "Did ISRO place Aditya-L1 into orbit 1.5 million kilometers from Earth?",
-                "explanation": "Verified Fact: On January 6, 2024, ISRO successfully placed the Aditya-L1 spacecraft into its halo orbit around L1 to continuously monitor solar activity."
-        },
-        {
-                "id": 95,
-                "claim": "The government announced that starting next month, WhatsApp calls will be charged at ₹1 per minute by telecom operators.",
-                "isReal": false,
-                "category": "Telecom Rumor",
-                "origin": "Repeated Forward",
-                "hint": "Are VoIP calls governed by existing internet data usage rather than per-minute charges?",
-                "explanation": "Debunked: Cellular operators and the Department of Telecommunications (DoT) confirmed there is no fee for WhatsApp voice calls beyond standard mobile data consumption."
-        },
-        {
-                "id": 96,
-                "claim": "The Indian passport is issued by the Ministry of External Affairs and all newly printed Indian passports have an embedded RFID biometric chip.",
-                "isReal": true,
-                "category": "Passport Governance",
-                "origin": "Ministry of External Affairs",
-                "hint": "Did India begin rolling out e-Passports with embedded microchips for citizens?",
-                "explanation": "Verified Fact: The Ministry of External Affairs introduced next-generation e-Passports featuring embedded biometric chips storing demographic and biometric data securely."
-        },
-        {
-                "id": 97,
-                "claim": "A viral post claims that the government is offering ₹5,000 to every citizen who fills out a survey link celebrating national independence.",
-                "isReal": false,
-                "category": "Survey Clickbait Scam",
-                "origin": "Phishing Link",
-                "hint": "Are cash giveaway surveys legitimate government channels?",
-                "explanation": "Debunked: PIB Fact Check confirmed the survey link is a data-stealing phishing scam. The Indian government does not distribute survey prize money on WhatsApp."
-        },
-        {
-                "id": 98,
-                "claim": "The Preamble to the Constitution of India was amended once in 1976 by the 42nd Constitutional Amendment.",
-                "isReal": true,
-                "category": "Constitutional History",
-                "origin": "Constitution of India",
-                "hint": "Were the words 'Socialist', 'Secular', and 'Integrity' added in 1976?",
-                "explanation": "Verified Fact: The Preamble has been amended only once: in 1976 by the 42nd Amendment, which added the words 'Socialist', 'Secular', and 'and Integrity'."
-        },
-        {
-                "id": 99,
-                "claim": "A viral circular claims that clicking a link allows you to bypass the Aadhaar-PAN linking requirement without paying the government penalty.",
-                "isReal": false,
-                "category": "Cybersecurity & Tax",
-                "origin": "Phishing Post",
-                "hint": "Is PAN-Aadhaar linkage managed exclusively on the official incometax.gov.in portal?",
-                "explanation": "Debunked: Statutory linkage is exclusively processed on the official e-Filing portal. Third-party links offering fee exemptions are malicious credential theft attempts."
-        },
-        {
-                "id": 100,
-                "claim": "The Right to Information (RTI) Act in India was enacted by Parliament in 2005 to empower citizens with access to public records.",
-                "isReal": true,
-                "category": "Indian Law",
-                "origin": "RTI Act 2005",
-                "hint": "Did Parliament pass the landmark freedom of information law in 2005?",
-                "explanation": "Verified Fact: The Right to Information Act came into force on October 12, 2005, giving Indian citizens the legal right to inspect public authority records."
-        },
-        {
-                "id": 101,
-                "claim": "A viral photo claims that archaeological excavations in Kurukshetra unearthed a giant human skeleton 80 feet in length confirming Mahabharata giants.",
-                "isReal": false,
-                "category": "Archaeological Hoax",
-                "origin": "Photoshopped Viral Forward",
-                "hint": "Was this image created for a digital photoshop artist competition on Worth1000?",
-                "explanation": "Debunked: The image was a digital creation submitted to an online Worth1000 design competition titled 'Archaeological Anomalies', not a real excavation."
-        },
-        {
-                "id": 102,
-                "claim": "Under the Consumer Protection Act 2019, consumers can file complaints against misleading advertisements and defective goods online through the e-Daakhil portal.",
-                "isReal": true,
-                "category": "Consumer Rights",
-                "origin": "Ministry of Consumer Affairs",
-                "hint": "Did the 2019 Consumer Protection Act introduce e-filing for consumer disputes?",
-                "explanation": "Verified Fact: The Consumer Protection Act 2019 modernized consumer courts and established e-Daakhil, allowing citizens to file grievances electronically from home."
-        },
-        {
-                "id": 103,
-                "claim": "A viral message claims that all schools and colleges will be closed nationwide for three months due to an impending planetary solar flare.",
-                "isReal": false,
-                "category": "School Closure Rumor",
-                "origin": "WhatsApp Hoax",
-                "hint": "Do education ministries declare nationwide 3-month shutdowns based on solar weather rumors?",
-                "explanation": "Debunked: Education departments clarified that this is an unsubstantiated recurring rumor. No nationwide closures were mandated."
-        },
-        {
-                "id": 104,
-                "claim": "The Indian National Anthem ('Jana Gana Mana') was originally composed in Bengali by Rabindranath Tagore.",
-                "isReal": true,
-                "category": "National History",
-                "origin": "Historical Fact",
-                "hint": "Did Nobel laureate Rabindranath Tagore compose the song in 1911 in Sadhu Bengali?",
-                "explanation": "Verified Fact: Rabindranath Tagore composed the song in December 1911 in literary Bengali (Brahmo hymn 'Bharoto Bhagyo Bidhata'). The first stanza was adopted as the Anthem in 1950."
-        },
-        {
-                "id": 105,
-                "claim": "A viral post claims that the Reserve Bank of India has banned all cash transactions over ₹2,000 across all retail grocery stores.",
-                "isReal": false,
-                "category": "Currency Myth",
-                "origin": "Social Media Rumor",
-                "hint": "Does the RBI or Income Tax law ban paying ₹2,000 cash for groceries?",
-                "explanation": "Debunked: There is no prohibition against paying ₹2,000 cash for retail grocery purchases. Income tax regulations restrict single cash transactions above ₹2,00,000, not ₹2,000."
-        }
-];
+        const API_BASE = window.location.origin;
+        const STATS_KEY = 'verifyit_swipe_arena_v2';
 
-        // Deck State & Session Randomizer
+        let currentMode = 'daily';
         let activeDeck = [];
         let currentIdx = 0;
         let score = 0;
-        let userAnswers = []; // Records { claimId, userChoice, isCorrect, claim }
-        const LOCAL_STORAGE_KEY = 'verifyit_swipe_game_stats';
-        const SEEN_CARDS_KEY = 'verifyit_swipe_seen_cards';
-
-        function getSeenCardsSet() {
-            try {
-                const raw = sessionStorage.getItem(SEEN_CARDS_KEY);
-                return raw ? new Set(JSON.parse(raw)) : new Set();
-            } catch (e) {
-                return new Set();
-            }
-        }
-
-        function saveSeenCardsSet(seenSet) {
-            try {
-                sessionStorage.setItem(SEEN_CARDS_KEY, JSON.stringify(Array.from(seenSet)));
-            } catch (e) {}
-        }
-
-        // Draws 10 completely fresh unplayed cards from the 105+ pool
-        function drawFreshDeck(count = 10) {
-            let seen = getSeenCardsSet();
-            let unseen = ALL_VIRAL_CLAIMS_POOL.filter(c => !seen.has(c.id));
-
-            // If fewer than 10 unplayed cards remain, recycle pool cleanly
-            if (unseen.length < count) {
-                seen.clear();
-                unseen = [...ALL_VIRAL_CLAIMS_POOL];
-            }
-
-            // Shuffle unseen cards randomly
-            const shuffled = [...unseen].sort(() => Math.random() - 0.5);
-            activeDeck = shuffled.slice(0, count);
-
-            // Register these 10 cards as seen
-            activeDeck.forEach(c => seen.add(c.id));
-            saveSeenCardsSet(seen);
-
-            currentIdx = 0;
-            score = 0;
-            userAnswers = [];
-            
-            // Hide feedback bar
-            const fbBar = document.getElementById("swipeFeedbackBar");
-            if (fbBar) fbBar.style.display = "none";
-            
-            renderQuestion(0);
-        }
-
-        function reshuffleDeck() {
-            drawFreshDeck(10);
-        }
-
-        // DOM Elements
-        const topCard = document.getElementById("topCard");
-        const stampFake = document.getElementById("stampFake");
-        const stampReal = document.getElementById("stampReal");
-        const cardOrigin = document.getElementById("cardOriginText");
-        const cardCategory = document.getElementById("cardCategory");
-        const cardClaimText = document.getElementById("cardClaimText");
-        const cardHintDrawer = document.getElementById("cardHintDrawer");
-        const cardHintText = document.getElementById("cardHintText");
-        const currentQuestionNum = document.getElementById("currentQuestionNum");
-        const progressBarFill = document.getElementById("progressBarFill");
-        const currentScoreCount = document.getElementById("currentScoreCount");
-        const gamePlayScreen = document.getElementById("gamePlayScreen");
-        const resultsScreen = document.getElementById("resultsScreen");
-
-        // Physics & Drag Tracking
+        let streak = 0;
+        let maxStreak = 0;
+        let lives = 3;
+        let timerSec = 60;
+        let timerInterval = null;
+        let cluesLeft = 2;
+        let skipsLeft = 1;
+        let userAnswers = [];
+        let soundEnabled = true;
+        let lastRevealedCard = null;
         let isDragging = false;
         let startX = 0;
-        let startY = 0;
         let currentX = 0;
-        let currentY = 0;
-        const SWIPE_THRESHOLD = 90;
 
-        // Init
-        document.addEventListener("DOMContentLoaded", () => {
-            loadUserStats();
-            drawFreshDeck(10);
-            initTouchAndMouseEvents();
-            initKeyboardShortcuts();
-        });
-
-        // 1. LocalStorage Management
-        function loadUserStats() {
-            try {
-                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
-                const stats = raw ? JSON.parse(raw) : { gamesPlayed: 0, bestScore: 0, totalCorrect: 0, totalQuestions: 0 };
-                
-                document.getElementById("statBestScore").textContent = `${stats.bestScore || 0}/10`;
-                document.getElementById("statGamesPlayed").textContent = stats.gamesPlayed || 0;
-                
-                const accuracy = stats.totalQuestions > 0 
-                    ? Math.round((stats.totalCorrect / stats.totalQuestions) * 100) 
-                    : 0;
-                document.getElementById("statAccuracy").textContent = `${accuracy}%`;
-            } catch (e) {
-                console.warn("Could not read stats from localStorage", e);
-            }
-        }
-
-        function saveGameCompletion(finalScore) {
-            try {
-                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
-                const stats = raw ? JSON.parse(raw) : { gamesPlayed: 0, bestScore: 0, totalCorrect: 0, totalQuestions: 0 };
-
-                stats.gamesPlayed = (stats.gamesPlayed || 0) + 1;
-                stats.bestScore = Math.max(stats.bestScore || 0, finalScore);
-                stats.totalCorrect = (stats.totalCorrect || 0) + finalScore;
-                stats.totalQuestions = (stats.totalQuestions || 0) + 10;
-                stats.lastPlayed = new Date().toISOString();
-
-                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(stats));
-                loadUserStats();
-            } catch (e) {
-                console.warn("Could not save to localStorage", e);
-            }
-        }
-
-        function resetGameStats() {
-            if (confirm("Reset your recorded swipe game score and accuracy stats?")) {
-                localStorage.removeItem(LOCAL_STORAGE_KEY);
-                loadUserStats();
-            }
-        }
-
-        // 2. Render Card
-        function renderQuestion(idx) {
-            if (idx >= activeDeck.length) {
-                showResults();
-                return;
-            }
-
-            const q = activeDeck[idx];
-
-            // Reset Card Transform & Position
-            topCard.style.transition = 'none';
-            topCard.style.transform = 'translate(0px, 0px) rotate(0deg)';
-            topCard.style.opacity = '1';
-            stampFake.style.opacity = '0';
-            stampReal.style.opacity = '0';
-            cardHintDrawer.style.display = 'none';
-
-            // Populate content
-            cardOrigin.textContent = q.origin;
-            cardCategory.textContent = q.category;
-            cardClaimText.textContent = q.claim;
-            cardHintText.textContent = q.hint;
-
-            // Update Progress Bar & Counter
-            currentQuestionNum.textContent = idx + 1;
-            const pct = ((idx + 1) / activeDeck.length) * 100;
-            progressBarFill.style.width = `${pct}%`;
-            currentScoreCount.textContent = score;
-        }
-
-        function toggleHint() {
-            if (cardHintDrawer.style.display === 'block') {
-                cardHintDrawer.style.display = 'none';
-            } else {
-                cardHintDrawer.style.display = 'block';
-            }
-        }
-
-        // Web Audio Synthesizer
+        // Web Audio API tactile sounds
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
         let audioCtx = null;
-        let soundEnabled = true;
-
-        function playSound(isCorrect) {
-            if (!soundEnabled) return;
+        function playTone(freq, type, dur) {
+            if (!soundEnabled || !AudioCtx) return;
             try {
-                if (!audioCtx) {
-                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                }
-                if (audioCtx.state === "suspended") {
-                    audioCtx.resume();
-                }
-                const now = audioCtx.currentTime;
-                if (isCorrect) {
-                    const osc1 = audioCtx.createOscillator();
-                    const osc2 = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-
-                    osc1.type = "sine";
-                    osc2.type = "sine";
-                    osc1.frequency.setValueAtTime(659.25, now);
-                    osc2.frequency.setValueAtTime(830.61, now + 0.08);
-
-                    gain.gain.setValueAtTime(0.12, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
-
-                    osc1.connect(gain);
-                    osc2.connect(gain);
-                    gain.connect(audioCtx.destination);
-
-                    osc1.start(now);
-                    osc1.stop(now + 0.09);
-                    osc2.start(now + 0.08);
-                    osc2.stop(now + 0.3);
-                } else {
-                    const osc = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-                    osc.type = "triangle";
-                    osc.frequency.setValueAtTime(160, now);
-                    osc.frequency.exponentialRampToValueAtTime(65, now + 0.18);
-
-                    gain.gain.setValueAtTime(0.15, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-
-                    osc.start(now);
-                    osc.stop(now + 0.18);
-                }
+                if (!audioCtx) audioCtx = new AudioCtx();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + dur);
             } catch (e) {}
         }
 
         function toggleSound() {
             soundEnabled = !soundEnabled;
-            const onSvg = document.querySelector("#btnToggleSound .sound-on-svg");
-            const offSvg = document.querySelector("#btnToggleSound .sound-off-svg");
-            const label = document.querySelector("#btnToggleSound .header-tool-label");
-            if (onSvg && offSvg) {
-                onSvg.style.display = soundEnabled ? "block" : "none";
-                offSvg.style.display = soundEnabled ? "none" : "block";
-            }
-            if (label) {
-                label.textContent = soundEnabled ? "Sound: ON" : "Sound: OFF";
-            }
-            const btn = document.getElementById("btnToggleSound");
-            if (btn) {
-                btn.title = soundEnabled ? "Sound Effects: ON (Click to mute)" : "Sound Effects: OFF (Click to unmute)";
-            }
+            document.querySelector("#btnToggleSound .header-tool-label").textContent = soundEnabled ? "Sound: ON" : "Sound: OFF";
         }
 
         function toggleMobileMenu() {
@@ -2653,254 +1230,368 @@
             if (nav) nav.classList.toggle("mobile-open");
         }
 
-        // 3. Fluid Non-blocking Decision Logic
-        function triggerDecision(userAnswerIsReal) {
-            if (currentIdx >= activeDeck.length) return;
-
-            const q = activeDeck[currentIdx];
-            const isCorrect = (userAnswerIsReal === q.isReal);
-
-            if (isCorrect) score++;
-
-            playSound(isCorrect);
-
-            userAnswers.push({
-                claim: q,
-                userChoice: userAnswerIsReal,
-                isCorrect: isCorrect
-            });
-
-            // Show immediate lightweight feedback pill on top without stopping gameplay!
-            showInstantFeedbackPill(q, isCorrect);
-
-            // Animate card flyout smoothly
-            topCard.style.transition = 'transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease';
-            if (userAnswerIsReal) {
-                topCard.style.transform = 'translate(130%, -15px) rotate(18deg)';
-                stampReal.style.opacity = '1';
-            } else {
-                topCard.style.transform = 'translate(-130%, -15px) rotate(-18deg)';
-                stampFake.style.opacity = '1';
-            }
-            topCard.style.opacity = '0';
-
-            // Immediately advance to next card after brief flyout
-            setTimeout(() => {
-                currentIdx++;
-                if (currentIdx >= activeDeck.length) {
-                    showResults();
-                } else {
-                    renderQuestion(currentIdx);
-                }
-            }, 180);
+        function loadStatsUI() {
+            const raw = localStorage.getItem(STATS_KEY);
+            const stats = raw ? JSON.parse(raw) : { bestScore: 0, totalCorrect: 0, totalAnswered: 0, bestStreak: 0 };
+            document.getElementById("statBestScore").textContent = stats.bestScore;
+            const acc = stats.totalAnswered > 0 ? Math.round((stats.totalCorrect / stats.totalAnswered) * 100) : 0;
+            document.getElementById("statAccuracy").textContent = `${acc}%`;
+            document.getElementById("statBestStreak").textContent = `${stats.bestStreak}x`;
         }
 
-        // Non-blocking Feedback Toast Pill & Expandable Detail Drawer
-        function showInstantFeedbackPill(q, isCorrect) {
+        function saveRoundStats() {
+            const raw = localStorage.getItem(STATS_KEY);
+            const stats = raw ? JSON.parse(raw) : { bestScore: 0, totalCorrect: 0, totalAnswered: 0, bestStreak: 0 };
+            if (score > stats.bestScore) stats.bestScore = score;
+            if (maxStreak > stats.bestStreak) stats.bestStreak = maxStreak;
+            stats.totalCorrect += userAnswers.filter(a => a.isCorrect).length;
+            stats.totalAnswered += userAnswers.length;
+            localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+            loadStatsUI();
+        }
+
+        function resetGameStats() {
+            localStorage.removeItem(STATS_KEY);
+            loadStatsUI();
+        }
+
+        async function switchGameMode(mode, btn) {
+            currentMode = mode;
+            document.querySelectorAll(".mode-pill").forEach(p => p.classList.remove("active"));
+            if (btn) btn.classList.add("active");
+            await startRound();
+        }
+
+        async function syncLiveBureaus() {
+            const btn = document.getElementById("btnSyncLive");
+            const txt = document.getElementById("syncBtnText");
+            btn.classList.add("syncing");
+            txt.textContent = "Syncing...";
+            try {
+                const res = await fetch(`${API_BASE}/api/game/sync`, { method: "POST" });
+                const data = await res.json();
+                txt.textContent = `Synced (+${data.newCardsAdded || 0})`;
+                await startRound();
+                setTimeout(() => { txt.textContent = "Sync Live Bureaus"; }, 2500);
+            } catch (e) {
+                txt.textContent = "Sync Failed";
+                setTimeout(() => { txt.textContent = "Sync Live Bureaus"; }, 2000);
+            } finally {
+                btn.classList.remove("syncing");
+            }
+        }
+
+        async function startRound() {
+            clearInterval(timerInterval);
+            currentIdx = 0;
+            score = 0;
+            streak = 0;
+            maxStreak = 0;
+            lives = 3;
+            timerSec = 60;
+            cluesLeft = 2;
+            skipsLeft = 1;
+            userAnswers = [];
+            lastRevealedCard = null;
+
+            document.getElementById("gamePlayScreen").style.display = "block";
+            document.getElementById("resultsScreen").classList.remove("visible");
+            document.getElementById("swipeFeedbackBar").style.display = "none";
+            document.getElementById("currentScoreCount").textContent = "0";
+            document.getElementById("clueCount").textContent = cluesLeft;
+            document.getElementById("skipCount").textContent = skipsLeft;
+            document.getElementById("btnClue").disabled = false;
+            document.getElementById("btnSkip").disabled = false;
+
+            const timerEl = document.getElementById("hudTimer");
+            const livesEl = document.getElementById("hudLives");
+            timerEl.classList.toggle("active", currentMode === "blitz");
+            livesEl.classList.toggle("active", currentMode === "survival");
+            updateLivesUI();
+            updateStreakUI();
+
+            const limit = (currentMode === "blitz" || currentMode === "survival") ? 20 : 10;
+            const apiMode = currentMode === "live" ? "live" : "daily";
+
+            try {
+                const res = await fetch(`${API_BASE}/api/game/deck?mode=${apiMode}&limit=${limit}`);
+                const data = await res.json();
+                activeDeck = data.deck || [];
+                document.getElementById("statLivePool").textContent = `${data.liveCount || 0} Live + ${data.everydayCount || 20} Daily`;
+            } catch (e) {
+                activeDeck = [];
+            }
+
+            if (!activeDeck.length) {
+                document.getElementById("cardClaimText").textContent = "Unable to load live deck. Click 'Sync Live Bureaus' above.";
+                return;
+            }
+
+            document.getElementById("totalQuestionsLabel").textContent =
+                currentMode === "blitz" || currentMode === "survival" ? `/ ${activeDeck.length}` : `/ ${activeDeck.length}`;
+
+            if (currentMode === "blitz") {
+                timerEl.textContent = `${timerSec}s`;
+                timerInterval = setInterval(() => {
+                    timerSec--;
+                    timerEl.textContent = `${timerSec}s`;
+                    if (timerSec <= 0) {
+                        clearInterval(timerInterval);
+                        showResults();
+                    }
+                }, 1000);
+            }
+
+            renderCurrentCard();
+        }
+
+        function updateLivesUI() {
+            const el = document.getElementById("hudLives");
+            el.textContent = "❤️".repeat(Math.max(0, lives)) + "🖤".repeat(Math.max(0, 3 - lives));
+        }
+
+        function updateStreakUI() {
+            const el = document.getElementById("hudStreak");
+            if (streak >= 2) {
+                el.classList.add("active");
+                el.textContent = `🔥 ${streak}x`;
+            } else {
+                el.classList.remove("active");
+            }
+        }
+
+        function renderCurrentCard() {
+            if (currentIdx >= activeDeck.length) {
+                showResults();
+                return;
+            }
+            const c = activeDeck[currentIdx];
+            const topCard = document.getElementById("topCard");
+            topCard.style.transform = "";
+            topCard.style.opacity = "1";
+            topCard.className = `swipe-card card-top skin-${c.format || 'social'}`;
+
+            document.getElementById("stampFake").style.opacity = 0;
+            document.getElementById("stampReal").style.opacity = 0;
+
+            document.getElementById("cardOriginText").textContent = c.origin || c.source || "India Wire";
+            const dot = document.getElementById("cardOriginDot");
+            dot.classList.toggle("is-live", Boolean(c.isLive));
+            document.getElementById("cardCategory").textContent = c.category || "Fact-Check";
+            document.getElementById("cardClaimText").textContent = c.claim;
+
+            const fwd = document.getElementById("forwardedStrip");
+            fwd.classList.toggle("visible", c.format === "whatsapp");
+
+            document.getElementById("cardHintDrawer").classList.remove("visible");
+            document.getElementById("cardHintText").textContent = c.redFlag || "Verify the primary bureau source.";
+
+            let dateLabel = c.isLive ? "Live RSS Wire" : "Everyday India";
+            if (c.pubDate) {
+                const d = new Date(c.pubDate);
+                if (!isNaN(d.getTime())) dateLabel = d.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+            }
+            document.getElementById("cardSourceDate").textContent = dateLabel;
+
+            document.getElementById("currentQuestionNum").textContent = currentIdx + 1;
+            const pct = ((currentIdx + 1) / activeDeck.length) * 100;
+            document.getElementById("progressBarFill").style.width = `${pct}%`;
+        }
+
+        function useClueLifeline() {
+            if (cluesLeft <= 0) return;
+            cluesLeft--;
+            document.getElementById("clueCount").textContent = cluesLeft;
+            if (cluesLeft === 0) document.getElementById("btnClue").disabled = true;
+            document.getElementById("cardHintDrawer").classList.add("visible");
+            playTone(540, "sine", 0.1);
+        }
+
+        function useSkipLifeline() {
+            if (skipsLeft <= 0 || currentIdx >= activeDeck.length) return;
+            skipsLeft--;
+            document.getElementById("skipCount").textContent = skipsLeft;
+            if (skipsLeft === 0) document.getElementById("btnSkip").disabled = true;
+            currentIdx++;
+            renderCurrentCard();
+        }
+
+        function triggerDecision(userIsReal) {
+            if (currentIdx >= activeDeck.length) return;
+            const card = activeDeck[currentIdx];
+            const isCorrect = (userIsReal === Boolean(card.isReal));
+
+            if (isCorrect) {
+                streak++;
+                if (streak > maxStreak) maxStreak = streak;
+                const bonus = streak >= 3 ? 2 : 1;
+                score += bonus;
+                if (currentMode === "blitz" && streak >= 3) {
+                    timerSec += 3;
+                }
+                playTone(680, "triangle", 0.14);
+            } else {
+                streak = 0;
+                if (currentMode === "survival") {
+                    lives--;
+                    updateLivesUI();
+                }
+                playTone(210, "sawtooth", 0.18);
+            }
+
+            updateStreakUI();
+            document.getElementById("currentScoreCount").textContent = score;
+
+            userAnswers.push({ claim: card, userChoice: userIsReal, isCorrect });
+            lastRevealedCard = card;
+            showFeedbackToast(isCorrect, card);
+
+            // Animate card out
+            const topCard = document.getElementById("topCard");
+            topCard.style.transform = `translateX(${userIsReal ? 420 : -420}px) rotate(${userIsReal ? 18 : -18}deg)`;
+            topCard.style.opacity = "0";
+
+            setTimeout(() => {
+                currentIdx++;
+                if (currentMode === "survival" && lives <= 0) {
+                    showResults();
+                } else {
+                    renderCurrentCard();
+                }
+            }, 220);
+        }
+
+        function showFeedbackToast(isCorrect, card) {
             const bar = document.getElementById("swipeFeedbackBar");
             const pill = document.getElementById("feedbackPill");
             const text = document.getElementById("feedbackText");
             const drawer = document.getElementById("feedbackDetailDrawer");
             const drawerVerdict = document.getElementById("drawerVerdictBadge");
-            const drawerText = document.getElementById("drawerExplanationText");
+            const drawerExpl = document.getElementById("drawerExplanationText");
+            const proofLink = document.getElementById("drawerProofLink");
 
-            // Close open drawer
-            if (drawer) drawer.style.display = "none";
+            bar.style.display = "block";
+            drawer.style.display = "none";
+            pill.className = `feedback-pill ${isCorrect ? 'is-correct' : 'is-wrong'}`;
+            const verdictWord = card.isReal ? "REAL / VERIFIED" : "FAKE / SCAM";
+            text.textContent = isCorrect
+                ? `Spot on! (${verdictWord})${streak >= 3 ? ' · 🔥 Streak Bonus!' : ''}`
+                : `Missed! That was ${verdictWord}`;
 
-            if (bar) bar.style.display = "flex";
-            if (pill) {
-                pill.className = isCorrect ? "feedback-pill pill-correct" : "feedback-pill pill-wrong";
-            }
-            if (text) {
-                text.textContent = isCorrect ? "Correct" : "Wrong";
-            }
-            if (drawerVerdict) {
-                drawerVerdict.textContent = q.isReal ? "Verified Fact" : "False Claim";
-                drawerVerdict.className = `feedback-drawer-verdict ${q.isReal ? 'verdict-real' : 'verdict-fake'}`;
-            }
-            if (drawerText) {
-                drawerText.textContent = q.explanation;
+            drawerVerdict.textContent = `${verdictWord} · ${card.source || 'Bureau'}`;
+            drawerExpl.textContent = card.explanation || card.redFlag;
+            if (card.sourceUrl) {
+                proofLink.href = card.sourceUrl;
+                proofLink.style.display = "inline-block";
+            } else {
+                proofLink.style.display = "none";
             }
         }
 
         function toggleFeedbackDetail(e) {
-            if (e) e.stopPropagation();
-            const drawer = document.getElementById("feedbackDetailDrawer");
-            if (!drawer) return;
-            if (drawer.style.display === "none" || !drawer.style.display) {
-                drawer.style.display = "block";
-            } else {
-                drawer.style.display = "none";
-            }
+            e.stopPropagation();
+            const d = document.getElementById("feedbackDetailDrawer");
+            d.style.display = d.style.display === "none" ? "block" : "none";
         }
 
         function closeFeedbackDetail(e) {
-            if (e) e.stopPropagation();
-            const drawer = document.getElementById("feedbackDetailDrawer");
-            if (drawer) drawer.style.display = "none";
+            e.stopPropagation();
+            document.getElementById("feedbackDetailDrawer").style.display = "none";
         }
 
-        // 4. Drag & Touch Physics
-        function initTouchAndMouseEvents() {
-            // Touch
-            topCard.addEventListener("touchstart", (e) => {
-                isDragging = true;
-                startX = e.touches[0].clientX;
-                startY = e.touches[0].clientY;
-                topCard.style.transition = 'none';
-            }, { passive: true });
+        function showResults() {
+            clearInterval(timerInterval);
+            saveRoundStats();
+            document.getElementById("gamePlayScreen").style.display = "none";
+            const resEl = document.getElementById("resultsScreen");
+            resEl.classList.add("visible");
 
-            window.addEventListener("touchmove", (e) => {
-                if (!isDragging) return;
-                currentX = e.touches[0].clientX - startX;
-                currentY = e.touches[0].clientY - startY;
-                applyCardPhysics(currentX, currentY);
-            }, { passive: true });
+            const total = userAnswers.length || 1;
+            const correctCount = userAnswers.filter(a => a.isCorrect).length;
+            const pct = Math.round((correctCount / total) * 100);
 
-            window.addEventListener("touchend", () => {
-                if (!isDragging) return;
-                isDragging = false;
-                handleDragEnd();
-            });
+            let tier = "WHATSAPP ROOKIE";
+            if (pct >= 90) tier = "CHIEF FACT-CHECKER";
+            else if (pct >= 70) tier = "BUREAU DETECTIVE";
+            else if (pct >= 50) tier = "FORWARD SKEPTIC";
 
-            // Mouse
-            topCard.addEventListener("mousedown", (e) => {
-                isDragging = true;
-                startX = e.clientX;
-                startY = e.clientY;
-                topCard.style.transition = 'none';
-            });
+            document.getElementById("resultsTierBadge").textContent = `${tier} · MAX STREAK ${maxStreak}x`;
+            document.getElementById("resultsScoreBig").textContent = `${correctCount}/${total} (${score} pts)`;
+            document.getElementById("resultsScoreSub").textContent =
+                pct >= 70
+                    ? "Sharp radar! You spotted real Indian bureau facts and everyday scams with high accuracy."
+                    : "WhatsApp forwards and deepfakes are getting trickier. Review the bureau proofs below and try again!";
 
-            window.addEventListener("mousemove", (e) => {
-                if (!isDragging) return;
-                currentX = e.clientX - startX;
-                currentY = e.clientY - startY;
-                applyCardPhysics(currentX, currentY);
-            });
+            const shareTxt = encodeURIComponent(
+                `I scored ${correctCount}/${total} (${score} pts, ${maxStreak}x streak) on VerifyIt's Live Indian Fact-Check Swipe Arena! Can you beat my score?`
+            );
+            document.getElementById("btnShareWhatsapp").href = `https://wa.me/?text=${shareTxt}`;
 
-            window.addEventListener("mouseup", () => {
-                if (!isDragging) return;
-                isDragging = false;
-                handleDragEnd();
+            const list = document.getElementById("reviewListContainer");
+            list.innerHTML = "";
+            userAnswers.forEach(ans => {
+                const c = ans.claim;
+                const div = document.createElement("div");
+                div.className = `review-item-card ${ans.isCorrect ? 'correct' : 'wrong'}`;
+                div.innerHTML = `
+                    <div class="review-item-top">
+                        <span>${ans.isCorrect ? '✓ CORRECT' : '✕ MISSED'} · ${c.category || 'India'}</span>
+                        <span>${c.isReal ? 'VERIFIED REAL' : 'FAKE / SCAM'}</span>
+                    </div>
+                    <div class="review-claim">${c.claim}</div>
+                    <div class="review-expl">${c.explanation || c.redFlag}</div>
+                    ${c.sourceUrl ? `<a class="drawer-proof-link" href="${c.sourceUrl}" target="_blank" rel="noopener noreferrer">Source: ${c.source || 'Bureau'} &rarr;</a>` : ''}
+                `;
+                list.appendChild(div);
             });
         }
 
-        function applyCardPhysics(x, y) {
-            const rot = x * 0.07;
-            topCard.style.transform = `translate(${x}px, ${y * 0.35}px) rotate(${rot}deg)`;
-
-            // Fade stamps based on drag direction
-            if (x > 25) {
-                const ratio = Math.min(1, (x - 25) / 75);
-                stampReal.style.opacity = ratio;
-                stampFake.style.opacity = 0;
-            } else if (x < -25) {
-                const ratio = Math.min(1, (-x - 25) / 75);
-                stampFake.style.opacity = ratio;
-                stampReal.style.opacity = 0;
+        // Tactile Drag Physics + Keyboard Shortcuts
+        const topCardEl = document.getElementById("topCard");
+        function onDragStart(clientX) {
+            if (currentIdx >= activeDeck.length) return;
+            isDragging = true;
+            startX = clientX;
+            topCardEl.style.transition = "none";
+        }
+        function onDragMove(clientX) {
+            if (!isDragging) return;
+            currentX = clientX - startX;
+            topCardEl.style.transform = `translateX(${currentX}px) rotate(${currentX * 0.06}deg)`;
+            document.getElementById("stampReal").style.opacity = currentX > 25 ? Math.min(1, (currentX - 25) / 70) : 0;
+            document.getElementById("stampFake").style.opacity = currentX < -25 ? Math.min(1, (-currentX - 25) / 70) : 0;
+        }
+        function onDragEnd() {
+            if (!isDragging) return;
+            isDragging = false;
+            topCardEl.style.transition = "transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease";
+            if (Math.abs(currentX) >= 85) {
+                triggerDecision(currentX > 0);
             } else {
-                stampFake.style.opacity = 0;
-                stampReal.style.opacity = 0;
-            }
-        }
-
-        function handleDragEnd() {
-            if (Math.abs(currentX) > SWIPE_THRESHOLD) {
-                const isReal = currentX > 0;
-                triggerDecision(isReal);
-            } else {
-                // Snap card back
-                topCard.style.transition = 'transform 0.25s cubic-bezier(0.16, 1, 0.3, 1)';
-                topCard.style.transform = 'translate(0px, 0px) rotate(0deg)';
-                stampFake.style.opacity = '0';
-                stampReal.style.opacity = '0';
+                topCardEl.style.transform = "";
+                document.getElementById("stampReal").style.opacity = 0;
+                document.getElementById("stampFake").style.opacity = 0;
             }
             currentX = 0;
-            currentY = 0;
         }
 
-        // 5. Keyboard Shortcuts
-        function initKeyboardShortcuts() {
-            window.addEventListener("keydown", (e) => {
-                if (gamePlayScreen.style.display === "none") return;
+        topCardEl.addEventListener("mousedown", e => onDragStart(e.clientX));
+        window.addEventListener("mousemove", e => onDragMove(e.clientX));
+        window.addEventListener("mouseup", onDragEnd);
+        topCardEl.addEventListener("touchstart", e => onDragStart(e.touches[0].clientX), { passive: true });
+        topCardEl.addEventListener("touchmove", e => onDragMove(e.touches[0].clientX), { passive: true });
+        topCardEl.addEventListener("touchend", onDragEnd);
 
-                if (e.key === "ArrowLeft") {
-                    triggerDecision(false);
-                } else if (e.key === "ArrowRight") {
-                    triggerDecision(true);
-                } else if (e.key === "h" || e.key === "H") {
-                    toggleHint();
-                }
-            });
-        }
+        document.addEventListener("keydown", e => {
+            if (e.key === "ArrowLeft") triggerDecision(false);
+            else if (e.key === "ArrowRight") triggerDecision(true);
+            else if (e.key.toLowerCase() === "h") useClueLifeline();
+        });
 
-        // 6. Results Display (Full Details Shown ONLY Here After 10 Cards)
-        function showResults() {
-            gamePlayScreen.style.display = "none";
-            resultsScreen.style.display = "block";
-            saveGameCompletion(score);
-
-            const badge = document.getElementById("resultsTierBadge");
-            const scoreBig = document.getElementById("resultsScoreBig");
-            const scoreSub = document.getElementById("resultsScoreSub");
-            const reviewList = document.getElementById("reviewListContainer");
-
-            scoreBig.textContent = `${score} / 10`;
-
-            if (score >= 9) {
-                badge.textContent = "FACT-CHECK PRO";
-                scoreSub.textContent = "Outstanding score! You have sharp instincts and can easily spot misinformation.";
-            } else if (score >= 7) {
-                badge.textContent = "SHARP DETECTIVE";
-                scoreSub.textContent = "Great job! You caught most of the rumors and identified the real facts.";
-            } else if (score >= 5) {
-                badge.textContent = "GOOD EYE";
-                scoreSub.textContent = "Good effort! A couple of tricky claims caught you off guard, but you did well.";
-            } else {
-                badge.textContent = "NEEDS PRACTICE";
-                scoreSub.textContent = "Don't worry, viral claims can be tricky. Try another round to sharpen your skills!";
-            }
-
-            // WhatsApp Share link
-            const shareText = encodeURIComponent(
-                `I just took the VerifyIt Fact or Fake Quiz and scored ${score}/10! Can you beat my score? Test yourself here: ${window.location.href}`
-            );
-            document.getElementById("btnShareWhatsapp").href = `https://api.whatsapp.com/send?text=${shareText}`;
-
-            // Render detailed question review (Full details shown after all 10 cards)
-            reviewList.innerHTML = "";
-            userAnswers.forEach((ans, i) => {
-                const item = document.createElement("div");
-                item.className = `review-row-item ${ans.isCorrect ? 'was-correct' : 'was-wrong'}`;
-                
-                const iconSvg = ans.isCorrect
-                    ? `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>`
-                    : `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#EF4444" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
-
-                const verdictLabel = ans.claim.isReal ? "REAL" : "FAKE";
-                const userChoiceLabel = ans.userChoice ? "REAL" : "FAKE";
-
-                item.innerHTML = `
-                    <div class="review-icon">${iconSvg}</div>
-                    <div class="review-content">
-                        <strong>#${i + 1}. ${ans.claim.claim}</strong>
-                        <p>
-                            Correct Answer: <strong style="display:inline; color:${ans.claim.isReal ? '#10B981' : '#EF4444'}">${verdictLabel}</strong> &nbsp;·&nbsp; 
-                            Your Choice: <strong>${userChoiceLabel}</strong>
-                        </p>
-                        <p style="margin-top:6px; color: #475569;">${ans.claim.explanation}</p>
-                    </div>
-                `;
-                reviewList.appendChild(item);
-            });
-        }
-
-        function restartGame() {
-            resultsScreen.style.display = "none";
-            gamePlayScreen.style.display = "block";
-            // Draw a completely fresh, unplayed 10-card deck from our 105+ pool
-            drawFreshDeck(10);
-        }
+        document.addEventListener("DOMContentLoaded", () => {
+            loadStatsUI();
+            startRound();
+        });
     </script>
 </body>
 
