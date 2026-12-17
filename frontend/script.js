@@ -30,15 +30,15 @@ const FALLBACK_DEBUNKS = [
     },
     {
         id: 2,
-        claim: "Photo of Pope Francis walking the streets wearing a luxury Balenciaga white puffer jacket",
+        claim: "Viral video of Mukesh Ambani and Virat Kohli promoting an AI trading app promising ₹45,000 daily profit",
         verdict: "FALSE",
-        verdict_badge: "AI Generated Media",
+        verdict_badge: "AI Deepfake Scam",
         truth_score: 0,
-        confidence: 98,
+        confidence: 99,
         category: "AI & Deepfakes",
         origin: "Synthetic Media",
-        summary: "The image was generated using Midjourney v5 by a digital creator. Physical inspection reveals distorted glasses and blurred earlobes.",
-        date: "Manipulated"
+        summary: "Scammers used AI voice cloning and lip-sync deepfakes over old interviews to fabricate fake investment endorsements.",
+        date: "AI Deepfake"
     },
     {
         id: 3,
@@ -95,9 +95,9 @@ const FALLBACK_ARTICLES = [
         pubDate: new Date(Date.now() - 3600000 * 4).toISOString()
     },
     {
-        title: "Did NASA announce 15 days of total worldwide darkness? Scientific debunk",
-        link: "https://www.snopes.com",
-        source: "Snopes",
+        title: "AI-generated video of Indian paratrooper stunt shared as real incident",
+        link: "https://newschecker.in/",
+        source: "Newschecker India",
         imageUrl: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=700&auto=format&fit=crop&q=80",
         pubDate: new Date(Date.now() - 3600000 * 12).toISOString()
     },
@@ -109,9 +109,9 @@ const FALLBACK_ARTICLES = [
         pubDate: new Date(Date.now() - 3600000 * 24).toISOString()
     },
     {
-        title: "FactCheck: Examination of viral claims surrounding parliamentary debate transcript",
-        link: "https://www.factcheck.org",
-        source: "FactCheck.org",
+        title: "Old convoy video falsely linked to recent PM visit in viral social posts",
+        link: "https://english.factcrescendo.com/",
+        source: "FactCrescendo India",
         imageUrl: "https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=700&auto=format&fit=crop&q=80",
         pubDate: new Date(Date.now() - 3600000 * 36).toISOString()
     },
@@ -543,7 +543,7 @@ function displayVerdictResult(data) {
                 chip.innerHTML = `
                     <span class="cit-source">${escapeHtml(c.source)}</span>
                     <span class="cit-title">${escapeHtml(c.title)}</span>
-                    <span class="cit-arrow">↗</span>
+                    <span class="cit-arrow"></span>
                 `;
                 citationsList.appendChild(chip);
             });
@@ -1280,7 +1280,7 @@ function getBureauClass(sourceName) {
                         ${escapeHtml(article.title)}
                     </a>
                     <div class="article-card-footer">
-                        <span class="read-source-hint">Read Fact-Check ↗</span>
+                        <span class="read-source-hint">Read Fact-Check</span>
                         <button class="btn-check-similar" onclick="fillSample('${escapeHtml(article.title.replace(/'/g, "\\'"))}')" title="Inspect this claim in the Truth-O-Meter">
                             Test Claim
                         </button>
@@ -1339,7 +1339,14 @@ async function loadPortalStats() {
 
 async function loadBreakingWireTicker() {
     const track = document.getElementById("breakingWireTrack");
-    if (!track) return;
+    const rail = document.getElementById("nytRailList");
+    const datelineEl = document.getElementById("nytDateline");
+    if (datelineEl) {
+        const now = new Date();
+        datelineEl.textContent = "INDIA EDITION · " + now.toLocaleDateString("en-IN", {
+            weekday: "long", month: "long", day: "numeric", year: "numeric"
+        }).toUpperCase();
+    }
     try {
         const res = await fetch(`${API_BASE}/news/articles?limit=10&offset=0`);
         if (!res.ok) return;
@@ -1347,15 +1354,37 @@ async function loadBreakingWireTicker() {
         const items = data.articles || [];
         if (!items.length) return;
 
-        const htmlItems = items.map(a => {
-            const bureau = escapeHtml((a.source || "BUREAU").toUpperCase());
-            const title = escapeHtml(a.title || "");
-            const link = escapeHtml(a.link || "#");
-            return `<a class="wire-ticker-item" href="${link}" target="_blank" rel="noopener noreferrer"><span class="wire-ticker-bureau">${bureau}</span><span>${title}</span></a>`;
-        }).join("");
+        if (track) {
+            const htmlItems = items.map(a => {
+                const bureau = escapeHtml((a.source || "BUREAU").toUpperCase());
+                const title = escapeHtml(a.title || "");
+                const link = escapeHtml(a.link || "#");
+                return `<a class="wire-ticker-item" href="${link}" target="_blank" rel="noopener noreferrer"><span class="wire-ticker-bureau">${bureau}</span><span>${title}</span></a>`;
+            }).join("");
+            track.innerHTML = htmlItems + htmlItems;
+        }
 
-        // Duplicate once for seamless infinite marquee loop
-        track.innerHTML = htmlItems + htmlItems;
+        if (rail) {
+            rail.innerHTML = items.slice(0, 5).map(a => {
+                const bureau = escapeHtml((a.source || "BUREAU").toUpperCase());
+                const title = escapeHtml(a.title || "");
+                const link = escapeHtml(a.link || "#");
+                let timeStr = "Recent";
+                if (a.pubDate) {
+                    const d = new Date(a.pubDate);
+                    if (!isNaN(d.getTime())) {
+                        timeStr = d.toLocaleDateString("en-IN", { month: "short", day: "numeric" });
+                    }
+                }
+                return `
+                    <article class="studio-wire-item">
+                        <span class="studio-wire-kicker">${bureau}</span>
+                        <a class="studio-wire-headline" href="${link}" target="_blank" rel="noopener noreferrer">${title}</a>
+                        <span class="studio-wire-time">${timeStr}</span>
+                    </article>
+                `;
+            }).join("");
+        }
     } catch (e) {
         // Keep initial static ticker items
     }

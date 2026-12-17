@@ -4,84 +4,67 @@
    ========================================================================== */
 
 :root {
-    /* --- Editorial Newsprint & Archival Ink System --- */
-    --bg-canvas: #F6F4EE;
-    /* Warm Archival Newsprint */
+    /* --- Civic Intelligence Studio Palette --- */
+    --bg-canvas: #F5F7FB;
     --bg-card: #FFFFFF;
-    /* Crisp Paper Card */
-    --bg-subtle: #EDEAE1;
-    /* Warm Stone 100 */
-    --bg-elevated: #FAF8F4;
-    /* Soft Ivory */
-    --bg-dark: #111318;
-    /* Deep Press Ink */
-    --bg-dark-card: #1A1D24;
-    /* Dark Slate Ink */
+    --bg-subtle: #EEF2F7;
+    --bg-elevated: #F8FAFC;
+    --bg-dark: #0B1120;
+    --bg-dark-card: #131C31;
 
     /* Typography Ink Colors */
-    --text-primary: #111318;
-    /* Deep Editorial Ink */
-    --text-body: #2D3139;
-    /* Charcoal Body */
-    --text-muted: #626874;
-    /* Muted Slate */
-    --text-faint: #8C929D;
-    /* Dates & Meta */
+    --text-primary: #0F172A;
+    --text-body: #334155;
+    --text-muted: #64748B;
+    --text-faint: #94A3B8;
     --text-white: #FFFFFF;
 
     /* Border System */
-    --border-subtle: #E2DED5;
-    /* Archival Hairline */
-    --border-strong: #C9C3B6;
-    /* Strong Rule */
-    --border-dark: #2D3139;
+    --border-subtle: rgba(15, 23, 42, 0.09);
+    --border-strong: rgba(15, 23, 42, 0.16);
+    --border-dark: #1E293B;
 
     /* Brand Accent Colors */
-    --brand-primary: #111318;
-    /* Press Ink */
-    --brand-blue: #1D4ED8;
-    /* Bureau Cobalt */
-    --brand-blue-hover: #1E40AF;
+    --brand-primary: #0F172A;
+    --brand-blue: #2563EB;
+    --brand-blue-hover: #1D4ED8;
     --brand-blue-light: #EFF6FF;
-    --brand-indigo: #3730A3;
+    --brand-indigo: #4F46E5;
 
     /* Verified Status Tokens */
-    --status-false: #B91C1C;
-    /* Press Crimson */
+    --status-false: #DC2626;
     --status-false-bg: #FEF2F2;
     --status-false-border: #FECACA;
 
-    --status-true: #15803D;
-    /* Verification Forest */
+    --status-true: #16A34A;
     --status-true-bg: #F0FDF4;
     --status-true-border: #BBF7D0;
 
-    --status-mislead: #B45309;
-    /* Caution Amber */
+    --status-mislead: #D97706;
     --status-mislead-bg: #FFFBEB;
     --status-mislead-border: #FDE68A;
 
-    --status-unverified: #626874;
-    --status-unverified-bg: #F5F3EE;
-    --status-unverified-border: #E2DED5;
+    --status-unverified: #64748B;
+    --status-unverified-bg: #F8FAFC;
+    --status-unverified-border: #E2E8F0;
 
     /* Typography */
-    --font-editorial: 'Newsreader', Georgia, 'Times New Roman', serif;
-    --font-heading: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --font-editorial: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
 
-    /* Radii & Shadows */
-    --radius-xs: 3px;
-    --radius-sm: 6px;
-    --radius-md: 8px;
-    --radius-lg: 12px;
+    /* Modern Studio Radii & Elevation */
+    --radius-xs: 6px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
     --radius-full: 9999px;
 
-    --shadow-sm: 0 1px 2px 0 rgba(17, 19, 24, 0.04);
-    --shadow-card: 0 1px 3px 0 rgba(17, 19, 24, 0.06), 0 1px 2px -1px rgba(17, 19, 24, 0.04);
-    --shadow-lift: 0 12px 28px -4px rgba(17, 19, 24, 0.09), 0 4px 8px -4px rgba(17, 19, 24, 0.04);
-    --shadow-glow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+    --shadow-lift: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+    --shadow-glow: 0 0 0 3px rgba(37, 99, 235, 0.16);
 
     --transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -2735,12 +2718,6 @@ body {
     color: var(--brand-blue);
 }
 
-.article-headline-link::after {
-    content: " ↗";
-    font-size: 0.85em;
-    color: var(--text-faint);
-}
-
 .article-thumb-fallback {
     width: 100%;
     height: 175px;
@@ -4009,3 +3986,300 @@ body {
         padding-right: 0;
     }
 }
+
+
+/* ==========================================================================
+   Civic Intelligence Studio: Top App Bar, Bento Workspace & Live Radar
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+}
+
+html {
+    scrollbar-gutter: stable;
+}
+
+:focus-visible {
+    outline: 2px solid var(--brand-blue);
+    outline-offset: 2px;
+}
+
+/* Modern Studio Top Bar */
+.studio-topbar {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-subtle);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.studio-topbar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.studio-nav-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-subtle);
+    padding: 4px;
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+.studio-nav-link {
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 7px 14px;
+    border-radius: 7px;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+.studio-nav-link:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.studio-nav-link[aria-current="page"],
+.studio-nav-link.active {
+    color: var(--text-primary);
+    background: #FFFFFF;
+    font-weight: 700;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+/* Bento Workspace Grid */
+.studio-bento-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(310px, 1fr);
+    gap: 24px;
+    align-items: start;
+    padding-top: 24px;
+    padding-bottom: 32px;
+}
+
+.studio-lead-col {
+    min-inline-size: 0;
+}
+
+.studio-radar-col {
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-card);
+    min-inline-size: 0;
+}
+
+.studio-radar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.studio-radar-title {
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-primary);
+}
+
+.studio-radar-badge {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--status-true);
+    background: var(--status-true-bg);
+    border: 1px solid var(--status-true-border);
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.studio-wire-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.studio-wire-item {
+    padding: 11px 12px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: var(--transition);
+}
+
+.studio-wire-item:hover {
+    border-color: var(--brand-blue);
+    background: #FFFFFF;
+}
+
+.studio-wire-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--brand-blue);
+}
+
+.studio-wire-headline {
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.38;
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+.studio-wire-headline:hover {
+    color: var(--brand-blue);
+}
+
+.studio-wire-time {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--text-faint);
+}
+
+.studio-radar-promo {
+    margin-top: 16px;
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+    color: #FFFFFF;
+    border-radius: var(--radius-md);
+    padding: 18px;
+}
+
+.studio-radar-promo .studio-wire-kicker {
+    color: #93C5FD;
+}
+
+.studio-radar-promo h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    margin: 5px 0 6px;
+    color: #FFFFFF;
+}
+
+.studio-radar-promo p {
+    font-size: 0.82rem;
+    color: #CBD5E1;
+    line-height: 1.45;
+    margin-bottom: 14px;
+}
+
+.studio-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: var(--brand-blue);
+    color: #FFFFFF;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 9px 15px;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
+
+.studio-btn-primary:hover {
+    background: var(--brand-blue-hover);
+}
+
+.portal-section {
+    padding-bottom: 36px !important;
+    margin-bottom: 24px !important;
+}
+
+.debunk-card,
+.article-card {
+    border-radius: var(--radius-md) !important;
+    border: 1px solid var(--border-subtle) !important;
+    box-shadow: var(--shadow-card) !important;
+}
+
+.debunk-card:hover,
+.article-card:hover {
+    border-color: rgba(37, 99, 235, 0.35) !important;
+    box-shadow: var(--shadow-lift) !important;
+}
+
+.article-thumb-wrap img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+}
+
+.omnibar-card {
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-lift) !important;
+}
+
+.hero-header-block {
+    text-align: left !important;
+    max-width: 100% !important;
+    margin: 0 0 18px 0 !important;
+}
+
+.hero-title {
+    font-size: clamp(1.85rem, 1.2rem + 2.1vw, 2.65rem) !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.03em !important;
+    margin-bottom: 8px !important;
+}
+
+.hero-desc {
+    max-width: 66ch !important;
+    margin: 0 !important;
+    font-size: 0.96rem !important;
+    color: var(--text-muted) !important;
+}
+
+.bureau-pulse-strip {
+    max-width: 100% !important;
+    border-radius: var(--radius-md) !important;
+    border: 1px solid var(--border-subtle) !important;
+    margin-bottom: 18px !important;
+}
+
+.everyday-scam-bar {
+    border-radius: var(--radius-md) !important;
+    background: #FFFFFF !important;
+    border: 1px solid var(--border-subtle) !important;
+}
+
+.scam-preset-btn {
+    border-radius: var(--radius-xs) !important;
+}
+
+@media (max-width: 960px) {
+    .studio-topbar-inner {
+        flex-wrap: wrap;
+    }
+    .studio-bento-grid {
+        grid-template-columns: 1fr;
+    }
+}
+

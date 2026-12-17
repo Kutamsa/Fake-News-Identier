@@ -59,27 +59,22 @@ AUTHORIZED_TELEGRAM_USER_IDS = [
     if uid.strip().isdigit()
 ]
 
-# Curated Default RSS Feeds to Pre-Seed (100% Dedicated Fact-Checking Bureaus)
+# Curated Default RSS Feeds to Pre-Seed (100% Indian Fact-Checking Bureaus)
 DEFAULT_SOURCES = [
     {
-        "name": "BOOM Live (Fast Check)",
-        "url": "https://www.boomlive.in/fast-check/feed",
+        "name": "BOOM Live",
+        "url": "https://www.boomlive.in/feed",
         "category": "Fact Checking (India)"
     },
     {
         "name": "Alt News",
         "url": "https://www.altnews.in/feed/",
-        "category": "Disinformation Bureau"
-    },
-    {
-        "name": "FactCheck.org",
-        "url": "https://www.factcheck.org/feed/",
-        "category": "Global Fact Checking"
+        "category": "Disinformation Bureau (India)"
     },
     {
         "name": "Vishvas News",
         "url": "https://www.vishvasnews.com/english/feed/",
-        "category": "Regional & Viral Debunks"
+        "category": "Regional & Viral Debunks (India)"
     },
     {
         "name": "Newschecker India",
@@ -87,9 +82,9 @@ DEFAULT_SOURCES = [
         "category": "AI & Viral Fact Checks (India)"
     },
     {
-        "name": "Snopes Debunks",
-        "url": "https://www.snopes.com/feed/",
-        "category": "Hoaxes & Internet Myths"
+        "name": "FactCrescendo India",
+        "url": "https://english.factcrescendo.com/feed/",
+        "category": "Viral Video & Claim Checks (India)"
     }
 ]
 
@@ -285,7 +280,14 @@ def init_db():
                 except Exception:
                     pass
 
-            # Pre-seed or ensure default fact-checking sources exist
+            # Remove non-Indian legacy sources (Snopes / FactCheck.org) so feed stays 100% Indian
+            try:
+                cur.execute("DELETE FROM sources WHERE LOWER(name) LIKE '%snopes%' OR LOWER(name) LIKE '%factcheck.org%';")
+                cur.execute("DELETE FROM game_cards WHERE LOWER(source) LIKE '%snopes%' OR LOWER(source) LIKE '%factcheck.org%';")
+            except Exception:
+                pass
+
+            # Pre-seed or ensure default Indian fact-checking sources exist
             for src in DEFAULT_SOURCES:
                 try:
                     cur.execute(
@@ -1115,16 +1117,16 @@ TRENDING_DEBUNKS = [
     },
     {
         "id": 2,
-        "claim": "Viral photo of Pope Francis walking the streets wearing a stylish luxury Balenciaga white puffer jacket",
+        "claim": "Viral video of Mukesh Ambani and Virat Kohli promoting an AI trading app promising ₹45,000 daily profit",
         "verdict": "FALSE",
-        "verdict_badge": "AI Generated Media",
+        "verdict_badge": "AI Deepfake Scam",
         "truth_score": 0,
-        "confidence": 98,
+        "confidence": 99,
         "category": "AI & Deepfakes",
         "origin": "Synthetic Media",
-        "summary": "The image was artificially generated using Midjourney v5 by a digital artist in Chicago. Closer inspection reveals blurred earlobes, glasses frame distortion, and unnatural fabric folds.",
-        "telugu": "పోప్ ఫ్రాన్సిస్ స్టైలిష్ పఫర్ జాకెట్ ధరించిన ఫోటో వాస్తవం కాదు. ఇది మిడ్‌జర్నీ (Midjourney) అనే AI టూల్ ద్వారా సృష్టించబడిన ఆర్టిఫిషియల్ ఇమేజ్.",
-        "date": "Manipulated"
+        "summary": "Scammers used AI voice cloning and lip-sync deepfakes over old interviews to fabricate fake investment endorsements. No such trading app is endorsed.",
+        "telugu": "ముఖేష్ అంబానీ మరియు విరాట్ కోహ్లీ AI ట్రేడింగ్ యాప్‌ను ప్రమోట్ చేస్తున్నట్లు ఉన్న వీడియో పూర్తిగా నకిలీ AI డీప్‌ఫేక్. సైబర్ నేరగాళ్లు పాత ఇంటర్వ్యూలపై నకిలీ వాయిస్ క్లోనింగ్ చేసి మోసం చేస్తున్నారు.",
+        "date": "AI Deepfake"
     },
     {
         "id": 3,
