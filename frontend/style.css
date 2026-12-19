@@ -4030,15 +4030,7 @@ html {
     z-index: 100;
 }
 
-.studio-topbar-inner {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 12px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
+
 
 .studio-nav-pills {
     display: flex;
@@ -4524,10 +4516,99 @@ html {
 
 @media (max-width: 960px) {
     .studio-topbar-inner {
-        flex-wrap: wrap;
+        display: grid !important;
+        grid-template-columns: 1fr auto !important;
+        grid-template-rows: auto auto !important;
+        gap: 10px 12px !important;
+        padding: 10px 16px !important;
+    }
+    .studio-topbar-inner .brand-logo {
+        grid-column: 1;
+        grid-row: 1;
+    }
+    .studio-topbar-inner .header-actions {
+        grid-column: 2;
+        grid-row: 1;
+    }
+    .studio-topbar-inner .studio-nav-pills {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: 100%;
+        justify-content: space-between;
+        gap: 4px;
+        border-top: 1px solid var(--border-subtle);
+        padding-top: 8px;
+    }
+    .studio-nav-link {
+        font-size: 0.78rem;
+        padding: 6px 10px;
+        flex: 1;
+        text-align: center;
     }
     .studio-center-workspace {
-        padding: 24px 0;
+        padding: 16px 0 24px;
+    }
+    .studio-center-workspace.has-output .verifier-split-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .portal-main-body {
+        padding-inline: 14px !important;
+    }
+    .omnibar-action-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    .omnibar-tools-left {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    .omnibar-tools-right,
+    .btn-verify-primary {
+        width: 100%;
+        justify-content: center;
+    }
+    .btn-omni-tool,
+    #recordBtn {
+        height: 36px !important;
+        min-height: 36px !important;
+        padding: 0 12px !important;
+        font-size: 0.8rem !important;
+    }
+    .dossier-tabs-nav {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 4px !important;
+        padding: 4px !important;
+    }
+    .dossier-tab-btn {
+        font-size: 0.72rem !important;
+        padding: 8px 4px !important;
+        justify-content: center !important;
+        text-align: center !important;
+        white-space: normal !important;
+        line-height: 1.2 !important;
+        min-width: 0 !important;
+    }
+    .dossier-tab-btn svg {
+        display: none !important;
+    }
+    .verdict-header-banner {
+        padding: 14px 16px !important;
+        gap: 10px !important;
+    }
+    .verdict-headline {
+        font-size: 1.15rem !important;
+    }
+    .executive-summary-strip,
+    .dossier-panel {
+        padding: 14px 16px !important;
     }
 }
 
