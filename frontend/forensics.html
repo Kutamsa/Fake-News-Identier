@@ -6,18 +6,18 @@
     <title>Spot The Fake — Media Verification Field Manual | VerifyIt</title>
     <meta name="description" content="A practical 60-second field guide to identify AI deepfakes, synthetic voice clones, manipulated documents, and viral social media rumors.">
 
-    <!-- Clean Typography: Plus Jakarta Sans + JetBrains Mono -->
+    <!-- Clean Typography: Inter + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 
     <!-- Industry Standard Lucide Vector Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <!-- Favicon & Stylesheets -->
-    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="/frontend/style.css">
+    <script src="/nav-router.js" defer></script>
 </head>
 <body>
 
@@ -31,8 +31,6 @@
                 <a href="/" class="studio-nav-link">Verification Desk</a>
                 <a href="/game" class="studio-nav-link">Swipe The Fake</a>
                 <a href="/forensics" class="studio-nav-link active" aria-current="page">Spot The Fake</a>
-                <a href="/#trending-section" class="studio-nav-link">Trending Debunks</a>
-                <a href="/#news-section" class="studio-nav-link">Bureau Wire</a>
             </nav>
             <div class="header-actions">
                 <a href="/" class="studio-btn-primary">Open Verification Desk</a>
@@ -40,6 +38,7 @@
         </div>
     </header>
 
+    <div id="app-view">
     <!-- STREAMLINED EDITORIAL HERO -->
     <section class="forensics-hero">
         <div class="forensics-hero-container">
@@ -933,6 +932,7 @@
         </section>
 
     </main>
+    </div><!-- /#app-view -->
 
     <!-- Professional Footer -->
     <footer class="portal-footer-block">

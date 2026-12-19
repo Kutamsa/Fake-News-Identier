@@ -8,17 +8,17 @@
     <meta name="description"
         content="Cross-examine viral news, voice audio, and screenshots against authoritative truth databases with objective truth scoring and spoken Telugu explanations.">
 
-    <!-- Clean Editorial Typography: Plus Jakarta Sans + JetBrains Mono -->
+    <!-- Clean Typography: Inter + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
         rel="stylesheet">
 
-    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="/frontend/style.css">
     <script src="script.js" defer></script>
+    <script src="/nav-router.js" defer></script>
 </head>
 
 <body>
@@ -34,14 +34,14 @@
                 <a href="/" class="studio-nav-link active" aria-current="page">Verification Desk</a>
                 <a href="/game" class="studio-nav-link">Swipe The Fake</a>
                 <a href="/forensics" class="studio-nav-link">Spot The Fake</a>
-                <a href="/#trending-section" class="studio-nav-link">Trending Debunks</a>
-                <a href="/#news-section" class="studio-nav-link">Bureau Wire</a>
             </nav>
 
             <div class="header-actions">
-                <a href="https://t.me/Verifyitprobot" target="_blank" rel="noopener noreferrer" class="btn-telegram-header" aria-label="VerifyIt Telegram Bot" title="Open Telegram Bot Assistant">
+                <a href="https://t.me/Verifyitprobot" target="_blank" rel="noopener noreferrer"
+                    class="btn-telegram-header" aria-label="VerifyIt Telegram Bot" title="Open Telegram Bot Assistant">
                     <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
-                        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18.784-1.291 5.918-1.859 8.785-.24.11-.476.166-.71.166-.368 0-.583-.14-.844-.313-.41-.274-2.298-1.517-2.73-1.808-.288-.194-.572-.387-.272-.693.078-.08 1.439-1.378 2.651-2.544.186-.179.37-.36.216-.541-.153-.182-.397-.11-.571-.035-.246.106-3.957 2.56-4.475 2.898-.517.338-.988.384-1.391.265-.403-.119-1.233-.393-1.838-.592-.743-.245-.802-.572-.058-.871 3.097-1.348 7.42-3.153 9.49-3.965.987-.387 1.841-.309 2.012.185.07.202.046.621.03.864z" />
+                        <path
+                            d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18.784-1.291 5.918-1.859 8.785-.24.11-.476.166-.71.166-.368 0-.583-.14-.844-.313-.41-.274-2.298-1.517-2.73-1.808-.288-.194-.572-.387-.272-.693.078-.08 1.439-1.378 2.651-2.544.186-.179.37-.36.216-.541-.153-.182-.397-.11-.571-.035-.246.106-3.957 2.56-4.475 2.898-.517.338-.988.384-1.391.265-.403-.119-1.233-.393-1.838-.592-.743-.245-.802-.572-.058-.871 3.097-1.348 7.42-3.153 9.49-3.965.987-.387 1.841-.309 2.012.185.07.202.046.621.03.864z" />
                     </svg>
                     <span class="btn-telegram-text">Telegram Bot</span>
                 </a>
@@ -49,426 +49,328 @@
         </div>
     </header>
 
-    <!-- Live Breaking Fact-Check Wire Ticker -->
-    <div class="breaking-wire-bar" aria-label="Live Fact-Check Bureau Ticker">
-        <span class="breaking-wire-label">
-            <span class="breaking-pulse-dot"></span>
-            <span>Live Debunk Wire</span>
-        </span>
-        <div class="breaking-wire-track-wrap">
-            <div class="breaking-wire-track" id="breakingWireTrack">
-                <span class="wire-ticker-item"><span class="wire-ticker-bureau">ALT NEWS</span> Syncing latest Indian fact-check dispatches...</span>
-                <span class="wire-ticker-item"><span class="wire-ticker-bureau">BOOM LIVE</span> Cross-referencing viral WhatsApp forwards &amp; AI clips...</span>
-                <span class="wire-ticker-item"><span class="wire-ticker-bureau">VISHVAS NEWS</span> Checking daily banking, telecom, and civic advisories...</span>
-            </div>
-        </div>
-    </div>
-
+    <div id="app-view">
     <!-- Main Content -->
     <main class="portal-main-body">
 
-        <!-- CIVIC INTELLIGENCE BENTO WORKSPACE -->
-        <div class="studio-bento-grid">
-        <div class="studio-lead-col">
-        <!-- HERO & UNIFIED COMMAND CENTER -->
-        <section id="verifier-section" class="section-anchor">
-            <div class="hero-header-block">
-                <div class="hero-editorial-eyebrow">
-                    <span>Independent Indian Truth Desk</span>
-                    <span>&bull;</span>
-                    <span>Alt News &middot; BOOM Live &middot; Vishvas News &middot; Newschecker</span>
+        <!-- CLEAN CENTERED -> DYNAMIC SPLIT VERIFICATION WORKSPACE -->
+        <div class="studio-center-workspace" id="studioWorkspace">
+            <!-- HERO & UNIFIED COMMAND CENTER -->
+            <section id="verifier-section" class="section-anchor">
+                <div class="hero-header-block">
+                    <h1 class="hero-title">Verify News, Voice Notes &amp; Forwards</h1>
+                    <p class="hero-desc">Paste any WhatsApp forward, SMS link, voice note, or screenshot to get an
+                        instant scam check, verified truth score, and spoken Telugu verdict.</p>
                 </div>
-                <h1 class="hero-title">Verify Viral News, Voice Notes &amp; <em>Forwards</em> in Seconds</h1>
-                <p class="hero-desc">Cross-examine WhatsApp forwards, UPI/SMS scams, voice notes, and photo circulars
-                    against live Indian fact-checking bureaus with objective truth scoring and spoken Telugu verdicts.</p>
-            </div>
 
-            <!-- Live Bureau Pulse Telemetry Strip -->
-            <div class="bureau-pulse-strip" id="bureauPulseStrip">
-                <div class="pulse-stat-cell">
-                    <span class="pulse-stat-label">Debunks Indexed</span>
-                    <span class="pulse-stat-val"><span id="statArticlesCount">106+</span> <span class="pulse-live-badge">LIVE DB</span></span>
-                </div>
-                <div class="pulse-stat-cell">
-                    <span class="pulse-stat-label">Active Bureaus</span>
-                    <span class="pulse-stat-val"><span id="statBureausCount">6</span> Verified Feeds</span>
-                </div>
-                <div class="pulse-stat-cell">
-                    <span class="pulse-stat-label">Auto-Sync Cadence</span>
-                    <span class="pulse-stat-val" id="statLastSync">Every 60 mins</span>
-                </div>
-                <div class="pulse-stat-cell">
-                    <span class="pulse-stat-label">Daily Challenge</span>
-                    <span class="pulse-stat-val"><a href="/game" style="color: var(--brand-blue); text-decoration: none;">Play Live Swipe Deck</a></span>
-                </div>
-            </div>
+                <div class="verifier-split-grid" id="verifierSplitGrid">
+                    <!-- LEFT COLUMN: Input Box + Quick Samples + Recent -->
+                    <div class="omnibar-wrapper">
+                        <div class="omnibar-card" id="omnibarCard">
+                            <!-- Text / Claim Input Area -->
+                            <div class="omnibar-input-row">
+                                <div class="omnibar-input-wrapper">
+                                    <textarea id="inputText" class="omnibar-textarea"
+                                        placeholder="Paste a viral WhatsApp forward, suspicious SMS/link, or claim..."
+                                        rows="3" oninput="runInstantScamScan(this.value)"></textarea>
+                                </div>
+                            </div>
 
-            <!-- Unified Omnibar Command Center -->
-            <div class="omnibar-wrapper">
-                <div class="omnibar-card" id="omnibarCard">
-                    <!-- Text / Claim Input Area with Embedded Voice Mic -->
-                    <div class="omnibar-input-row">
-                        <div class="omnibar-input-wrapper">
-                            <textarea id="inputText" class="omnibar-textarea"
-                                placeholder="Paste a viral WhatsApp forward, statement, or screenshot... (Double-click box to speak)"
-                                rows="5" ondblclick="toggleRecording()"></textarea>
-                            <button type="button" class="btn-mic-inside" id="recordBtn"
-                                onclick="toggleRecording()" ondblclick="toggleRecording()"
-                                title="Click or double-click to speak claim (Telugu / English)">
-                                <svg class="mic-icon-svg" viewBox="0 0 24 24" width="16" height="16" fill="none"
-                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-                                    <line x1="12" x2="12" y1="19" y2="22" />
-                                </svg>
-                                <span id="recordTimer" class="mic-inside-timer" style="display: none;">00:00</span>
-                                <span id="recordStatus" class="sr-only">Speak</span>
+                            <!-- Staged Attachments Tray -->
+                            <div class="omnibar-attachments-tray" id="attachmentsTray">
+                                <!-- Photo Attachment Chip -->
+                                <div id="imagePreviewContainer" class="staged-chip image-chip" style="display: none;">
+                                    <img id="imagePreview" alt="Attached photo thumbnail">
+                                    <span class="staged-chip-name" id="imageFileName">Photo Attached</span>
+                                    <button type="button" class="btn-staged-remove" onclick="removeImageFile(event)"
+                                        title="Remove image">
+                                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none"
+                                            stroke="currentColor" stroke-width="2.5">
+                                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <!-- Audio Recording Chip -->
+                                <div id="audioPreviewContainer" class="staged-chip audio-chip" style="display: none;">
+                                    <div class="audio-chip-icon">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                                            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                                        </svg>
+                                    </div>
+                                    <span class="staged-chip-name">Voice Recording</span>
+                                    <audio id="recordedAudioPlayer" controls class="chip-audio-player"></audio>
+                                    <button type="button" class="btn-staged-remove" onclick="removeAudioFile(event)"
+                                        title="Discard audio">
+                                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none"
+                                            stroke="currentColor" stroke-width="2.5">
+                                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Omnibar Action Bar -->
+                            <div class="omnibar-action-bar">
+                                <div class="omnibar-tools-left">
+                                    <!-- Hidden Photo Input -->
+                                    <input type="file" id="imageInput"
+                                        accept="image/png, image/jpeg, image/webp, image/gif" style="display: none;"
+                                        onchange="handleImageSelection(event)">
+                                    <button type="button" class="btn-omni-tool"
+                                        onclick="document.getElementById('imageInput').click()"
+                                        title="Attach photo or circular screenshot">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+                                            <circle cx="9" cy="9" r="2" />
+                                            <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+                                        </svg>
+                                        <span>Attach Photo</span>
+                                    </button>
+
+                                    <!-- Voice Input Button (Cleanly aligned in toolbar) -->
+                                    <button type="button" class="btn-omni-tool" id="recordBtn"
+                                        onclick="toggleRecording()" title="Speak claim in Telugu or English">
+                                        <svg class="mic-icon-svg" viewBox="0 0 24 24" width="16" height="16" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                                            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                                            <line x1="12" x2="12" y1="19" y2="22" />
+                                        </svg>
+                                        <span id="recordStatus">Speak</span>
+                                        <span id="recordTimer" class="mic-inside-timer"
+                                            style="display: none;">00:00</span>
+                                    </button>
+
+                                    <!-- Clear Button -->
+                                    <button type="button" class="btn-omni-clear" onclick="clearAllInputs()"
+                                        title="Clear all fields">Clear</button>
+                                </div>
+
+                                <!-- Submit Verification -->
+                                <div class="omnibar-tools-right">
+                                    <button type="button" class="btn-verify-primary" id="btnVerifyOmni"
+                                        onclick="submitOmnibar()">
+                                        <span>Verify Claim</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Rotating Sample Claim (Switches every 5s) -->
+                        <div class="rotating-try-row" id="rotatingTryRow">
+                            <span class="rotating-try-label">Try checking:</span>
+                            <button type="button" class="rotating-try-btn" id="rotatingTryBtn"
+                                onclick="runCurrentRotatingSample()">
+                                <span id="rotatingTryText">An OLX buyer sent a QR code asking for my UPI PIN to receive
+                                    ₹4,500</span>
                             </button>
                         </div>
-                    </div>
 
-                    <!-- Staged Attachments Tray -->
-                    <div class="omnibar-attachments-tray" id="attachmentsTray">
-                        <!-- Photo Attachment Chip -->
-                        <div id="imagePreviewContainer" class="staged-chip image-chip" style="display: none;">
-                            <img id="imagePreview" alt="Attached photo thumbnail">
-                            <span class="staged-chip-name" id="imageFileName">Photo Attached</span>
-                            <button type="button" class="btn-staged-remove" onclick="removeImageFile(event)"
-                                title="Remove image">
+                        <!-- Recent Verifications History Strip -->
+                        <div id="recentVerificationsRow" class="recent-verifications-row" style="display: none;">
+                            <div class="recent-meta-title">
                                 <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
-                                    stroke-width="2.5">
-                                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                                </svg>
-                            </button>
-                        </div>
-
-                        <!-- Audio Recording Chip -->
-                        <div id="audioPreviewContainer" class="staged-chip audio-chip" style="display: none;">
-                            <div class="audio-chip-icon">
-                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
                                     stroke-width="2">
-                                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
                                 </svg>
+                                <span>YOUR RECENT CHECKS:</span>
                             </div>
-                            <span class="staged-chip-name">Voice Recording</span>
-                            <audio id="recordedAudioPlayer" controls class="chip-audio-player"></audio>
-                            <button type="button" class="btn-staged-remove" onclick="removeAudioFile(event)"
-                                title="Discard audio">
-                                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
-                                    stroke-width="2.5">
-                                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                                </svg>
-                            </button>
+                            <div class="recent-chips-list" id="recentChipsList"></div>
                         </div>
-                    </div>
+                    </div><!-- /.omnibar-wrapper -->
 
-                    <!-- Omnibar Action Bar -->
-                    <div class="omnibar-action-bar">
-                        <div class="omnibar-tools-left">
-                            <!-- Hidden Photo Input -->
-                            <input type="file" id="imageInput" accept="image/png, image/jpeg, image/webp, image/gif"
-                                style="display: none;" onchange="handleImageSelection(event)">
-                            <button type="button" class="btn-omni-tool"
-                                onclick="document.getElementById('imageInput').click()"
-                                title="Attach photo or circular screenshot">
-                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
-                                    <circle cx="9" cy="9" r="2" />
-                                    <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
-                                </svg>
-                                <span>Attach Photo</span>
-                            </button>
-
-                            <!-- Clear Button -->
-                            <button type="button" class="btn-omni-clear" onclick="clearAllInputs()"
-                                title="Clear all fields">Clear</button>
-
-                            <span class="omnibar-voice-hint" title="Tip: Double-click inside the text box to speak">
-                                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-                                </svg>
-                                <span>Double-click box to speak</span>
-                            </span>
+                    <!-- RIGHT COLUMN: Instant Scam Radar + Loading + Verdict Result -->
+                    <div class="verifier-output-col" id="verifierOutputCol">
+                        <!-- Instant Scam & Link Red-Flag Scanner (Auto-triggers on SMS/URL/UPI input) -->
+                        <div id="instantScamAlert" class="instant-scam-alert" aria-live="polite"
+                            style="margin-top:0; margin-bottom:14px;">
+                            <div class="scam-alert-head">
+                                <strong id="scamAlertTitle" style="font-size:0.92rem; color:#0F172A;">Scam Red Flags
+                                    Detected</strong>
+                                <span class="scam-alert-badge" id="scamAlertBadge">HIGH RISK</span>
+                            </div>
+                            <ul class="scam-alert-list" id="scamAlertList"></ul>
+                            <div class="scam-alert-helpline" id="scamAlertHelpline">
+                                Indian Cyber Helpline: Call <strong>1930</strong> or report at
+                                <strong>cybercrime.gov.in</strong> &amp; <strong>sancharsaathi.gov.in</strong>
+                            </div>
                         </div>
 
-                        <!-- Submit Verification -->
-                        <div class="omnibar-tools-right">
-                            <button type="button" class="btn-verify-primary" id="btnVerifyOmni"
-                                onclick="submitOmnibar()">
-                                <span>Verify Claim</span>
-                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                                    <polyline points="12 5 19 12 12 19"></polyline>
-                                </svg>
-                            </button>
+                        <!-- Loading State Banner -->
+                        <div id="loadingIndicator" class="verification-loader" style="display: none; margin-top:0;">
+                            <div class="spinner-circle"></div>
+                            <div class="loader-labels">
+                                <strong id="loadingTitle">Cross-Checking Knowledge Bases...</strong>
+                                <span id="loadingMessage">Evaluating claims, computing truth score, and synthesizing
+                                    Telugu
+                                    audio...</span>
+                            </div>
                         </div>
-                    </div>
-                </div>
 
-                <!-- Everyday India Scam & Forward Decoder -->
-                <div class="everyday-scam-bar">
-                    <div class="scam-bar-header">
-                        <span class="scam-bar-title">
-                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                            </svg>
-                            <span>Everyday India Scam &amp; Forward Decoder</span>
-                        </span>
-                        <span class="scam-bar-sub">Click a real-world forward to test the verifier instantly</span>
-                    </div>
-                    <div class="scam-presets-grid">
-                        <button type="button" class="scam-preset-btn" onclick="fillSample('An OLX buyer sent me a QR code and asked me to enter my UPI PIN to receive ₹4,500 into my account')">
-                            <span class="scam-preset-tag">UPI</span>
-                            <span>Enter PIN to Receive Money</span>
-                        </button>
-                        <button type="button" class="scam-preset-btn" onclick="fillSample('SMS from unknown number says TRAI will block my SIM card in 2 hours unless I call +91-98XXXXXXXX immediately')">
-                            <span class="scam-preset-tag">SMS</span>
-                            <span>TRAI SIM Block Threat</span>
-                        </button>
-                        <button type="button" class="scam-preset-btn" onclick="fillSample('WhatsApp message asks me to download Parivahan_eChallan_2026.apk to view my traffic fine photo')">
-                            <span class="scam-preset-tag">APK</span>
-                            <span>Fake e-Challan .apk</span>
-                        </button>
-                        <button type="button" class="scam-preset-btn" onclick="fillSample('PM Free 5G Recharge Yojana 2026: click bit.ly/free-5g-india and share with 10 groups for 3 months free Jio/Airtel recharge')">
-                            <span class="scam-preset-tag">HOAX</span>
-                            <span>PM Free Recharge Link</span>
-                        </button>
-                        <button type="button" class="scam-preset-btn" onclick="fillSample('మోదీ అమెరికా అధ్యక్షుడు')">
-                            <span class="scam-preset-tag">తెలుగు</span>
-                            <span>మోదీ అమెరికా అధ్యక్షుడు</span>
-                        </button>
-                        <button type="button" class="scam-preset-btn" onclick="fillSample('Locking Aadhaar biometrics via the official mAadhaar app stops unauthorized AePS cash withdrawals')">
-                            <span class="scam-preset-tag tag-true">FACT</span>
-                            <span>mAadhaar Biometric Lock</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Recent Verifications History Strip -->
-                <div id="recentVerificationsRow" class="recent-verifications-row" style="display: none;">
-                    <div class="recent-meta-title">
-                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <polyline points="12 6 12 12 16 14"></polyline>
-                        </svg>
-                        <span>YOUR RECENT CHECKS:</span>
-                    </div>
-                    <div class="recent-chips-list" id="recentChipsList"></div>
-                </div>
-
-                <!-- Loading State Banner -->
-                <div id="loadingIndicator" class="verification-loader" style="display: none;">
-                    <div class="spinner-circle"></div>
-                    <div class="loader-labels">
-                        <strong id="loadingTitle">Cross-Checking Knowledge Bases...</strong>
-                        <span id="loadingMessage">Evaluating claims, computing truth score, and synthesizing Telugu
-                            audio...</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- VERIFICATION DOSSIER (ACTIVE RESULT) -->
-            <div id="resultCard" class="verdict-active-dossier" style="display: none;">
-                <!-- Status Ribbon Banner -->
-                <div class="verdict-header-banner" id="verdictBanner">
-                    <div class="verdict-header-left">
-                        <span class="verdict-pre-tag" id="verdictTag">VERIFICATION FINDING</span>
-                        <h2 class="verdict-headline" id="verdictTitle">FALSE / MISINFORMATION</h2>
-                        <div class="truth-progress-bar-wrap">
-                            <div class="truth-progress-bar" id="truthProgressBar" style="width: 0%;"></div>
-                        </div>
-                    </div>
-                    <div class="confidence-badge-block" id="truthScoreBlock">
-                        <span class="conf-pct" id="truthScore">0%</span>
-                        <span class="conf-lbl" id="truthScoreLabel">TRUTH SCORE</span>
-                        <span class="conf-sub" id="certaintySub">Certainty: 95%</span>
-                    </div>
-                </div>
-
-                <!-- Executive Summary -->
-                <div class="executive-summary-strip">
-                    <span class="summary-kicker">EXECUTIVE SUMMARY</span>
-                    <p id="englishSummaryText">Loading summary...</p>
-                </div>
-
-                <!-- Transcribed Speech Snippet (if voice was used) -->
-                <div id="transcriptionSnippet" class="transcription-strip" style="display: none;">
-                    <span class="strip-icon">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-                            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-                        </svg>
-                    </span>
-                    <div>
-                        <span class="transcribe-label">Transcribed Speech:</span>
-                        <strong id="transcriptionContent"></strong>
-                    </div>
-                </div>
-
-                <!-- Perspective Split Tabs: Telugu Citizen View vs. Investigative Evidence -->
-                <div class="dossier-perspectives">
-                    <div class="dossier-tabs-nav" role="tablist">
-                        <button type="button" class="dossier-tab-btn active" id="tab-dossier-telugu"
-                            onclick="switchDossierTab('telugu')">
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                                stroke-width="2">
-                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-                            </svg>
-                            <span>తెలుగు సారాంశం & వాట్సాప్ కార్డ్</span>
-                        </button>
-                        <button type="button" class="dossier-tab-btn" id="tab-dossier-evidence"
-                            onclick="switchDossierTab('evidence')">
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                                stroke-width="2">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <line x1="12" y1="16" x2="12" y2="12"></line>
-                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
-                            </svg>
-                            <span>Evidence & Citations</span>
-                        </button>
-                    </div>
-
-                    <!-- VIEW 1: Telugu Citizen View & WhatsApp Kit -->
-                    <div id="dossier-view-telugu" class="dossier-panel active">
-                        <!-- Custom Spoken Verdict Player -->
-                        <div id="audioVerdictWrap" class="audio-verdict-player" style="display: none;">
-                            <div class="audio-player-meta">
-                                <div class="audio-avatar">
-                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-                                        stroke-width="2">
-                                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-                                    </svg>
+                        <!-- VERIFICATION DOSSIER (ACTIVE RESULT — Ultra-Clean Minimal UI) -->
+                        <div id="resultCard" class="verdict-active-dossier" style="display: none;">
+                            <!-- Compact Verdict Header -->
+                            <div class="verdict-header-banner" id="verdictBanner">
+                                <div class="verdict-header-left">
+                                    <span class="verdict-pre-tag" id="verdictTag" style="display:none;"></span>
+                                    <h2 class="verdict-headline" id="verdictTitle">False Information</h2>
+                                    <div class="truth-progress-bar-wrap" style="display:none;">
+                                        <div class="truth-progress-bar" id="truthProgressBar" style="width: 0%;"></div>
+                                    </div>
                                 </div>
+                                <div class="confidence-badge-block" id="truthScoreBlock" style="padding: 8px 14px;">
+                                    <span class="conf-pct" id="truthScore" style="font-size: 1.35rem;">0%</span>
+                                    <span class="conf-lbl" id="truthScoreLabel" style="font-size: 0.62rem;">TRUTH</span>
+                                    <span class="conf-sub" id="certaintySub" style="display:none;"></span>
+                                </div>
+                            </div>
+
+                            <!-- Clean Summary (No extra heading) -->
+                            <div class="executive-summary-strip">
+                                <p id="englishSummaryText" style="margin:0;">Loading summary...</p>
+                            </div>
+
+                            <!-- Transcribed Speech Snippet (if voice was used) -->
+                            <div id="transcriptionSnippet" class="transcription-strip" style="display: none;">
+                                <span class="strip-icon">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                                        <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                                    </svg>
+                                </span>
                                 <div>
-                                    <strong>Listen to Spoken Verdict (తెలుగు ఆడియో)</strong>
-                                    <span>Synthesized vernacular audio debunker ready for group listening</span>
+                                    <span class="transcribe-label">Transcribed Speech:</span>
+                                    <strong id="transcriptionContent"></strong>
                                 </div>
                             </div>
-                            <audio id="verdictAudioPlayer" controls class="native-audio-player"></audio>
-                        </div>
 
-                        <!-- Telugu Analysis Paragraph -->
-                        <div class="verdict-body-block">
-                            <div class="verdict-body-header">
-                                <span class="telugu-section-label">వాస్తవ విశ్లేషణ (Telugu Analysis)</span>
-                                <button class="btn-copy-verdict" onclick="copyResultText()">
-                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
-                                        stroke-width="2">
-                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                                    </svg>
-                                    <span>Copy Telugu Text</span>
-                                </button>
-                            </div>
-                            <p id="resultText" class="telugu-body-content"></p>
-                        </div>
-
-                        <!-- WhatsApp Defense Kit Preview -->
-                        <div class="whatsapp-kit-box">
-                            <div class="whatsapp-kit-header">
-                                <div class="whatsapp-kit-brand">
-                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="#25D366">
-                                        <path
-                                            d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.698.077-2.123-.526-1.782-.754-2.894-2.597-2.981-2.716-.089-.12-1.002-1.332-1.002-2.54 0-1.209.637-1.802.864-2.043.226-.24.493-.301.657-.301.164 0 .329.002.473.01.152.008.356-.058.556.423.206.494.704 1.716.766 1.84.062.125.103.271.021.436-.082.164-.124.267-.247.411-.123.144-.258.322-.369.432-.123.123-.252.257-.108.504.144.246.64 1.055 1.374 1.708.946.842 1.745 1.103 1.992 1.226.247.123.391.103.535-.062.144-.165.617-.719.782-.966.164-.247.329-.206.555-.123.226.082 1.44.679 1.687.802.247.123.411.185.473.288.062.103.062.597-.082 1.002z" />
-                                    </svg>
-                                    <strong>1-Click WhatsApp Debunk Card</strong>
+                            <!-- 3 Focused Tabs: Telugu & Audio | Share / WhatsApp | Evidence & Sources -->
+                            <div class="dossier-perspectives">
+                                <div class="dossier-tabs-nav" role="tablist">
+                                    <button type="button" class="dossier-tab-btn active" id="tab-dossier-telugu"
+                                        onclick="switchDossierTab('telugu')">
+                                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                                        </svg>
+                                        <span>Telugu &amp; Audio</span>
+                                    </button>
+                                    <button type="button" class="dossier-tab-btn" id="tab-dossier-whatsapp"
+                                        onclick="switchDossierTab('whatsapp')">
+                                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                                            <polyline points="16 6 12 2 8 6"></polyline>
+                                            <line x1="12" y1="2" x2="12" y2="15"></line>
+                                        </svg>
+                                        <span>Share / WhatsApp</span>
+                                    </button>
+                                    <button type="button" class="dossier-tab-btn" id="tab-dossier-evidence"
+                                        onclick="switchDossierTab('evidence')">
+                                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="10"></circle>
+                                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                                        </svg>
+                                        <span>Evidence &amp; Sources</span>
+                                    </button>
                                 </div>
-                                <span class="whatsapp-kit-sub">Ready to paste into family & community groups</span>
-                            </div>
-                            <div class="whatsapp-preview-card" id="whatsappCardPreview">
-                                <div class="whatsapp-preview-content" id="whatsappPreviewContent">
-                                    [FACT CHECK REPORT]<br>
-                                    Verdict: Evaluating...<br>
-                                    Do not forward unverified claims.
+
+                                <!-- VIEW 1: Telugu Citizen View & Audio -->
+                                <div id="dossier-view-telugu" class="dossier-panel active">
+                                    <div id="audioVerdictWrap" class="audio-verdict-player"
+                                        style="display: none; background: transparent; border: none; padding: 0 0 12px 0; margin: 0;">
+                                        <audio id="verdictAudioPlayer" controls class="native-audio-player"
+                                            style="width:100%;"></audio>
+                                    </div>
+
+                                    <div class="verdict-body-block"
+                                        style="padding:0; border:none; background:transparent;">
+                                        <p id="resultText" class="telugu-body-content" style="margin-bottom:10px;"></p>
+                                        <button class="btn-copy-verdict" onclick="copyResultText()">
+                                            <svg viewBox="0 0 24 24" width="13" height="13" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1">
+                                                </path>
+                                            </svg>
+                                            <span>Copy Telugu</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- VIEW 2: Share / WhatsApp Kit -->
+                                <div id="dossier-view-whatsapp" class="dossier-panel" style="display: none;">
+                                    <div class="whatsapp-kit-box clean-share-box">
+                                        <div class="whatsapp-preview-card clean-share-preview" id="whatsappCardPreview">
+                                            <div class="whatsapp-preview-content" id="whatsappPreviewContent">
+                                                Fact Check: Evaluating...
+                                            </div>
+                                        </div>
+                                        <div class="whatsapp-kit-actions clean-share-actions">
+                                            <button class="btn-share-primary" id="btnWhatsappCopy"
+                                                onclick="copyWhatsAppDebunkCard()">
+                                                <span>Copy Message</span>
+                                            </button>
+                                            <button class="btn-share-secondary" id="btnDownloadBadge"
+                                                onclick="generateAndDownloadBadge()"
+                                                title="Download PNG fact-check badge">
+                                                <span>Download Image</span>
+                                            </button>
+                                            <button class="btn-share-wa" onclick="openWhatsAppDirect()"
+                                                title="Open in WhatsApp">
+                                                <span>Send on WhatsApp</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- VIEW 3: Investigative Evidence & Sources -->
+                                <div id="dossier-view-evidence" class="dossier-panel" style="display: none;">
+                                    <!-- Ground Truth Citations -->
+                                    <div id="ragCitationsWrap" class="rag-citations-strip">
+                                        <span class="citations-label">Ground-Truth Fact-Checking Bureaus:</span>
+                                        <div class="citations-chips-container" id="citationsList"></div>
+                                    </div>
+
+                                    <!-- Actionable Defense Advice -->
+                                    <div class="actionable-defense-strip" id="actionableDefenseWrap">
+                                        <div class="defense-meta">
+                                            <span class="defense-kicker">COMMUNITY DEFENSE ADVICE</span>
+                                            <p class="defense-text" id="actionAdviceText">Do not forward unverified
+                                                claims. Confirm
+                                                reporting with independent news bureaus before sharing.</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Link to Spot The Fake Guide -->
+                                    <div class="forensic-callout-strip">
+                                        <div>
+                                            <strong>Suspect this photo or voice note is an AI synthetic clone?</strong>
+                                            <span>Inspect optical reflections, breathing pauses, and serial
+                                                numbers.</span>
+                                        </div>
+                                        <a href="forensics.html" class="btn-verify-chip">Open Spot The Fake Guide</a>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="whatsapp-kit-actions">
-                                <button class="btn-whatsapp-debunk" id="btnWhatsappCopy"
-                                    onclick="copyWhatsAppDebunkCard()">
-                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                                        <path
-                                            d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.698.077-2.123-.526-1.782-.754-2.894-2.597-2.981-2.716-.089-.12-1.002-1.332-1.002-2.54 0-1.209.637-1.802.864-2.043.226-.24.493-.301.657-.301.164 0 .329.002.473.01.152.008.356-.058.556.423.206.494.704 1.716.766 1.84.062.125.103.271.021.436-.082.164-.124.267-.247.411-.123.144-.258.322-.369.432-.123.123-.252.257-.108.504.144.246.64 1.055 1.374 1.708.946.842 1.745 1.103 1.992 1.226.247.123.391.103.535-.062.144-.165.617-.719.782-.966.164-.247.329-.206.555-.123.226.082 1.44.679 1.687.802.247.123.411.185.473.288.062.103.062.597-.082 1.002z" />
-                                    </svg>
-                                    <span>Copy Text</span>
-                                </button>
-                                <button class="btn-download-badge" id="btnDownloadBadge" onclick="generateAndDownloadBadge()" title="Generate and download verified PNG badge for group chats">
-                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                        <polyline points="7 10 12 15 17 10"></polyline>
-                                        <line x1="12" y1="15" x2="12" y2="3"></line>
-                                    </svg>
-                                    <span>Download Badge Image (PNG)</span>
-                                </button>
-                                <button class="btn-clear" onclick="openWhatsAppDirect()"
-                                    title="Open WhatsApp Web directly">
-                                    <span>WhatsApp Web</span>
-                                </button>
-                            </div>
                         </div>
-                    </div>
-
-                    <!-- VIEW 2: Investigative Evidence & Sources -->
-                    <div id="dossier-view-evidence" class="dossier-panel" style="display: none;">
-                        <!-- Ground Truth Citations -->
-                        <div id="ragCitationsWrap" class="rag-citations-strip">
-                            <span class="citations-label">Ground-Truth Fact-Checking Bureaus:</span>
-                            <div class="citations-chips-container" id="citationsList"></div>
-                        </div>
-
-                        <!-- Actionable Defense Advice -->
-                        <div class="actionable-defense-strip" id="actionableDefenseWrap">
-                            <div class="defense-meta">
-                                <span class="defense-kicker">COMMUNITY DEFENSE ADVICE</span>
-                                <p class="defense-text" id="actionAdviceText">Do not forward unverified claims. Confirm
-                                    reporting with independent news bureaus before sharing.</p>
-                            </div>
-                        </div>
-
-                        <!-- Link to Spot The Fake Guide -->
-                        <div class="forensic-callout-strip">
-                            <div>
-                                 <strong>Suspect this photo or voice note is an AI synthetic clone?</strong>
-                                 <span>Inspect optical reflections, breathing pauses, and serial numbers.</span>
-                            </div>
-                            <a href="forensics.html" class="btn-verify-chip">Open Spot The Fake Guide</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        </div><!-- /.studio-lead-col -->
-
-        <!-- RIGHT RADAR WIDGET: LIVE INDIAN BUREAU DISPATCHES -->
-        <aside class="studio-radar-col" aria-label="Latest Indian Fact-Check Dispatches">
-            <div class="studio-radar-header">
-                <span class="studio-radar-title">India Bureau Radar</span>
-                <span class="studio-radar-badge">LIVE RSS</span>
-            </div>
-            <div class="studio-wire-list" id="nytRailList">
-                <div class="studio-wire-item">
-                    <span class="studio-wire-kicker">SYNCING</span>
-                    <span class="studio-wire-headline">Loading latest dispatches from Indian fact-checking bureaus...</span>
-                </div>
-            </div>
-            <div class="studio-radar-promo">
-                <span class="studio-wire-kicker">INTERACTIVE ARENA</span>
-                <h3>Swipe The Fake: Daily India</h3>
-                <p>Test your radar against today's live bureau debunks, UPI scams, and WhatsApp forwards in 60 seconds.</p>
-                <a href="/game" class="studio-btn-primary">Play Today's Deck</a>
-            </div>
-        </aside>
-        </div><!-- /.studio-bento-grid -->
+                    </div><!-- /.verifier-output-col -->
+                </div><!-- /.verifier-split-grid -->
+            </section>
+        </div><!-- /.studio-center-workspace -->
 
         <!-- SECTION 2: TRENDING DEBUNKED CLAIMS -->
         <section id="trending-section" class="portal-section">
@@ -483,19 +385,27 @@
             <!-- Live Filter & Search Toolbar -->
             <div class="trending-filter-toolbar">
                 <div class="debunk-search-wrap">
-                    <svg class="debunk-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <svg class="debunk-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none"
+                        stroke="currentColor" stroke-width="2">
                         <circle cx="11" cy="11" r="8"></circle>
                         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                     </svg>
-                    <input type="text" id="debunkSearchInput" class="debunk-search-field" placeholder="Search claims (e.g. UNESCO, vaccine, 5G, Chandrayaan, RBI)..." oninput="handleDebunkSearch(this.value)">
+                    <input type="text" id="debunkSearchInput" class="debunk-search-field"
+                        placeholder="Search claims (e.g. UNESCO, vaccine, 5G, Chandrayaan, RBI)..."
+                        oninput="handleDebunkSearch(this.value)">
                 </div>
 
                 <div class="radar-category-pills" id="radarCategoryPills">
-                    <button type="button" class="radar-pill active" onclick="filterRadarDebunks('All', this)">All Topics</button>
-                    <button type="button" class="radar-pill" onclick="filterRadarDebunks('AI', this)">AI & Deepfakes</button>
-                    <button type="button" class="radar-pill" onclick="filterRadarDebunks('Health', this)">Health</button>
-                    <button type="button" class="radar-pill" onclick="filterRadarDebunks('Economy', this)">Economy & Banks</button>
-                    <button type="button" class="radar-pill" onclick="filterRadarDebunks('National', this)">Gov Schemes</button>
+                    <button type="button" class="radar-pill active" onclick="filterRadarDebunks('All', this)">All
+                        Topics</button>
+                    <button type="button" class="radar-pill" onclick="filterRadarDebunks('AI', this)">AI &
+                        Deepfakes</button>
+                    <button type="button" class="radar-pill"
+                        onclick="filterRadarDebunks('Health', this)">Health</button>
+                    <button type="button" class="radar-pill" onclick="filterRadarDebunks('Economy', this)">Economy &
+                        Banks</button>
+                    <button type="button" class="radar-pill" onclick="filterRadarDebunks('National', this)">Gov
+                        Schemes</button>
                 </div>
             </div>
 
@@ -503,69 +413,7 @@
             <div class="debunks-grid" id="debunksContainer"></div>
         </section>
 
-        <!-- SECTION 3: AI & DEEPFAKE SPOTLIGHT -->
-        <section id="deepfake-guide-section" class="portal-section">
-            <div class="spotlight-banner">
-                <div class="spotlight-content">
-                    <span class="kicker-accent">AI LITERACY & DETECTION</span>
-                    <h2 class="spotlight-title">Spot Synthetic Media & AI Deepfakes</h2>
-                    <p class="spotlight-desc">Inspect fine anatomy, optical pupil reflections, blurred background
-                        lettering, and reverse image history with our interactive forensic field manual.</p>
-
-                    <div class="spotlight-pills">
-                        <div class="spotlight-pill">
-                            <span class="pill-dot"></span>
-                            <span>Anatomy Inspection</span>
-                        </div>
-                        <div class="spotlight-pill">
-                            <span class="pill-dot"></span>
-                            <span>Eye Reflections & Pupils</span>
-                        </div>
-                        <div class="spotlight-pill">
-                            <span class="pill-dot"></span>
-                            <span>Background Typography</span>
-                        </div>
-                        <div class="spotlight-pill">
-                            <span class="pill-dot"></span>
-                            <span>Reverse Search Verification</span>
-                        </div>
-                    </div>
-
-                    <a href="forensics.html" class="btn-spotlight">
-                        <span>Spot The Fake Guide</span>
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <line x1="5" y1="12" x2="19" y2="12"></line>
-                            <polyline points="12 5 19 12 12 19"></polyline>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-        </section>
-        </div><!-- /.studio-lead-col -->
-
-        <!-- RIGHT RADAR WIDGET: LIVE INDIAN BUREAU DISPATCHES -->
-        <aside class="studio-radar-col" aria-label="Latest Indian Fact-Check Dispatches">
-            <div class="studio-radar-header">
-                <span class="studio-radar-title">India Bureau Radar</span>
-                <span class="studio-radar-badge">LIVE RSS</span>
-            </div>
-            <div class="studio-wire-list" id="nytRailList">
-                <div class="studio-wire-item">
-                    <span class="studio-wire-kicker">SYNCING</span>
-                    <span class="studio-wire-headline">Loading latest dispatches from Indian fact-checking bureaus...</span>
-                </div>
-            </div>
-            <div class="studio-radar-promo">
-                <span class="studio-wire-kicker">INTERACTIVE ARENA</span>
-                <h3>Swipe The Fake: Daily India</h3>
-                <p>Test your radar against today's live bureau debunks, UPI scams, and WhatsApp forwards in 60 seconds.</p>
-                <a href="/game" class="studio-btn-primary">Play Today's Deck</a>
-            </div>
-        </aside>
-        </div><!-- /.studio-bento-grid -->
-
-        <!-- SECTION 4: TELEGRAM BOT ASSISTANT -->
+        <!-- SECTION 3: TELEGRAM BOT ASSISTANT -->
         <section id="telegram-section" class="portal-section">
             <div class="telegram-showcase-card">
                 <div class="tg-info-content">
@@ -573,7 +421,8 @@
                     <h2 class="tg-title">Fact-Check Directly from Telegram</h2>
                     <p class="tg-desc">Forward suspicious WhatsApp forwards, voice notes, or photo circulars to our
                         <strong>VerifyIt Telegram Assistant</strong> for instant truth checks and audio debunks on your
-                        phone.</p>
+                        phone.
+                    </p>
 
                     <div class="tg-features-list">
                         <div class="tg-feature-item">
@@ -620,7 +469,8 @@
                     </div>
 
                     <div class="tg-cta-row">
-                        <a href="https://t.me/Verifyitprobot" target="_blank" rel="noopener noreferrer" class="btn-open-telegram">
+                        <a href="https://t.me/Verifyitprobot" target="_blank" rel="noopener noreferrer"
+                            class="btn-open-telegram">
                             <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
                                 <path
                                     d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18.784-1.291 5.918-1.859 8.785-.24.11-.476.166-.71.166-.368 0-.583-.14-.844-.313-.41-.274-2.298-1.517-2.73-1.808-.288-.194-.572-.387-.272-.693.078-.08 1.439-1.378 2.651-2.544.186-.179.37-.36.216-.541-.153-.182-.397-.11-.571-.035-.246.106-3.957 2.56-4.475 2.898-.517.338-.988.384-1.391.265-.403-.119-1.233-.393-1.838-.592-.743-.245-.802-.572-.058-.871 3.097-1.348 7.42-3.153 9.49-3.965.987-.387 1.841-.309 2.012.185.07.202.046.621.03.864z" />
@@ -677,77 +527,8 @@
                 </div>
             </div>
         </section>
-        </div><!-- /.studio-lead-col -->
-
-        <!-- RIGHT RADAR WIDGET: LIVE INDIAN BUREAU DISPATCHES -->
-        <aside class="studio-radar-col" aria-label="Latest Indian Fact-Check Dispatches">
-            <div class="studio-radar-header">
-                <span class="studio-radar-title">India Bureau Radar</span>
-                <span class="studio-radar-badge">LIVE RSS</span>
-            </div>
-            <div class="studio-wire-list" id="nytRailList">
-                <div class="studio-wire-item">
-                    <span class="studio-wire-kicker">SYNCING</span>
-                    <span class="studio-wire-headline">Loading latest dispatches from Indian fact-checking bureaus...</span>
-                </div>
-            </div>
-            <div class="studio-radar-promo">
-                <span class="studio-wire-kicker">INTERACTIVE ARENA</span>
-                <h3>Swipe The Fake: Daily India</h3>
-                <p>Test your radar against today's live bureau debunks, UPI scams, and WhatsApp forwards in 60 seconds.</p>
-                <a href="/game" class="studio-btn-primary">Play Today's Deck</a>
-            </div>
-        </aside>
-        </div><!-- /.studio-bento-grid -->
-
-        <!-- SECTION 5: LIVE VERIFIED WIRE -->
-        <section id="news-section" class="portal-section">
-            <div class="section-title-bar">
-                <div>
-                    <span class="kicker">REAL-TIME INTELLIGENCE</span>
-                    <h2 class="section-heading">Verified Fact-Checking Wire</h2>
-                    <p class="section-sub">Curated and auto-synced feeds from certified Indian bureaus: BOOM Live, Alt News,
-                        Vishvas News, Newschecker, and FactCrescendo.</p>
-                </div>
-                <button class="btn-outline-add" onclick="toggleAddSourceForm()">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-                        <line x1="12" y1="5" x2="12" y2="19"></line>
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                    </svg>
-                    <span>Add Custom RSS Feed</span>
-                </button>
-            </div>
-
-            <!-- Collapsible Add Feed Drawer -->
-            <div id="addSourceForm" class="add-source-drawer" style="display: none;">
-                <h4>Add Custom Fact-Check RSS Feed</h4>
-                <div class="drawer-inputs-row">
-                    <input type="text" id="sourceNameInput" placeholder="Source Name (e.g. Reuters Fact Check)">
-                    <input type="text" id="rssUrlInput" placeholder="RSS Feed URL (e.g. https://.../feed/)">
-                    <div class="drawer-actions">
-                        <button class="btn-subtle" onclick="toggleAddSourceForm()">Cancel</button>
-                        <button class="btn-verify-primary btn-sm" onclick="addNewsSource()">Save & Sync Feed</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Source Filter Chips -->
-            <div class="sources-pill-scroll" id="sourceFiltersContainer">
-                <button class="source-filter-pill active" id="chipAllSources" onclick="selectSource(null)">
-                    All Feeds
-                </button>
-            </div>
-
-            <!-- Articles Feed Stream -->
-            <div class="articles-feed-grid" id="articlesList"></div>
-
-            <div id="loadMoreWrap" class="load-more-center" style="display: none;">
-                <button id="btnLoadMore" class="btn-load-more" onclick="loadMoreArticles()">
-                    Load More Articles
-                </button>
-            </div>
-        </section>
     </main>
+    </div><!-- /#app-view -->
 
     <!-- Professional Footer -->
     <footer class="portal-footer-block">

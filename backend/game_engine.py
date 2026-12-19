@@ -330,6 +330,7 @@ def _deterministic_card_from_article(article: dict) -> dict:
         "explanation": explanation[:260],
         "source": source,
         "sourceUrl": link,
+        "mediaUrl": article.get("mediaUrl"),
         "pubDate": pub_date,
         "isLive": True,
     }
@@ -412,6 +413,7 @@ async def extract_live_cards_with_gemini(articles: list, gemini_api_key: str) ->
                         "explanation": str(ai_item.get("explanation") or art.get("title", ""))[:260],
                         "source": art.get("source", "Fact-Check Bureau"),
                         "sourceUrl": art.get("link", ""),
+                        "mediaUrl": art.get("mediaUrl"),
                         "pubDate": art.get("pubDate"),
                         "isLive": True,
                     })

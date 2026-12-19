@@ -284,18 +284,89 @@ function removeImageFile(event) {
 // ============================================================================
 // 4. Omnibar Control & Verification Dispatcher
 // ============================================================================
+function updateSplitWorkspace() {
+    const ws = document.getElementById("studioWorkspace");
+    if (!ws) return;
+    const scam = document.getElementById("instantScamAlert");
+    const loader = document.getElementById("loadingIndicator");
+    const res = document.getElementById("resultCard");
+    const hasOutput =
+        (scam && scam.classList.contains("visible")) ||
+        (loader && loader.style.display !== "none" && loader.style.display !== "") ||
+        (res && res.style.display !== "none" && res.style.display !== "");
+    ws.classList.toggle("has-output", Boolean(hasOutput));
+}
+
+function runInstantScamScan(text) {
+    const box = document.getElementById("instantScamAlert");
+    const list = document.getElementById("scamAlertList");
+    const badge = document.getElementById("scamAlertBadge");
+    const title = document.getElementById("scamAlertTitle");
+    if (!box || !list) return;
+
+    const raw = (text || "").trim();
+    if (raw.length < 8) {
+        box.classList.remove("visible", "risk-high");
+        updateSplitWorkspace();
+        return;
+    }
+
+    const lower = raw.toLowerCase();
+    const flags = [];
+    let highRisk = false;
+
+    if (/\.apk\b/i.test(raw)) {
+        flags.push("Contains an Android .apk installer link — official Indian portals (Parivahan, PM-Kisan, banks) NEVER distribute .apk files on WhatsApp/SMS.");
+        highRisk = true;
+    }
+    if (/(bit\.ly|tinyurl\.com|rb\.gy|t\.ly|\.xyz\b|\.top\b|\.tk\b)/i.test(raw)) {
+        flags.push("Uses a shortened or non-official domain (.xyz / bit.ly) instead of an official .gov.in, .nic.in, or verified bank domain.");
+        highRisk = true;
+    }
+    if (/(upi pin|enter pin|scan.*receive|qr.*receive)/i.test(lower)) {
+        flags.push("Asks for your UPI PIN or QR scan to RECEIVE money — UPI PIN is strictly for sending/debiting money.");
+        highRisk = true;
+    }
+    if (/(trai|sim.*block|sim.*deactivat|electricity.*disconnect|9:30 pm|kyc.*update)/i.test(lower)) {
+        flags.push("Uses urgent disconnection/KYC cutoff pressure — TRAI, power discoms, and banks never threaten disconnection via personal mobile numbers.");
+        highRisk = true;
+    }
+    if (/(digital arrest|cbi|mumbai police|rbi safe account|money laundering)/i.test(lower)) {
+        flags.push("Matches 'Digital Arrest' extortion pattern — Indian police/CBI never conduct video-call arrests or demand 'verification' transfers.");
+        highRisk = true;
+    }
+    if (/(share with \d+ groups|free recharge|free laptop|10,000x faster|100% guaranteed profit)/i.test(lower)) {
+        flags.push("Classic viral forward / phishing hook ('share with groups', 'free scheme', or guaranteed returns).");
+    }
+
+    if (!flags.length) {
+        box.classList.remove("visible", "risk-high");
+        updateSplitWorkspace();
+        return;
+    }
+
+    list.innerHTML = flags.map(f => `<li>${escapeHtml(f)}</li>`).join("");
+    badge.textContent = highRisk ? "HIGH SCAM RISK" : "CAUTION";
+    title.textContent = highRisk ? "Instant Scam Radar: High-Risk Red Flags Detected" : "Instant Scam Radar: Suspicious Pattern";
+    box.classList.toggle("risk-high", highRisk);
+    box.classList.add("visible");
+    updateSplitWorkspace();
+}
+
 function fillSample(text) {
     const input = document.getElementById("inputText");
     if (input) {
         input.value = text;
         input.focus();
     }
+    runInstantScamScan(text);
     submitOmnibar();
 }
 
 function clearAllInputs() {
     const input = document.getElementById("inputText");
     if (input) input.value = "";
+    runInstantScamScan("");
     removeImageFile();
     removeAudioFile();
 }
@@ -410,22 +481,18 @@ function clearTextInput() { clearAllInputs(); }
 // 5. Perspective Dossier Tabs
 // ============================================================================
 function switchDossierTab(tab) {
-    const btnTelugu = document.getElementById("tab-dossier-telugu");
-    const btnEvidence = document.getElementById("tab-dossier-evidence");
-    const viewTelugu = document.getElementById("dossier-view-telugu");
-    const viewEvidence = document.getElementById("dossier-view-evidence");
-
-    if (tab === "telugu") {
-        if (btnTelugu) btnTelugu.classList.add("active");
-        if (btnEvidence) btnEvidence.classList.remove("active");
-        if (viewTelugu) viewTelugu.style.display = "block";
-        if (viewEvidence) viewEvidence.style.display = "none";
-    } else {
-        if (btnTelugu) btnTelugu.classList.remove("active");
-        if (btnEvidence) btnEvidence.classList.add("active");
-        if (viewTelugu) viewTelugu.style.display = "none";
-        if (viewEvidence) viewEvidence.style.display = "block";
-    }
+    const map = {
+        telugu: { btn: "tab-dossier-telugu", view: "dossier-view-telugu" },
+        whatsapp: { btn: "tab-dossier-whatsapp", view: "dossier-view-whatsapp" },
+        evidence: { btn: "tab-dossier-evidence", view: "dossier-view-evidence" },
+    };
+    Object.entries(map).forEach(([key, ids]) => {
+        const btn = document.getElementById(ids.btn);
+        const view = document.getElementById(ids.view);
+        const active = key === tab;
+        if (btn) btn.classList.toggle("active", active);
+        if (view) view.style.display = active ? "block" : "none";
+    });
 }
 
 // ============================================================================
@@ -451,6 +518,10 @@ function displayVerdictResult(data) {
 
     if (placeholder) placeholder.style.display = "none";
     resultCard.style.display = "block";
+    // Hide the pre-submit Instant Scam Radar once the full verdict card is displayed
+    const scamBox = document.getElementById("instantScamAlert");
+    if (scamBox) scamBox.classList.remove("visible");
+    updateSplitWorkspace();
 
     const rawVerdict = (data.verdict || "UNVERIFIED").toUpperCase();
     banner.className = "verdict-header-banner";
@@ -458,7 +529,7 @@ function displayVerdictResult(data) {
 
     if (rawVerdict.includes("FALSE") || rawVerdict.includes("FAKE")) {
         banner.classList.add("banner-false");
-        verdictTitle.textContent = "FALSE / MISINFORMATION";
+        verdictTitle.textContent = "False Information";
         if (truthScore) truthScore.textContent = "0%";
         if (truthScoreLabel) truthScoreLabel.textContent = "TRUTH SCORE";
         if (certaintySub) certaintySub.textContent = `Certainty: ${confVal}% (Debunked)`;
@@ -468,7 +539,7 @@ function displayVerdictResult(data) {
         }
     } else if (rawVerdict.includes("TRUE")) {
         banner.classList.add("banner-true");
-        verdictTitle.textContent = "TRUE / VERIFIED FACT";
+        verdictTitle.textContent = "True";
         const scoreVal = (data.truth_score !== undefined && data.truth_score !== null) ? data.truth_score : (confVal > 90 ? confVal : 100);
         if (truthScore) truthScore.textContent = `${scoreVal}%`;
         if (truthScoreLabel) truthScoreLabel.textContent = "TRUTH SCORE";
@@ -644,14 +715,14 @@ function saveRecentVerification(claimText, verdict, truthScore) {
         let history = JSON.parse(localStorage.getItem(RECENT_VERIFICATIONS_KEY) || "[]");
         // Avoid duplicate top item
         if (history.length > 0 && history[0].claim.toLowerCase() === claimText.trim().toLowerCase()) return;
-        
+
         history.unshift({
             claim: claimText.trim(),
             verdict: verdict || "UNVERIFIED",
             truthScore: truthScore !== undefined ? truthScore : 0,
             date: Date.now()
         });
-        history = history.slice(0, 5); // Keep last 5
+        history = history.slice(0, 4); // Keep last 4
         localStorage.setItem(RECENT_VERIFICATIONS_KEY, JSON.stringify(history));
         renderRecentVerifications();
     } catch (e) {
@@ -676,12 +747,12 @@ function renderRecentVerifications() {
         }
 
         container.innerHTML = "";
-        history.forEach(item => {
+        history.slice(0, 4).forEach(item => {
             const chip = document.createElement("button");
             const isFalse = (item.verdict || "").includes("FALSE");
             const isTrue = (item.verdict || "").includes("TRUE");
             const chipClass = isFalse ? "recent-false" : isTrue ? "recent-true" : "recent-mislead";
-            
+
             chip.className = `recent-check-chip ${chipClass}`;
             chip.title = `Click to re-verify: ${item.claim}`;
             chip.innerHTML = `
@@ -876,6 +947,7 @@ function setLoading(isLoading, message = "Analyzing claim...") {
         loader.style.display = isLoading ? "flex" : "none";
         if (msgEl) msgEl.textContent = message;
     }
+    updateSplitWorkspace();
 }
 
 // ============================================================================
@@ -967,7 +1039,7 @@ function renderDebunkCards(debunks) {
 
     debunks.forEach(item => {
         const card = document.createElement("div");
-        
+
         let badgeClass = "badge-false";
         let dotClass = "dot-false";
         let cardBorderClass = "border-false";
@@ -1208,38 +1280,38 @@ async function loadArticles(reset = false) {
         hasMore = false;
     }
 
-// Helper: Human-Friendly Relative Timestamp
-function getRelativeTime(dateInput) {
-    if (!dateInput) return "Recently";
-    try {
-        const d = new Date(dateInput);
-        if (isNaN(d.getTime())) return "Recently";
-        const diffMs = Date.now() - d.getTime();
-        const diffSecs = Math.floor(diffMs / 1000);
-        const diffMins = Math.floor(diffSecs / 60);
-        const diffHours = Math.floor(diffMins / 60);
-        const diffDays = Math.floor(diffHours / 24);
+    // Helper: Human-Friendly Relative Timestamp
+    function getRelativeTime(dateInput) {
+        if (!dateInput) return "Recently";
+        try {
+            const d = new Date(dateInput);
+            if (isNaN(d.getTime())) return "Recently";
+            const diffMs = Date.now() - d.getTime();
+            const diffSecs = Math.floor(diffMs / 1000);
+            const diffMins = Math.floor(diffSecs / 60);
+            const diffHours = Math.floor(diffMins / 60);
+            const diffDays = Math.floor(diffHours / 24);
 
-        if (diffDays > 30) return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
-        if (diffDays > 0) return `${diffDays}d ago`;
-        if (diffHours > 0) return `${diffHours}h ago`;
-        if (diffMins > 0) return `${diffMins}m ago`;
-        return "Just now";
-    } catch (e) {
-        return "Recently";
+            if (diffDays > 30) return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+            if (diffDays > 0) return `${diffDays}d ago`;
+            if (diffHours > 0) return `${diffHours}h ago`;
+            if (diffMins > 0) return `${diffMins}m ago`;
+            return "Just now";
+        } catch (e) {
+            return "Recently";
+        }
     }
-}
 
-// Helper: Determine Bureau Tag Class
-function getBureauClass(sourceName) {
-    const s = (sourceName || "").toLowerCase();
-    if (s.includes("boom")) return "bureau-boom";
-    if (s.includes("alt")) return "bureau-alt";
-    if (s.includes("snopes")) return "bureau-snopes";
-    if (s.includes("vishvas")) return "bureau-vishvas";
-    if (s.includes("factcheck")) return "bureau-factcheck";
-    return "bureau-default";
-}
+    // Helper: Determine Bureau Tag Class
+    function getBureauClass(sourceName) {
+        const s = (sourceName || "").toLowerCase();
+        if (s.includes("boom")) return "bureau-boom";
+        if (s.includes("alt")) return "bureau-alt";
+        if (s.includes("snopes")) return "bureau-snopes";
+        if (s.includes("vishvas")) return "bureau-vishvas";
+        if (s.includes("factcheck")) return "bureau-factcheck";
+        return "bureau-default";
+    }
 
     if (articles.length > 0) {
         articles.forEach(article => {
@@ -1390,10 +1462,41 @@ async function loadBreakingWireTicker() {
     }
 }
 
+const ROTATING_SAMPLES = [
+    "An OLX buyer sent a QR code asking for my UPI PIN to receive ₹4,500",
+    "SMS says TRAI will block my SIM card in 2 hours unless I call +91-98XXXXXXXX",
+    "WhatsApp message asks to download Parivahan_eChallan_2026.apk to pay a traffic fine",
+    "RBI ordered all banks to reject ₹500 notes with pen writing on them",
+    "Locking Aadhaar biometrics in the mAadhaar app stops unauthorized AePS withdrawals",
+    "మోదీ అమెరికా అధ్యక్షుడు"
+];
+let rotatingSampleIdx = 0;
+
+function startRotatingSamples() {
+    const btn = document.getElementById("rotatingTryBtn");
+    const txt = document.getElementById("rotatingTryText");
+    if (!btn || !txt) return;
+
+    setInterval(() => {
+        if (btn.matches(":hover")) return;
+        btn.classList.add("is-fading");
+        setTimeout(() => {
+            rotatingSampleIdx = (rotatingSampleIdx + 1) % ROTATING_SAMPLES.length;
+            txt.textContent = ROTATING_SAMPLES[rotatingSampleIdx];
+            btn.classList.remove("is-fading");
+        }, 220);
+    }, 5000);
+}
+
+function runCurrentRotatingSample() {
+    fillSample(ROTATING_SAMPLES[rotatingSampleIdx]);
+}
+
 // ============================================================================
 // 10. Page Initialization
 // ============================================================================
 document.addEventListener("DOMContentLoaded", () => {
+    startRotatingSamples();
     loadRecentVerifications();
     loadPortalStats();
     loadBreakingWireTicker();

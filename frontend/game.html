@@ -8,15 +8,16 @@
     <meta name="description"
         content="Test your misinformation radar against live Indian fact-check debunks and everyday UPI, WhatsApp, and SMS scams.">
 
-    <!-- Clean Typography: Plus Jakarta Sans + JetBrains Mono -->
+    <!-- Clean Typography: Inter + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
         rel="stylesheet">
 
-    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="stylesheet" href="style.css">
+    <script src="/nav-router.js" defer></script>
 
     <style>
         :root {
@@ -30,8 +31,8 @@
             --brand-blue: #2563EB;
             --status-fake: #DC2626;
             --status-real: #16A34A;
-            --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             --font-mono: 'JetBrains Mono', monospace;
         }
 
@@ -51,8 +52,8 @@
             font-family: var(--font-ui);
             font-size: 0.78rem;
             font-weight: 600;
-            padding: 7px 12px;
-            border-radius: 6px;
+            padding: 8px 14px;
+            border-radius: 9999px;
             display: inline-flex;
             align-items: center;
             gap: 6px;
@@ -68,88 +69,59 @@
         }
 
         .game-viewport-container {
-            max-width: 1160px;
-            margin: 28px auto 60px;
-            padding: 0 24px;
+            max-width: 680px;
+            margin: 24px auto 56px;
+            padding: 0 20px;
             width: 100%;
             flex: 1;
             box-sizing: border-box;
         }
 
-        .game-dual-layout {
-            display: grid;
-            grid-template-columns: 380px 1fr;
-            gap: 40px;
-            align-items: start;
-        }
-
-        .sidebar-sticky-panel {
-            position: sticky;
-            top: 86px;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .game-hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: #111318;
-            color: #FFFFFF;
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            padding: 5px 12px;
-            border-radius: 4px;
-            text-transform: uppercase;
-            width: fit-content;
-        }
-
-        .badge-dot-live {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #22C55E;
-            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
-            animation: pulseDot 1.8s infinite;
-        }
-
-        @keyframes pulseDot {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.4; }
+        .game-compact-header {
+            text-align: center;
+            margin-bottom: 18px;
         }
 
         .game-hero-title {
             font-family: var(--font-heading);
-            font-size: clamp(2.1rem, 3.5vw, 2.75rem);
-            font-weight: 700;
-            letter-spacing: -0.025em;
+            font-size: clamp(1.75rem, 3vw, 2.2rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
             color: var(--text-title);
-            line-height: 1.08;
-            margin: 0;
-        }
-
-        .game-hero-title em {
-            font-style: italic;
-            color: var(--status-fake);
+            line-height: 1.15;
+            margin: 0 0 6px;
         }
 
         .game-hero-sub {
-            font-size: 0.94rem;
+            font-size: 0.92rem;
             color: var(--text-sub);
-            line-height: 1.55;
-            margin: 0;
+            margin: 0 0 12px;
+        }
+
+        .game-inline-stats {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            background: #FFFFFF;
+            border: 1px solid var(--border-clean);
+            border-radius: 9999px;
+            padding: 6px 14px;
+            font-size: 0.78rem;
+            color: var(--text-sub);
+        }
+
+        .game-inline-stats strong {
+            color: var(--text-title);
         }
 
         /* Stats Card */
         .arena-stats-card {
             background: #FFFFFF;
             border: 1px solid var(--border-clean);
-            border-top: 3px solid var(--text-title);
-            border-radius: 8px;
-            padding: 16px;
+            border-radius: 20px;
+            padding: 18px;
         }
 
         .arena-stats-header {
@@ -214,8 +186,8 @@
         .arena-guide-card {
             background: #FFFFFF;
             border: 1px solid var(--border-clean);
-            border-radius: 8px;
-            padding: 16px;
+            border-radius: 20px;
+            padding: 18px;
             display: flex;
             flex-direction: column;
             gap: 12px;
@@ -284,8 +256,8 @@
             font-family: var(--font-ui);
             font-size: 0.78rem;
             font-weight: 700;
-            padding: 7px 13px;
-            border-radius: 6px;
+            padding: 8px 15px;
+            border-radius: 9999px;
             cursor: pointer;
             transition: all 0.15s ease;
         }
@@ -499,29 +471,33 @@
             margin-bottom: 18px;
             user-select: none;
             perspective: 1000px;
+            transition: height 0.2s ease;
+        }
+
+        .swipe-stack-container.has-video {
+            height: 540px;
         }
 
         .swipe-card {
             position: absolute;
             inset: 0;
             background: #FFFFFF;
-            border: 1px solid var(--border-hover);
-            border-top: 4px solid #111318;
-            border-radius: 10px;
-            padding: 24px 26px;
+            border: 1px solid var(--border-clean);
+            border-radius: 22px;
+            padding: 26px 28px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            box-shadow: 0 12px 30px -6px rgba(17, 19, 24, 0.12);
+            box-shadow: 0 14px 34px -8px rgba(15, 23, 42, 0.1);
             cursor: grab;
             touch-action: none;
             transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
         }
 
-        .swipe-card.skin-whatsapp { border-top-color: #16A34A; }
-        .swipe-card.skin-sms { border-top-color: #D97706; }
-        .swipe-card.skin-social { border-top-color: #1D4ED8; }
-        .swipe-card.skin-news { border-top-color: #111318; }
+        .swipe-card.skin-whatsapp,
+        .swipe-card.skin-sms,
+        .swipe-card.skin-social,
+        .swipe-card.skin-news { border-top: 1px solid var(--border-clean); }
 
         .swipe-card:active { cursor: grabbing; }
 
@@ -708,7 +684,7 @@
 
         .btn-swipe-action {
             padding: 14px 18px;
-            border-radius: 8px;
+            border-radius: 16px;
             border: 1px solid;
             cursor: pointer;
             display: flex;
@@ -943,8 +919,6 @@
                 <a href="/" class="studio-nav-link">Verification Desk</a>
                 <a href="/game" class="studio-nav-link active" aria-current="page">Swipe The Fake</a>
                 <a href="/forensics" class="studio-nav-link">Spot The Fake</a>
-                <a href="/#trending-section" class="studio-nav-link">Trending Debunks</a>
-                <a href="/#news-section" class="studio-nav-link">Bureau Wire</a>
             </nav>
             <div class="header-actions" style="display:flex; gap:8px;">
                 <button type="button" class="btn-header-tool" id="btnToggleSound" onclick="toggleSound()">
@@ -955,74 +929,23 @@
         </div>
     </header>
 
+    <div id="app-view">
     <main class="game-viewport-container">
-        <div class="game-dual-layout">
-            <!-- LEFT COLUMN -->
-            <aside class="game-sidebar-col">
-                <div class="sidebar-sticky-panel">
-                    <div class="game-hero-badge">
-                        <span class="badge-dot-live"></span>
-                        <span>Live Indian Bureau Feed</span>
-                    </div>
-                    <h1 class="game-hero-title">Swipe The <em>Fake</em></h1>
-                    <p class="game-hero-sub">
-                        Powered by live fact-checks from <strong>Alt News</strong>, <strong>BOOM Live</strong>, <strong>Vishvas News</strong> &amp; <strong>Newschecker</strong>, mixed with everyday Indian UPI, SMS, and WhatsApp scams.
-                    </p>
+        <div class="game-compact-header">
+            <h1 class="game-hero-title">Swipe The Fake</h1>
+            <p class="game-hero-sub">Swipe left for Fake, right for Real — live Indian fact-checks &amp; everyday scams.</p>
+            <div class="game-inline-stats">
+                <span>Best: <strong id="statBestScore">0</strong></span>
+                <span>&middot;</span>
+                <span>Accuracy: <strong id="statAccuracy" style="color:var(--status-real);">0%</strong></span>
+                <span>&middot;</span>
+                <span>Streak: <strong id="statBestStreak" style="color:var(--brand-blue);">0x</strong></span>
+                <span id="statLivePool" style="display:none;"></span>
+                <button type="button" class="btn-stats-reset-link" onclick="resetGameStats()">Reset</button>
+            </div>
+        </div>
 
-                    <div class="arena-stats-card">
-                        <div class="arena-stats-header">
-                            <span class="arena-stats-title">Your Truth Radar</span>
-                            <button type="button" class="btn-stats-reset-link" onclick="resetGameStats()">Reset</button>
-                        </div>
-                        <div class="arena-stats-grid">
-                            <div class="arena-stat-tile">
-                                <span class="tile-label">Best Score</span>
-                                <strong class="tile-val" id="statBestScore">0</strong>
-                            </div>
-                            <div class="arena-stat-tile">
-                                <span class="tile-label">Accuracy</span>
-                                <strong class="tile-val val-green" id="statAccuracy">0%</strong>
-                            </div>
-                            <div class="arena-stat-tile">
-                                <span class="tile-label">Best Streak</span>
-                                <strong class="tile-val val-blue" id="statBestStreak">0x</strong>
-                            </div>
-                            <div class="arena-stat-tile">
-                                <span class="tile-label">Live Cards</span>
-                                <strong class="tile-val" id="statLivePool">Loading...</strong>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="arena-guide-card">
-                        <div class="guide-heading">How to Play</div>
-                        <div class="guide-item">
-                            <div class="guide-icon-box box-fake">✕</div>
-                            <div class="guide-text">
-                                <strong>Swipe Left for Fake</strong>
-                                <span>UPI scams, fake SMS, AI clips &amp; hoaxes</span>
-                            </div>
-                        </div>
-                        <div class="guide-item">
-                            <div class="guide-icon-box box-real">✓</div>
-                            <div class="guide-text">
-                                <strong>Swipe Right for Real</strong>
-                                <span>Verified RBI/UIDAI/IRCTC rules &amp; true news</span>
-                            </div>
-                        </div>
-                        <div class="guide-item">
-                            <div class="guide-icon-box box-hint">★</div>
-                            <div class="guide-text">
-                                <strong>Build Streaks &amp; Use Lifelines</strong>
-                                <span>3+ streak = bonus points &amp; +3s in Blitz mode</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </aside>
-
-            <!-- RIGHT COLUMN -->
-            <section class="game-interactive-col">
+        <section class="game-interactive-col">
                 <div class="mode-toolbar">
                     <div class="mode-pills" id="modePills">
                         <button type="button" class="mode-pill active" data-mode="daily" onclick="switchGameMode('daily', this)">Daily Mix (10)</button>
@@ -1095,6 +1018,16 @@
 
                             <div class="card-claim-quote">
                                 <p class="card-claim-text" id="cardClaimText">Fetching latest Indian debunks &amp; everyday scenarios...</p>
+                                <div id="cardMediaEmbed"
+                                     onmousedown="event.stopPropagation()" ontouchstart="event.stopPropagation()"
+                                     style="display:none; margin-top:12px; width:100%;">
+                                </div>
+                                <a id="cardVideoLink" href="#" target="_blank" rel="noopener noreferrer"
+                                   onmousedown="event.stopPropagation()" ontouchstart="event.stopPropagation()"
+                                   style="display:none; margin-top:10px; width:fit-content; align-items:center; gap:6px; background:#EFF6FF; color:#1D4ED8; border:1px solid #BFDBFE; padding:6px 12px; border-radius:9999px; font-size:0.78rem; font-weight:600; text-decoration:none;">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                    <span id="cardVideoLinkLabel">Watch Referenced Video</span>
+                                </a>
                             </div>
 
                             <div>
@@ -1137,10 +1070,6 @@
                             <span class="action-sub-hint">Swipe Right</span>
                         </button>
                     </div>
-
-                    <div class="keyboard-shortcuts-pill">
-                        Press <span class="key-cap">Left Arrow</span> for Fake &nbsp;&bull;&nbsp; <span class="key-cap">Right Arrow</span> for Real &nbsp;&bull;&nbsp; <span class="key-cap">H</span> for Red Flag Clue
-                    </div>
                 </div>
 
                 <!-- Results Screen -->
@@ -1167,10 +1096,11 @@
                     <div class="results-review-list" id="reviewListContainer"></div>
                 </div>
             </section>
-        </div>
     </main>
+    </div><!-- /#app-view -->
 
     <script>
+    (function() {
         const API_BASE = window.location.origin;
         const STATS_KEY = 'verifyit_swipe_arena_v2';
 
@@ -1371,6 +1301,48 @@
             dot.classList.toggle("is-live", Boolean(c.isLive));
             document.getElementById("cardCategory").textContent = c.category || "Fact-Check";
             document.getElementById("cardClaimText").textContent = c.claim;
+
+            const swipeContainer = document.getElementById("swipeContainer");
+            const mediaEmbed = document.getElementById("cardMediaEmbed");
+            const vidLink = document.getElementById("cardVideoLink");
+            const vidLabel = document.getElementById("cardVideoLinkLabel");
+
+            if (mediaEmbed) {
+                mediaEmbed.innerHTML = "";
+                mediaEmbed.style.display = "none";
+            }
+            if (vidLink) vidLink.style.display = "none";
+            if (swipeContainer) swipeContainer.classList.remove("has-video");
+
+            const mediaUrl = (c.mediaUrl || "").trim();
+            const mentionsVideo = /\b(video|clip|reel|footage|watch)\b/i.test(c.claim || "");
+            let embedded = false;
+
+            if (mediaUrl && mediaEmbed) {
+                if (/\.(mp4|webm)(\?|$)/i.test(mediaUrl)) {
+                    mediaEmbed.innerHTML = `<video controls playsinline preload="metadata" style="width:100%; max-height:220px; border-radius:12px; background:#0F172A; display:block;"><source src="${mediaUrl}"></video>`;
+                    embedded = true;
+                } else {
+                    const ytMatch = mediaUrl.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]+)/i);
+                    const igMatch = mediaUrl.match(/instagram\.com\/(reel|p)\/([\w-]+)/i);
+                    if (ytMatch && ytMatch[1]) {
+                        mediaEmbed.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${ytMatch[1]}" style="width:100%; height:220px; border:none; border-radius:12px; display:block;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+                        embedded = true;
+                    } else if (igMatch && igMatch[2]) {
+                        mediaEmbed.innerHTML = `<iframe src="https://www.instagram.com/${igMatch[1]}/${igMatch[2]}/embed/" style="width:100%; height:220px; border:none; border-radius:12px; display:block;" allowfullscreen loading="lazy"></iframe>`;
+                        embedded = true;
+                    }
+                }
+            }
+
+            if (embedded && mediaEmbed) {
+                mediaEmbed.style.display = "block";
+                if (swipeContainer) swipeContainer.classList.add("has-video");
+            } else if (vidLink && mediaUrl) {
+                vidLink.href = mediaUrl;
+                if (vidLabel) vidLabel.textContent = "Open Referenced Clip";
+                vidLink.style.display = "inline-flex";
+            }
 
             const fwd = document.getElementById("forwardedStrip");
             fwd.classList.toggle("visible", c.format === "whatsapp");
@@ -1580,10 +1552,27 @@
             else if (e.key.toLowerCase() === "h") useClueLifeline();
         });
 
-        document.addEventListener("DOMContentLoaded", () => {
+        function initGamePage() {
             loadStatsUI();
             startRound();
-        });
+        }
+
+        document.addEventListener("DOMContentLoaded", initGamePage);
+        window.initGamePage = initGamePage;
+
+        window.toggleSound = toggleSound;
+        window.toggleMobileMenu = toggleMobileMenu;
+        window.resetGameStats = resetGameStats;
+        window.switchGameMode = switchGameMode;
+        window.syncLiveBureaus = syncLiveBureaus;
+        window.startRound = startRound;
+        window.useClueLifeline = useClueLifeline;
+        window.useSkipLifeline = useSkipLifeline;
+        window.triggerDecision = triggerDecision;
+        window.toggleFeedbackDetail = toggleFeedbackDetail;
+        window.closeFeedbackDetail = closeFeedbackDetail;
+        window.loadStatsUI = loadStatsUI;
+    })();
     </script>
 </body>
 

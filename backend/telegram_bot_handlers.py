@@ -1,4 +1,5 @@
 import io
+import html
 import base64
 try:
     from pydub import AudioSegment
@@ -8,6 +9,11 @@ except ImportError:
 from telegram import Update
 from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
 from telegram.constants import ParseMode
+
+GREETING_WORDS = {
+    "hi", "hello", "hey", "hii", "hiii", "namaste", "vanakkam",
+    "good morning", "good afternoon", "good evening", "thanks", "thank you", "ok", "okay"
+}
 
 # Global references initialized from app.py
 _openai_client = None
@@ -62,40 +68,40 @@ def is_authorized(user_id: int) -> bool:
     return user_id in _authorized_user_ids
 
 
-async def _perform_text_factcheck(text: str) -> str:
-    """Fact checks text statement with robust multi-tier fallback (RAG pipeline -> Gemini -> OpenAI)."""
-    # Tier 1: Try unified perform_factcheck pipeline (RAG + Gemini / OpenAI)
+async def _perform_text_factcheck(text: str) -> tuple[str, str]:
+    """
+    Fact checks text statement and returns (formatted_html_message, telugu_speech_text).
+    """
+    # Tier 1: Unified perform_text_factcheck pipeline (RAG + Gemini / Everyday India fallback)
     if _perform_text_factcheck_function:
         try:
             res = await _perform_text_factcheck_function(text)
             if isinstance(res, dict):
                 verdict = res.get("verdict", "UNVERIFIED")
                 score = res.get("truth_score", 0)
-                summary = res.get("english_summary", "")
+                summary = html.escape(res.get("english_summary", ""))
                 telugu = res.get("result", "")
+                telugu_html = html.escape(telugu)
                 citations = res.get("citations", [])
 
-                verdict_emoji = "✅" if verdict == "TRUE" else "❌" if verdict in ("FALSE", "FABRICATED") else "⚠️"
-
                 msg_parts = [
-                    f"{verdict_emoji} *Verdict:* *{verdict}* (Truth Score: {score}/100)",
+                    f"<b>Verdict: {html.escape(verdict)}</b> ({score}/100)",
                     "",
-                    f"📝 *Summary:*\n{summary}",
+                    summary,
                     "",
-                    f"🗣️ *వివరణ (Telugu):*\n{telugu}",
+                    f"<b>Telugu:</b>\n{telugu_html}",
                 ]
 
                 if citations and len(citations) > 0:
                     top_cit = citations[0]
-                    src = top_cit.get("source", "Fact-Checking Network")
-                    title = top_cit.get("title", "")
+                    src = html.escape(top_cit.get("source", "Fact-Checking Bureau"))
                     link = top_cit.get("link", "")
                     if link:
-                        msg_parts.append(f"\n🔗 *Source:* {src}\n_{title}_\n{link}")
+                        msg_parts.append(f"\nSource: <a href=\"{html.escape(link)}\">{src}</a>")
 
-                return "\n".join(msg_parts)
+                return "\n".join(msg_parts), telugu
             elif isinstance(res, str) and res.strip():
-                return res
+                return html.escape(res), res
         except Exception as pipe_err:
             print(f"[Telegram Text Pipeline Error] {pipe_err}")
 
@@ -110,9 +116,7 @@ async def _perform_text_factcheck(text: str) -> str:
                 "and an explanation in natural spoken Telugu.\n\n"
                 f"Claim: \"{text}\""
             )
-            payload = {
-                "contents": [{"parts": [{"text": prompt}]}]
-            }
+            payload = {"contents": [{"parts": [{"text": prompt}]}]}
             async with httpx.AsyncClient() as client:
                 resp = await client.post(url, json=payload, timeout=25.0)
                 if resp.status_code == 200:
@@ -121,11 +125,12 @@ async def _perform_text_factcheck(text: str) -> str:
                     if candidates and "content" in candidates[0]:
                         parts = candidates[0]["content"].get("parts", [])
                         if parts and "text" in parts[0]:
-                            return parts[0]["text"]
+                            raw = parts[0]["text"]
+                            return html.escape(raw), raw
         except Exception as gemini_err:
             print(f"[Telegram Gemini Direct Error] {gemini_err}")
 
-    # Tier 3: Try OpenAI if configured, gracefully catching quota errors
+    # Tier 3: Try OpenAI if configured
     if _openai_client:
         try:
             messages = [
@@ -145,11 +150,13 @@ async def _perform_text_factcheck(text: str) -> str:
                 model="gpt-4o-mini",
                 messages=messages,
             )
-            return completion.choices[0].message.content
+            raw = completion.choices[0].message.content
+            return html.escape(raw), raw
         except Exception as oai_err:
             print(f"[Telegram OpenAI Quota/RateLimit Error] {oai_err}")
 
-    return "⚠️ మా సర్వర్ ప్రస్తుతం బిజీగా ఉంది. దయచేసి 30 సెకన్ల తర్వాత మళ్లీ ప్రయత్నించండి. (Fact check service cooling down, please retry shortly.)"
+    fallback = "Unable to verify this claim right now. Please check PIB Fact Check, Alt News, or BOOM Live before forwarding."
+    return fallback, ""
 
 
 async def start_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -201,14 +208,22 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
     try:
         # 1. Text Message
         if msg.text:
-            status_msg = await msg.reply_text("🔍 Fact-checking your statement...")
-            result = await _perform_text_factcheck(msg.text)
-            await status_msg.edit_text(result)
-            await _send_audio_reply(context, chat_id, result)
+            clean_txt = msg.text.strip().lower().rstrip("!.?")
+            if clean_txt in GREETING_WORDS or len(clean_txt) < 4:
+                await msg.reply_text(
+                    "Hi! Forward any viral WhatsApp message, suspicious SMS/link, voice note, or screenshot and I will verify it for you."
+                )
+                return
+
+            status_msg = await msg.reply_text("Checking this claim...")
+            formatted_msg, telugu_text = await _perform_text_factcheck(msg.text)
+            await status_msg.edit_text(formatted_msg, parse_mode=ParseMode.HTML, disable_web_page_preview=True)
+            if telugu_text:
+                await _send_audio_reply(context, chat_id, telugu_text)
 
         # 2. Voice Note
         elif msg.voice and _transcribe_audio_function:
-            status_msg = await msg.reply_text("🎙️ Transcribing voice note...")
+            status_msg = await msg.reply_text("Transcribing voice note...")
             voice_file = await context.bot.get_file(msg.voice.file_id)
 
             ogg_bytes = io.BytesIO()
@@ -222,11 +237,12 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
             mp3_bytes.seek(0)
 
             transcript = await _transcribe_audio_function(mp3_bytes.getvalue())
-            await status_msg.edit_text(f"📝 *Transcript:* \"{transcript}\"\n\n🔍 Fact-checking claim...", parse_mode=ParseMode.MARKDOWN)
+            await status_msg.edit_text(f"<b>Transcript:</b> \"{html.escape(transcript)}\"\n\nVerifying claim...", parse_mode=ParseMode.HTML)
 
-            result = await _perform_text_factcheck(transcript)
-            await msg.reply_text(result)
-            await _send_audio_reply(context, chat_id, result)
+            formatted_msg, telugu_text = await _perform_text_factcheck(transcript)
+            await msg.reply_text(formatted_msg, parse_mode=ParseMode.HTML, disable_web_page_preview=True)
+            if telugu_text:
+                await _send_audio_reply(context, chat_id, telugu_text)
 
         # 3. Photo
         elif msg.photo and _perform_image_factcheck_function:
